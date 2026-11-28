@@ -1,4 +1,4 @@
-// 미적분 단원 (고2 수학Ⅱ, 미적분): 극한, 미분계수, 도함수, 구분구적법, 미적분의 기본정리
+// 미적분 장면: 극한, 미분계수, 도함수, 구분구적법, 미적분의 기본정리
 (function () {
   const C = { blue: '#3e63dd', red: '#e5484d', green: '#30a46c', orange: '#f76b15', purple: '#8e4ec6', gray: '#8a90a0' };
   const { draw } = window.EqUtil;
@@ -47,7 +47,7 @@
 
   // ---------------------------------------------------------------- 1. 함수의 극한
   scenes.push({
-    id: 'limit', grade: 'Grade 11 (Math II)', name: 'Limits',
+    id: 'limit', group: 'Limits', name: 'Limits',
     expr: '(x^2-1)/(x-1)',
     fnPresets: [
       { expr: '(x^2-1)/(x-1)', a: 1, note: 'hole' },
@@ -100,7 +100,7 @@
 
   // ---------------------------------------------------------------- 2. 평균변화율 → 미분계수
   scenes.push({
-    id: 'secant', grade: 'Grade 11 (Math II)', name: 'Average rate → derivative',
+    id: 'secant', group: 'Derivatives', name: 'Average rate → derivative',
     expr: '0.25x^3-x',
     fnPresets: [{ expr: '0.25x^3-x' }, { expr: 'x^2' }, { expr: 'sin(x)' }, { expr: '2^x' }, { expr: 'abs(x)', a: 0, note: 'not differentiable' }],
     params: [
@@ -140,7 +140,7 @@
 
   // ---------------------------------------------------------------- 3. 도함수와 그래프의 증가·감소
   scenes.push({
-    id: 'derivative', grade: 'Grade 11 (Math II)', name: 'Derivative & monotonicity',
+    id: 'derivative', group: 'Derivatives', name: 'Derivative & monotonicity',
     expr: 'x^3-3x',
     fnPresets: [{ expr: 'x^3-3x' }, { expr: 'x^4-2x^2' }, { expr: '-x^3+3x^2' }, { expr: 'sin(x)' }, { expr: 'x*e^(-x)' }, { expr: 'ln(x)' }],
     params: [],
@@ -203,7 +203,7 @@
 
   // ---------------------------------------------------------------- 4. 구분구적법 (리만 합)
   scenes.push({
-    id: 'riemann', grade: 'Grade 11 (Math II)', name: 'Riemann sums & definite integrals',
+    id: 'riemann', group: 'Integrals', name: 'Riemann sums & definite integrals',
     expr: 'x^2',
     fnPresets: [{ expr: 'x^2' }, { expr: '-x^2+4' }, { expr: 'sin(x)' }, { expr: 'x^3-3x' }, { expr: 'sqrt(x)' }, { expr: '1/x' }],
     params: [
@@ -256,7 +256,7 @@
 
   // ---------------------------------------------------------------- 5. 미적분의 기본정리
   scenes.push({
-    id: 'ftc', grade: 'Grade 11 (Math II)', name: 'Fundamental theorem of calculus',
+    id: 'ftc', group: 'Integrals', name: 'Fundamental theorem of calculus',
     expr: 'x^2-2',
     fnPresets: [{ expr: 'x^2-2' }, { expr: 'cos(x)' }, { expr: '2x' }, { expr: '1' }, { expr: '-x+1' }],
     params: [

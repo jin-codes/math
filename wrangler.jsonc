@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers 정적 사이트 설정 — public/ 폴더를 그대로 배포
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "math",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public"
+  },
+  // 이 주소로 접속하게 함 (DNS 레코드와 HTTPS 인증서는 Cloudflare가 자동 생성)
+  "routes": [{ "pattern": "math.stories-lab.com", "custom_domain": true }]
+}

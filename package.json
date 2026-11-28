@@ -1,0 +1,12 @@
+{
+  "name": "math",
+  "private": true,
+  "description": "Interactive visualizations of math concepts",
+  "scripts": {
+    "dev": "python3 serve.py",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.0"
+  }
+}

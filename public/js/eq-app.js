@@ -28,7 +28,7 @@
     const box = $('#eq-scenes');
     box.innerHTML = '';
     const groups = {};
-    for (const s of scenes) (groups[s.grade] = groups[s.grade] || []).push(s);
+    for (const s of scenes) (groups[s.group] = groups[s.group] || []).push(s);
     for (const [grade, list] of Object.entries(groups)) {
       const g = document.createElement('div');
       g.className = 'preset-group';

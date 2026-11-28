@@ -1,4 +1,4 @@
-// 도형 단원 장면들. 각 장면은 점의 처음 위치, 드래그 제약, 그리기, 설명(HTML)을 가짐
+// 도형 장면들. 각 장면은 점의 처음 위치, 드래그 제약, 그리기, 설명(HTML)을 가짐
 (function () {
   const { sub, add, mul, mid, dist, norm, perp, dot, deg, rad } = G;
   const C = {
@@ -36,7 +36,7 @@
 
   // ---------------------------------------------------------------- 1. 삼각형의 각
   scenes.push({
-    id: 'tri-angles', grade: 'Grade 7', name: 'Interior & exterior angles',
+    id: 'tri-angles', group: 'Triangles', name: 'Interior & exterior angles',
     init: () => ({ points: { A: P(-1, 3), B: P(-4, -2), C: P(4, -2) }, drag: ['A', 'B', 'C'] }),
     controls: [
       { type: 'check', id: 'ext', label: 'Show exterior angle (at C)', value: true },
@@ -76,14 +76,14 @@
 
   // ---------------------------------------------------------------- 2. 삼각형의 오심
   scenes.push({
-    id: 'tri-centers', grade: 'Grade 8', name: 'Triangle centers',
+    id: 'tri-centers', group: 'Triangles', name: 'Triangle centers',
     init: () => ({ points: { A: P(-1, 3.5), B: P(-4.5, -2.5), C: P(4, -2.5) }, drag: ['A', 'B', 'C'] }),
     controls: [
       { type: 'check', id: 'O', label: 'Circumcenter O (perpendicular bisectors, circumcircle)', value: true, color: C.red },
       { type: 'check', id: 'I', label: 'Incenter I (angle bisectors, incircle)', value: false, color: C.green },
       { type: 'check', id: 'G', label: 'Centroid G (medians)', value: false, color: C.purple },
-      { type: 'check', id: 'H', label: 'Orthocenter H (altitudes) — advanced', value: false, color: C.orange },
-      { type: 'check', id: 'euler', label: 'Euler line (O, G, H) — advanced', value: false },
+      { type: 'check', id: 'H', label: 'Orthocenter H (altitudes)', value: false, color: C.orange },
+      { type: 'check', id: 'euler', label: 'Euler line (O, G, H)', value: false },
     ],
     constrain: keepTriangle,
     draw(b, { A, B, C: Cc }, o) {
@@ -155,7 +155,7 @@
     return [p, q, add(q, n), add(p, n)];
   }
   scenes.push({
-    id: 'pythagoras', grade: 'Grade 8', name: 'Pythagorean theorem',
+    id: 'pythagoras', group: 'Triangles', name: 'Pythagorean theorem',
     init: () => ({ points: { A: P(-1.6, -0.4), B: P(2.4, -0.4), C: P(0.96, 1.52) }, drag: ['A', 'B', 'C'] }),
     controls: [
       { type: 'check', id: 'sq', label: 'Draw squares on the sides', value: true },
@@ -209,7 +209,7 @@
   // ---------------------------------------------------------------- 4. 삼각비
   const SPECIAL = [30, 45, 60];
   scenes.push({
-    id: 'trig-ratio', grade: 'Grade 9', name: 'Trig ratios (sin, cos, tan)',
+    id: 'trig-ratio', group: 'Triangles', name: 'Trig ratios (sin, cos, tan)',
     init: () => ({ points: { A: P(-4, -2.5), B: P(2, 1.5) }, drag: ['B'] }),
     controls: [
       { type: 'check', id: 'snap', label: 'Snap to special angles (30°, 45°, 60°)', value: true },
@@ -265,7 +265,7 @@
 
   // ---------------------------------------------------------------- 5. 원주각
   scenes.push({
-    id: 'inscribed', grade: 'Grade 9', name: 'Inscribed & central angles',
+    id: 'inscribed', group: 'Circles', name: 'Inscribed & central angles',
     init: () => ({
       points: { O: P(0, 0), A: G.onCircle(P(0, 0), 4, P(-3, -2.4)), B: G.onCircle(P(0, 0), 4, P(3.2, -2.2)), P: G.onCircle(P(0, 0), 4, P(-1, 4)), Q: G.onCircle(P(0, 0), 4, P(3, 3)) },
       drag: ['A', 'B', 'P', 'Q'],
@@ -319,7 +319,7 @@
 
   // ---------------------------------------------------------------- 6. 내분점과 외분점
   scenes.push({
-    id: 'division', grade: 'Grade 10', name: 'Dividing a segment',
+    id: 'division', group: 'Coordinates', name: 'Dividing a segment',
     init: () => ({ points: { A: P(-4, -2), B: P(3, 2) }, drag: ['A', 'B'], snap: 1, grid: true }),
     controls: [
       { type: 'range', id: 'm', label: 'm', min: 1, max: 6, step: 1, value: 2 },

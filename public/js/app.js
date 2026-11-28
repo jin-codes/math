@@ -70,7 +70,7 @@
     const box = $('#presets');
     box.innerHTML = '';
     const groups = {};
-    for (const p of window.PRESETS) (groups[p.grade] = groups[p.grade] || []).push(p);
+    for (const p of window.PRESETS) (groups[p.group] = groups[p.group] || []).push(p);
     for (const [grade, list] of Object.entries(groups)) {
       box.append(h('div', { class: 'preset-group' },
         h('div', { class: 'grade' }, grade),

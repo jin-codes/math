@@ -1,4 +1,4 @@
-// 중·고등 함수 단원 프리셋: 식, 매개변수 범위, 개념 설명(매개변수에 따라 바뀜), 점근선
+// 함수 프리셋: 식, 매개변수 범위, 개념 설명(매개변수에 따라 바뀜), 점근선
 (function () {
   const f = (v) => window.Graph.fmt(v);
   const co = (v) => (v === 1 ? '' : v === -1 ? '−' : f(v)); // 계수 1, -1 생략
@@ -18,7 +18,7 @@
 
   window.PRESETS = [
     {
-      id: 'linear', grade: 'Grade 8', name: 'Linear', expr: 'ax+b',
+      id: 'linear', group: 'Polynomial', name: 'Linear', expr: 'ax+b',
       params: { a: [-5, 5, 1], b: [-10, 10, 2] },
       info: ({ a, b }) => ({
         formula: `y = ${poly([[a, 'x'], [b, '']])}`,
@@ -31,7 +31,7 @@
       }),
     },
     {
-      id: 'quad-vertex', grade: 'Grade 9', name: 'Quadratic (vertex form)', expr: 'a(x-p)^2+q',
+      id: 'quad-vertex', group: 'Polynomial', name: 'Quadratic (vertex form)', expr: 'a(x-p)^2+q',
       params: { a: [-3, 3, 1], p: [-6, 6, 1], q: [-6, 6, -2] },
       info: ({ a, p, q }) => ({
         formula: `y = ${a === 0 ? '' : co(a) + sq(p)} ${a === 0 ? f(q) : sgn(q)}`,
@@ -46,7 +46,7 @@
       }),
     },
     {
-      id: 'quad-general', grade: 'Grade 9', name: 'Quadratic (standard form)', expr: 'ax^2+bx+c',
+      id: 'quad-general', group: 'Polynomial', name: 'Quadratic (standard form)', expr: 'ax^2+bx+c',
       params: { a: [-3, 3, 1], b: [-8, 8, -2], c: [-8, 8, -3] },
       info: ({ a, b, c }) => {
         const D = b * b - 4 * a * c;
@@ -63,7 +63,7 @@
       },
     },
     {
-      id: 'abs', grade: 'Grades 9–10', name: 'Absolute value', expr: 'a*abs(x-p)+q',
+      id: 'abs', group: 'Absolute value, rational & roots', name: 'Absolute value', expr: 'a*abs(x-p)+q',
       params: { a: [-3, 3, 1], p: [-6, 6, 0], q: [-6, 6, 0] },
       info: ({ a, p, q }) => ({
         formula: `y = ${co(a)}|${xm(p)}| ${sgn(q)}`,
@@ -76,7 +76,7 @@
       }),
     },
     {
-      id: 'cubic', grade: 'Grade 11 (Math II)', name: 'Cubic', expr: 'ax^3+bx^2+cx+d',
+      id: 'cubic', group: 'Polynomial', name: 'Cubic', expr: 'ax^3+bx^2+cx+d',
       params: { a: [-2, 2, 1], b: [-5, 5, 0], c: [-8, 8, -3], d: [-6, 6, 0] },
       info: ({ a, b, c, d }) => {
         // f'(x) = 3ax² + 2bx + c 의 판별식
@@ -93,7 +93,7 @@
       },
     },
     {
-      id: 'rational', grade: 'Grade 10', name: 'Rational', expr: 'k/(x-p)+q',
+      id: 'rational', group: 'Absolute value, rational & roots', name: 'Rational', expr: 'k/(x-p)+q',
       params: { k: [-6, 6, 2], p: [-6, 6, 1], q: [-6, 6, 1] },
       info: ({ k, p, q }) => ({
         formula: `y = ${f(k)} / (${xm(p)}) ${sgn(q)}`,
@@ -107,7 +107,7 @@
       }),
     },
     {
-      id: 'radical', grade: 'Grade 10', name: 'Square root', expr: 'a*sqrt(x-p)+q',
+      id: 'radical', group: 'Absolute value, rational & roots', name: 'Square root', expr: 'a*sqrt(x-p)+q',
       params: { a: [-3, 3, 1], p: [-6, 6, -2], q: [-6, 6, 0] },
       info: ({ a, p, q }) => ({
         formula: `y = ${co(a)}√(${xm(p)}) ${sgn(q)}`,
@@ -120,7 +120,7 @@
       }),
     },
     {
-      id: 'exp', grade: 'Grade 11', name: 'Exponential', expr: 'a^x',
+      id: 'exp', group: 'Exponential, log & trig', name: 'Exponential', expr: 'a^x',
       params: { a: [0.1, 5, 2] },
       info: ({ a }) => ({
         formula: `y = ${f(a)}ˣ`,
@@ -134,7 +134,7 @@
       }),
     },
     {
-      id: 'log', grade: 'Grade 11', name: 'Logarithmic', expr: 'ln(x)/ln(a)',
+      id: 'log', group: 'Exponential, log & trig', name: 'Logarithmic', expr: 'ln(x)/ln(a)',
       params: { a: [0.1, 5, 2] },
       info: ({ a }) => ({
         formula: `y = log<sub>${f(a)}</sub> x`,
@@ -149,7 +149,7 @@
       }),
     },
     {
-      id: 'trig', grade: 'Grade 11', name: 'Trigonometric', expr: 'a*sin(b(x-c))+d',
+      id: 'trig', group: 'Exponential, log & trig', name: 'Trigonometric', expr: 'a*sin(b(x-c))+d',
       params: { a: [-4, 4, 1], b: [0.2, 4, 1], c: [-3.2, 3.2, 0], d: [-4, 4, 0] },
       info: ({ a, b, c, d }) => ({
         formula: `y = ${co(a)} sin(${b === 1 ? xm(c) : c === 0 ? co(b) + 'x' : `${co(b)}(${xm(c)})`}) ${sgn(d)}`,

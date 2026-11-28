@@ -5,7 +5,7 @@ import os
 import sys
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 5178
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")  # 사이트 파일 위치
 
 
 class NoCacheHandler(http.server.SimpleHTTPRequestHandler):

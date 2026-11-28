@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .claude/
 .codebase-memory/
+node_modules/
+.wrangler/

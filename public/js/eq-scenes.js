@@ -1,4 +1,4 @@
-// 방정식·부등식 단원. 각 장면: 계수(params) → 식 표시, 그래프, 풀이 과정
+// 방정식·부등식 장면. 각 장면: 계수(params) → 식 표시, 그래프, 풀이 과정
 (function () {
   const C = { blue: '#3e63dd', red: '#e5484d', green: '#30a46c', orange: '#f76b15', purple: '#8e4ec6', gray: '#8a90a0' };
   const MINUS = '−';
@@ -141,7 +141,7 @@
 
   // ---------------------------------------------------------------- 일차방정식
   scenes.push({
-    id: 'linear', grade: 'Grade 7', name: 'Linear equation',
+    id: 'linear', group: 'Linear', name: 'Linear equation',
     params: [
       { id: 'a', label: 'a', min: -6, max: 6, value: 2 }, { id: 'b', label: 'b', min: -10, max: 10, value: 3 },
       { id: 'c', label: 'c', min: -6, max: 6, value: -1 }, { id: 'd', label: 'd', min: -10, max: 10, value: 9 },
@@ -186,7 +186,7 @@
 
   // ---------------------------------------------------------------- 연립일차방정식
   scenes.push({
-    id: 'system', grade: 'Grade 8', name: 'System of linear equations',
+    id: 'system', group: 'Linear', name: 'System of linear equations',
     params: [
       { id: 'a1', label: 'a', min: -6, max: 6, value: 1 }, { id: 'b1', label: 'b', min: -6, max: 6, value: 1 }, { id: 'c1', label: 'c', min: -12, max: 12, value: 5 },
       { id: 'a2', label: 'd', min: -6, max: 6, value: 2 }, { id: 'b2', label: 'e', min: -6, max: 6, value: -1 }, { id: 'c2', label: 'f', min: -12, max: 12, value: 1 },
@@ -248,7 +248,7 @@
 
   // ---------------------------------------------------------------- 이차방정식
   scenes.push({
-    id: 'quadratic', grade: 'Grades 9–10', name: 'Quadratic equation',
+    id: 'quadratic', group: 'Quadratic & intersections', name: 'Quadratic equation',
     params: [
       { id: 'a', label: 'a', min: -5, max: 5, value: 1, nonzero: true },
       { id: 'b', label: 'b', min: -10, max: 10, value: -2 },
@@ -292,7 +292,7 @@
         info: `
           <ol class="steps">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>
           <div class="answer">${answer}</div>
-          <p style="margin-top:10px"><b>Vieta’s formulas</b> (Grade 10): sum of roots ${m(`−b/a = ${frac(-b / a)}`)}, product of roots ${m(`c/a = ${frac(c / a)}`)}</p>
+          <p style="margin-top:10px"><b>Vieta’s formulas</b>: sum of roots ${m(`−b/a = ${frac(-b / a)}`)}, product of roots ${m(`c/a = ${frac(c / a)}`)}</p>
           <p class="hint">Real roots = x-coordinates where the parabola meets the x-axis</p>`,
       };
     },
@@ -300,7 +300,7 @@
 
   // ---------------------------------------------------------------- 이차함수와 직선
   scenes.push({
-    id: 'parabola-line', grade: 'Grade 10', name: 'Parabola and line',
+    id: 'parabola-line', group: 'Quadratic & intersections', name: 'Parabola and line',
     params: [
       { id: 'a', label: 'a', min: -3, max: 3, value: 1, nonzero: true }, { id: 'b', label: 'b', min: -6, max: 6, value: 0 }, { id: 'c', label: 'c', min: -6, max: 6, value: 0 },
       { id: 'm', label: 'm', min: -6, max: 6, value: 2 }, { id: 'n', label: 'n', min: -8, max: 8, value: -1 },
@@ -366,7 +366,7 @@
   }
 
   scenes.push({
-    id: 'inequality', grade: 'Grades 8–10', name: 'Inequalities (linear & quadratic)',
+    id: 'inequality', group: 'Inequalities', name: 'Inequalities (linear & quadratic)',
     params: [
       { id: 'a', label: 'a', min: -4, max: 4, value: 1 }, { id: 'b', label: 'b', min: -10, max: 10, value: -2 }, { id: 'c', label: 'c', min: -10, max: 10, value: -3 },
     ],
@@ -419,7 +419,7 @@
 
   // ---------------------------------------------------------------- 원과 직선
   scenes.push({
-    id: 'circle-line', grade: 'Grade 10', name: 'Circle and line',
+    id: 'circle-line', group: 'Quadratic & intersections', name: 'Circle and line',
     params: [
       { id: 'p', label: 'a', min: -6, max: 6, value: 1 }, { id: 'q', label: 'b', min: -6, max: 6, value: 1 }, { id: 'r', label: 'r', min: 1, max: 6, value: 3 },
       { id: 'm', label: 'm', min: -4, max: 4, value: 1 }, { id: 'n', label: 'n', min: -10, max: 10, value: -2 },
@@ -450,7 +450,7 @@
     },
   });
 
-  // 부등식을 연립방정식 다음으로 (중2 → 중3 → 고1 순서)
+  // 부등식을 연립방정식 다음으로 (일차 → 부등식 → 이차 순서)
   const ineq = scenes.findIndex((s) => s.id === 'inequality');
   scenes.splice(2, 0, scenes.splice(ineq, 1)[0]);
   window.EQ_SCENES = scenes;
