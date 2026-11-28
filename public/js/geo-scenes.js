@@ -18,7 +18,22 @@
     const others = ['A', 'B', 'C'].filter((n) => n !== name).map((n) => pts[n]);
     const area = Math.abs(G.cross(sub(others[1], others[0]), sub(p, others[0]))) / 2;
     if (area < 0.3 || others.some((o) => dist(o, p) < 0.6)) return pts[name];
-    return p;
+    return snapRight(p, others[0], others[1]);
+  }
+
+  // 어느 각이든 90°에 가까우면(±2°) 끌고 있는 점을 옮겨 정확히 직각으로 맞춤
+  const SNAP_DEG = 2;
+  function snapRight(p, q, r) {
+    const near90 = (V, X, Y) => Math.abs(deg(G.angle(V, X, Y)) - 90) < SNAP_DEG;
+    const cands = [];
+    // 끌고 있는 점에서의 각: q, r을 지름으로 하는 원 위로
+    if (near90(p, q, r)) cands.push(G.onCircle(mid(q, r), dist(q, r) / 2, p));
+    // 다른 꼭짓점 V에서의 각: V를 지나고 VW에 수직인 직선 위로
+    for (const [V, W] of [[q, r], [r, q]]) {
+      if (near90(V, p, W)) cands.push(G.foot(p, V, add(V, perp(sub(W, V)))));
+    }
+    if (!cands.length) return p;
+    return cands.reduce((best, c) => (dist(c, p) < dist(best, p) ? c : best));
   }
 
   function triangleKind(A, B, Cc) {

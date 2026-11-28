@@ -188,7 +188,9 @@
       const r = st.r || 26, deg = Math.abs(G.deg(d));
       ctx.save();
       ctx.strokeStyle = st.color || '#f76b15'; ctx.fillStyle = st.fill || 'rgba(247,107,21,0.15)'; ctx.lineWidth = 1.8;
-      if (Math.abs(deg - 90) < 0.5 && !st.noRight) {
+      // 직각 표시는 정말 90°일 때만 (끌기 중엔 2° 안쪽이면 90°로 맞춰짐), 그때 숫자도 90°
+      const isRight = Math.abs(deg - 90) < 0.05 && !st.noRight;
+      if (isRight) {
         const u = G.norm({ x: Math.cos(a1), y: Math.sin(a1) }), w = G.norm({ x: Math.cos(a2), y: Math.sin(a2) }), k = 14;
         ctx.beginPath(); ctx.moveTo(v.x + u.x * k, v.y + u.y * k); ctx.lineTo(v.x + (u.x + w.x) * k, v.y + (u.y + w.y) * k); ctx.lineTo(v.x + w.x * k, v.y + w.y * k);
         ctx.stroke();
@@ -200,7 +202,7 @@
         const mid = a1 + d / 2, lr = r + 16;
         ctx.fillStyle = st.color || '#c2540a'; ctx.font = '600 12px ui-sans-serif, system-ui, sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(st.label || `${Math.round(deg * 10) / 10}°`, v.x + Math.cos(mid) * lr, v.y + Math.sin(mid) * lr);
+        ctx.fillText(st.label || (isRight ? '90°' : `${Math.round(deg * 10) / 10}°`), v.x + Math.cos(mid) * lr, v.y + Math.sin(mid) * lr);
       }
       ctx.restore();
       return deg;
