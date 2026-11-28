@@ -72,7 +72,14 @@
         this.draw();
       });
       const end = () => { drag = null; c.classList.remove('dragging'); };
-      c.addEventListener('pointerup', end);
+      c.addEventListener('pointerup', (e) => {
+        // 거의 안 움직였으면 '클릭'으로 처리 (onClick(px, py))
+        if (drag && this.onClick && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) {
+          const r = c.getBoundingClientRect();
+          this.onClick(e.clientX - r.left, e.clientY - r.top);
+        }
+        end();
+      });
       c.addEventListener('pointercancel', end);
       c.addEventListener('pointerleave', () => { this.mouse = null; this.draw(); });
       c.addEventListener('wheel', (e) => {

@@ -170,3 +170,18 @@ code { background: #eef0f4; border-radius: 4px; padding: 0 4px; font-size: 12px;
 #calc-info table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 4px 0 8px; }
 #calc-info td { padding: 1px 8px 1px 0; }
 #calc-controls .select-row button { font-size: 12.5px; white-space: nowrap; padding: 5px 4px; }
+
+/* ---------- SAT Tricks ---------- */
+#sat-graph { display: block; cursor: crosshair; touch-action: none; }
+#sat-graph.dragging { cursor: grabbing; }
+.btn-row { display: flex; gap: 6px; }
+.btn.small { padding: 3px 9px; font-size: 12px; margin-top: 6px; }
+.problem { font-size: 14px; line-height: 1.6; margin-bottom: 8px; }
+#sat-answer { margin-top: 8px; }
+.sat-row .row-title { flex: 1; font-weight: 600; color: #4b5263; }
+.sat-table { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 8px; }
+.sat-table .th { font-family: "Times New Roman", serif; font-style: italic; text-align: center; color: #4b5263; }
+.sat-table input { width: 100%; border: 1px solid #e3e6ec; border-radius: 6px; padding: 3px 6px; font: 13px ui-monospace, Menlo, monospace; }
+.select-row.fits button { font-size: 12px; padding: 4px 2px; white-space: nowrap; }
+.reg { font-size: 13px; margin-top: 4px; }
+#sat-sliders { margin-top: 12px; }
