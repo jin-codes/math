@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Math Visualizer</title>
+  <link rel="stylesheet" href="style.css?v=5" />
+</head>
+<body>
+  <aside class="sidebar">
+    <header class="brand">
+      <h1>Math Visualizer</h1>
+      <nav class="tabs">
+        <button class="tab active" data-tab="func">Functions</button>
+        <button class="tab" data-tab="geo">Geometry</button>
+        <button class="tab" data-tab="eq">Equations</button>
+        <button class="tab" data-tab="calc">Calculus</button>
+      </nav>
+    </header>
+
+    <div data-module="func">
+    <section>
+      <h2>Choose a topic</h2>
+      <p class="hint">Click to replace the selected function.</p>
+      <div id="presets"></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>Functions</h2>
+        <button id="add-fn" class="btn">+ Add function</button>
+      </div>
+      <div id="fn-list"></div>
+      <details class="help">
+        <summary>How to type expressions</summary>
+        <ul>
+          <li>Powers <code>x^2</code>; implied multiplication <code>2x</code>, <code>3(x+1)</code></li>
+          <li>Functions <code>sqrt(x)</code> <code>abs(x)</code> <code>sin(x)</code> <code>cos(x)</code> <code>tan(x)</code> <code>ln(x)</code> <code>log(x)</code></li>
+          <li>Constants <code>pi</code>, <code>e</code></li>
+          <li>Any other letter (a, k, p…) becomes a <b>slider</b></li>
+          <li>Put <code>*</code> between a letter and a function, e.g. <code>a*sin(x)</code></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="opts">
+      <label><input type="checkbox" id="opt-points" checked /> Show intercepts &amp; extrema</label>
+      <label><input type="checkbox" id="opt-tangent" /> Show tangent line (at mouse)</label>
+    </section>
+    </div>
+
+    <div data-module="geo" hidden>
+      <section>
+        <h2>Choose a topic</h2>
+        <p class="hint">Drag the points to change the shape.</p>
+        <div id="geo-scenes"></div>
+      </section>
+      <section>
+        <h2 id="geo-title"></h2>
+        <div id="geo-controls" class="opts"></div>
+        <div id="geo-info" class="info"></div>
+      </section>
+    </div>
+    <div data-module="eq" hidden>
+      <section>
+        <h2>Choose a topic</h2>
+        <p class="hint">Change the coefficients; the graph and the solution update together.</p>
+        <div id="eq-scenes"></div>
+      </section>
+      <section>
+        <h2 id="eq-title"></h2>
+        <div id="eq-equation" class="equation"></div>
+        <div id="eq-controls"></div>
+        <div id="eq-info" class="info"></div>
+      </section>
+    </div>
+    <div data-module="calc" hidden>
+      <section>
+        <h2>Choose a topic</h2>
+        <p class="hint">Press ▶ to animate limiting processes like h → 0 and n → ∞.</p>
+        <div id="calc-scenes"></div>
+      </section>
+      <section>
+        <h2 id="calc-title"></h2>
+        <div class="card-head calc-fn">
+          <span class="ylabel">f(x) =</span>
+          <input id="calc-expr" class="expr" spellcheck="false" />
+        </div>
+        <div id="calc-err" class="error"></div>
+        <div id="calc-controls"></div>
+        <div id="calc-info" class="info"></div>
+      </section>
+    </div>
+  </aside>
+
+  <main class="stage" data-module="calc" hidden>
+    <canvas id="calc-graph"></canvas>
+    <div class="zoom">
+      <button id="calc-zoom-in" title="Zoom in">+</button>
+      <button id="calc-zoom-out" title="Zoom out">−</button>
+      <button id="calc-zoom-reset" title="Reset view">⟲</button>
+    </div>
+    <div id="calc-readout" class="readout" hidden></div>
+    <div class="stage-hint">Drag: pan · Wheel: zoom</div>
+  </main>
+
+  <main class="stage" data-module="eq" hidden>
+    <canvas id="eq-graph"></canvas>
+    <div class="zoom">
+      <button id="eq-zoom-in" title="Zoom in">+</button>
+      <button id="eq-zoom-out" title="Zoom out">−</button>
+      <button id="eq-zoom-reset" title="Reset view">⟲</button>
+    </div>
+    <div id="eq-readout" class="readout" hidden></div>
+    <div class="stage-hint">Drag: pan · Wheel: zoom</div>
+  </main>
+
+  <main class="stage" data-module="geo" hidden>
+    <canvas id="geo"></canvas>
+    <div class="zoom">
+      <button id="geo-reset" title="Reset shape">⟲</button>
+    </div>
+    <div class="stage-hint">Blue points can be dragged</div>
+  </main>
+
+  <main class="stage" data-module="func">
+    <canvas id="graph"></canvas>
+    <div class="zoom">
+      <button id="zoom-in" title="Zoom in">+</button>
+      <button id="zoom-out" title="Zoom out">−</button>
+      <button id="zoom-reset" title="Reset view">⟲</button>
+    </div>
+    <div id="readout" hidden></div>
+    <div class="stage-hint">Drag: pan · Wheel: zoom</div>
+  </main>
+
+  <script src="js/parser.js?v=5"></script>
+  <script src="js/graph.js?v=5"></script>
+  <script src="js/presets.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
+  <script src="js/geometry.js?v=5"></script>
+  <script src="js/geo-scenes.js?v=5"></script>
+  <script src="js/geo-app.js?v=5"></script>
+  <script src="js/eq-scenes.js?v=5"></script>
+  <script src="js/eq-app.js?v=5"></script>
+  <script src="js/calc-scenes.js?v=5"></script>
+  <script src="js/calc-app.js?v=5"></script>
+  <script src="js/tabs.js?v=5"></script>
+</body>
+</html>
