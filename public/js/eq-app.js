@@ -10,7 +10,7 @@
     system: 'ax + by = c,  dx + ey = f',
     quadratic: 'ax² + bx + c = 0',
     'parabola-line': 'y = ax² + bx + c,  y = mx + n',
-    inequality: 'ax² + bx + c (sign) 0',
+    inequality: T('form.ineq', 'ax² + bx + c (sign) 0'),
     'circle-line': '(x − a)² + (y − b)² = r²,  y = mx + n',
   };
   let scene = null, vals = {};
@@ -46,7 +46,7 @@
 
   function renderControls() {
     const box = $('#eq-controls');
-    box.innerHTML = `<p class="hint">General form: <span class="m">${FORMS[scene.id] || ''}</span></p>`;
+    box.innerHTML = `<p class="hint">${T('generalForm', 'General form')}: <span class="m">${FORMS[scene.id] || ''}</span></p>`;
     if (scene.select) {
       const row = document.createElement('div');
       row.className = 'select-row';

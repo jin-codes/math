@@ -19,7 +19,7 @@
         let j = i;
         while (j < s.length && /[0-9.]/.test(s[j])) j++;
         const num = parseFloat(s.slice(i, j));
-        if (isNaN(num)) throw new Error('Invalid number');
+        if (isNaN(num)) throw new Error(T('err.number', 'Invalid number'));
         tokens.push({ t: 'num', v: num });
         i = j;
       } else if (/[a-zA-Z]/.test(c)) {
@@ -47,7 +47,7 @@
         tokens.push({ t: 'op', v: c });
         i++;
       } else {
-        throw new Error(`Unknown character: ${c}`);
+        throw new Error(T('err.char', 'Unknown character: {0}', c));
       }
     }
     // 암묵적 곱셈 삽입
@@ -69,7 +69,7 @@
     const peek = () => tokens[pos];
     const isOp = (v) => peek() && peek().t === 'op' && peek().v === v;
     const expect = (v) => {
-      if (!isOp(v)) throw new Error(`Missing '${v}'`);
+      if (!isOp(v)) throw new Error(T('err.missing', "Missing '{0}'", v));
       pos++;
     };
 
@@ -101,7 +101,7 @@
     }
     function atom() {
       const tk = peek();
-      if (!tk) throw new Error('The expression is incomplete');
+      if (!tk) throw new Error(T('err.incomplete', 'The expression is incomplete'));
       pos++;
       if (tk.t === 'num') return { k: 'num', v: tk.v };
       if (tk.t === 'const') return { k: 'num', v: CONSTS[tk.v] };
@@ -124,11 +124,11 @@
         expect(')');
         return n;
       }
-      throw new Error(`Unexpected '${tk.v}'`);
+      throw new Error(T('err.unexpected', "Unexpected '{0}'", tk.v));
     }
 
     const ast = expr();
-    if (pos < tokens.length) throw new Error(`Check near '${tokens[pos].v}'`);
+    if (pos < tokens.length) throw new Error(T('err.near', "Check near '{0}'", tokens[pos].v));
     return ast;
   }
 

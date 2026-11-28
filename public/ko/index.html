@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>수학 시각화</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=1" />
+  <link rel="stylesheet" href="../style.css?v=8" />
+</head>
+<body>
+  <aside class="sidebar">
+    <header class="brand">
+      <div class="brand-row"><h1>수학 시각화</h1><a class="lang" href="../" hreflang="en" lang="en">English</a></div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="func">함수</button>
+        <button class="tab" data-tab="geo">도형</button>
+        <button class="tab" data-tab="eq">방정식</button>
+        <button class="tab" data-tab="calc">미적분</button>
+        <button class="tab" data-tab="terms">영어 용어</button>
+      </nav>
+    </header>
+
+    <div data-module="func">
+    <section>
+      <h2>주제 고르기</h2>
+      <p class="hint">누르면 선택된 함수가 바뀌어요.</p>
+      <div id="presets"></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>함수</h2>
+        <button id="add-fn" class="btn">+ 함수 추가</button>
+      </div>
+      <div id="fn-list"></div>
+      <details class="help">
+        <summary>식 입력 방법</summary>
+        <ul>
+          <li>거듭제곱 <code>x^2</code>, 곱셈 생략 <code>2x</code>, <code>3(x+1)</code></li>
+          <li>함수 <code>sqrt(x)</code> <code>abs(x)</code> <code>sin(x)</code> <code>cos(x)</code> <code>tan(x)</code> <code>ln(x)</code> <code>log(x)</code></li>
+          <li>상수 <code>pi</code>, <code>e</code></li>
+          <li>x 말고 다른 글자(a, k, p…)를 쓰면 <b>슬라이더</b>가 생겨요</li>
+          <li>글자와 함수가 붙을 땐 <code>a*sin(x)</code>처럼 <code>*</code>를 써 주세요</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="opts">
+      <label><input type="checkbox" id="opt-points" checked /> 절편·극값 표시</label>
+      <label><input type="checkbox" id="opt-tangent" /> 접선 보기 (마우스 위치)</label>
+    </section>
+    </div>
+
+    <div data-module="geo" hidden>
+      <section>
+        <h2>주제 고르기</h2>
+        <p class="hint">점을 드래그해서 모양을 바꿔 보세요.</p>
+        <div id="geo-scenes"></div>
+      </section>
+      <section>
+        <h2 id="geo-title"></h2>
+        <div id="geo-controls" class="opts"></div>
+        <div id="geo-info" class="info"></div>
+      </section>
+    </div>
+    <div data-module="eq" hidden>
+      <section>
+        <h2>주제 고르기</h2>
+        <p class="hint">계수를 바꾸면 그래프와 풀이가 같이 바뀌어요.</p>
+        <div id="eq-scenes"></div>
+      </section>
+      <section>
+        <h2 id="eq-title"></h2>
+        <div id="eq-equation" class="equation"></div>
+        <div id="eq-controls"></div>
+        <div id="eq-info" class="info"></div>
+      </section>
+    </div>
+    <div data-module="calc" hidden>
+      <section>
+        <h2>주제 고르기</h2>
+        <p class="hint">▶ 버튼으로 h → 0, n → ∞ 같은 극한 과정을 움직여 볼 수 있어요.</p>
+        <div id="calc-scenes"></div>
+      </section>
+      <section>
+        <h2 id="calc-title"></h2>
+        <div class="card-head calc-fn">
+          <span class="ylabel">f(x) =</span>
+          <input id="calc-expr" class="expr" spellcheck="false" />
+        </div>
+        <div id="calc-err" class="error"></div>
+        <div id="calc-controls"></div>
+        <div id="calc-info" class="info"></div>
+      </section>
+    </div>
+    <div data-module="terms" hidden>
+      <section>
+        <h2>헷갈리는 영어 수학 용어</h2>
+        <p class="hint">영어로 된 수학 문제에서 자주 나오고, 우리말과 헷갈리기 쉬운 표현을 모았어요. 총 <b id="gl-total"></b>개, 그중 함정 설명이 있는 용어 <b id="gl-trap-total"></b>개.</p>
+        <input id="gl-search" type="search" placeholder="검색: 영어 또는 우리말 (예: factor, 약수, at least)" />
+        <div id="gl-cats" class="chips"></div>
+      </section>
+      <section class="opts">
+        <label><input type="checkbox" id="gl-traps" /> 헷갈림 주의가 있는 것만</label>
+        <label><input type="checkbox" id="gl-quiz" /> 맞혀보기 (영어만 보고 뜻 떠올리기)</label>
+      </section>
+    </div>
+  </aside>
+
+  <main class="stage gl-main" data-module="terms" hidden>
+    <div class="gl-head"><h2>영어 수학 용어 총정리</h2><span id="gl-count"></span></div>
+    <div id="gl-cards"></div>
+  </main>
+
+  <main class="stage" data-module="calc" hidden>
+    <canvas id="calc-graph"></canvas>
+    <div class="zoom">
+      <button id="calc-zoom-in" title="확대">+</button>
+      <button id="calc-zoom-out" title="축소">−</button>
+      <button id="calc-zoom-reset" title="원래대로">⟲</button>
+    </div>
+    <div id="calc-readout" class="readout" hidden></div>
+    <div class="stage-hint">드래그: 이동 · 휠: 확대/축소</div>
+  </main>
+
+  <main class="stage" data-module="eq" hidden>
+    <canvas id="eq-graph"></canvas>
+    <div class="zoom">
+      <button id="eq-zoom-in" title="확대">+</button>
+      <button id="eq-zoom-out" title="축소">−</button>
+      <button id="eq-zoom-reset" title="원래대로">⟲</button>
+    </div>
+    <div id="eq-readout" class="readout" hidden></div>
+    <div class="stage-hint">드래그: 이동 · 휠: 확대/축소</div>
+  </main>
+
+  <main class="stage" data-module="geo" hidden>
+    <canvas id="geo"></canvas>
+    <div class="zoom">
+      <button id="geo-reset" title="처음 모양으로">⟲</button>
+    </div>
+    <div class="stage-hint">파란 점: 드래그할 수 있어요</div>
+  </main>
+
+  <main class="stage" data-module="func">
+    <canvas id="graph"></canvas>
+    <div class="zoom">
+      <button id="zoom-in" title="확대">+</button>
+      <button id="zoom-out" title="축소">−</button>
+      <button id="zoom-reset" title="원래대로">⟲</button>
+    </div>
+    <div id="readout" hidden></div>
+    <div class="stage-hint">드래그: 이동 · 휠: 확대/축소</div>
+  </main>
+
+  <!-- 계산·그리기 코드는 영어판과 같이 쓰고, 글자가 많은 장면 파일만 한국어판(js/ko/)을 씀 -->
+  <script src="../js/ko/strings.js?v=1"></script>
+  <script src="../js/strings.js?v=8"></script>
+  <script src="../js/parser.js?v=8"></script>
+  <script src="../js/graph.js?v=8"></script>
+  <script src="../js/ko/presets.js?v=1"></script>
+  <script src="../js/app.js?v=8"></script>
+  <script src="../js/geometry.js?v=8"></script>
+  <script src="../js/ko/geo-scenes.js?v=1"></script>
+  <script src="../js/geo-app.js?v=8"></script>
+  <script src="../js/ko/eq-scenes.js?v=1"></script>
+  <script src="../js/eq-app.js?v=8"></script>
+  <script src="../js/ko/calc-scenes.js?v=1"></script>
+  <script src="../js/calc-app.js?v=8"></script>
+  <script src="../js/ko/glossary.js?v=1"></script>
+  <script src="../js/tabs.js?v=8"></script>
+</body>
+</html>

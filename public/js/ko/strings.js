@@ -1,0 +1,20 @@
+// 한국어판 화면 글자 (공통 코드에서 T('키', '영어')로 불러 씀)
+window.STR = {
+  hide: '숨기기',
+  show: '보이기',
+  delete: '삭제',
+  animate: '자동 재생',
+  'fn.placeholder': '예: 2x^2 - 3x + 1',
+  tangentSlope: '접선의 기울기',
+  'err.onlyX': 'x 말고 다른 글자({0})는 쓸 수 없어요',
+  'anim.shrink': '0으로 보내기',
+  'anim.grow': 'n 늘리기',
+  'form.ineq': 'ax² + bx + c (부등호) 0',
+  generalForm: '일반형',
+  'err.number': '숫자 형식 오류',
+  'err.char': '알 수 없는 문자: {0}',
+  'err.missing': "'{0}' 가 필요해요",
+  'err.incomplete': '식이 끝나지 않았어요',
+  'err.unexpected': "'{0}' 위치가 이상해요",
+  'err.near': "'{0}' 근처를 확인해 주세요",
+};

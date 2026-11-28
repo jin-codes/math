@@ -12,7 +12,7 @@
   function compile(expr) {
     try {
       const c = window.MathParser.compile(expr);
-      if (c.params.length) throw new Error(`Only x is allowed here (found ${c.params.join(', ')})`);
+      if (c.params.length) throw new Error(T('err.onlyX', 'Only x is allowed here (found {0})', c.params.join(', ')));
       fn = (x) => c.fn(x, {});
       exprErr = null;
     } catch (e) { exprErr = e.message; }
@@ -137,7 +137,7 @@
       const row = document.createElement('div');
       row.className = 'param';
       row.innerHTML = `<span class="pname">${p.label}</span><input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${vals[p.id]}"><input class="pval" type="number" step="${p.step}" value="${fmt(vals[p.id])}">` +
-        (p.anim ? `<button class="icon-btn play" title="${p.anim === 'shrink' ? 'Send to 0' : p.anim === 'grow' ? 'Increase n' : 'Animate'}">▶</button>` : '');
+        (p.anim ? `<button class="icon-btn play" title="${p.anim === 'shrink' ? T('anim.shrink', 'Send to 0') : p.anim === 'grow' ? T('anim.grow', 'Increase n') : T('animate', 'Animate')}">▶</button>` : '');
       const [slider, num] = row.querySelectorAll('input');
       const play = row.querySelector('.play');
       sliders[p.id] = { slider, num, play };

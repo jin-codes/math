@@ -1,0 +1,301 @@
+// 미적분 장면: 극한, 미분계수, 도함수, 구분구적법, 미적분의 기본정리
+(function () {
+  const C = { blue: '#3e63dd', red: '#e5484d', green: '#30a46c', orange: '#f76b15', purple: '#8e4ec6', gray: '#8a90a0' };
+  const { draw } = window.EqUtil;
+  const MINUS = '−';
+  const n3 = (v, d = 3) => {
+    if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? MINUS + '∞' : '정의 안 됨';
+    const r = Math.round(v * 10 ** d) / 10 ** d;
+    return (Object.is(r, -0) ? 0 : r).toString().replace('-', MINUS);
+  };
+  const sw = (c) => `<span class="swatch" style="background:${c}"></span>`;
+  const m = (s) => `<span class="m">${s}</span>`;
+
+  // 수치 미분 (중앙차분)
+  const deriv = (f, x) => { const h = 1e-5 * Math.max(1, Math.abs(x)); return (f(x + h) - f(x - h)) / (2 * h); };
+  // 심프슨 공식 정적분. 중간에 정의 안 되는 점이 있으면 NaN
+  function integral(f, a, b, n = 600) {
+    if (a === b) return 0;
+    n += n % 2;
+    const h = (b - a) / n;
+    let s = f(a) + f(b);
+    for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h);
+    return (s * h) / 3;
+  }
+
+  // 사각형 칠하기
+  function rect(g, x0, x1, y, color) {
+    const ctx = g.ctx, [ax, ay] = g.toPx(x0, 0), [bx, by] = g.toPx(x1, y);
+    ctx.fillStyle = color; ctx.globalAlpha = 0.22; ctx.fillRect(ax, Math.min(ay, by), bx - ax, Math.abs(by - ay));
+    ctx.globalAlpha = 0.9; ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.strokeRect(ax, Math.min(ay, by), bx - ax, Math.abs(by - ay));
+    ctx.globalAlpha = 1;
+  }
+  function hollow(g, x, y, color) {
+    const ctx = g.ctx, [px, py] = g.toPx(x, y);
+    ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = color; ctx.stroke();
+  }
+  function label(g, x, y, text, color, dy = -14) {
+    const ctx = g.ctx, [px, py] = g.toPx(x, y);
+    ctx.font = '600 12px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const w = ctx.measureText(text).width + 8;
+    ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(px - w / 2, py + dy - 9, w, 18);
+    ctx.fillStyle = color; ctx.fillText(text, px, py + dy);
+  }
+
+  const scenes = [];
+
+  // ---------------------------------------------------------------- 1. 함수의 극한
+  scenes.push({
+    id: 'limit', group: '극한', name: '함수의 극한',
+    expr: '(x^2-1)/(x-1)',
+    fnPresets: [
+      { expr: '(x^2-1)/(x-1)', a: 1, note: '구멍 뚫린 그래프' },
+      { expr: 'sin(x)/x', a: 0 },
+      { expr: '1/x^2', a: 0, note: '∞로 발산' },
+      { expr: '1/x', a: 0, note: '좌우가 다름' },
+      { expr: 'abs(x)/x', a: 0, note: '좌극한 ≠ 우극한' },
+      { expr: 'floor(x)', a: 1, note: '계단 함수' },
+    ],
+    params: [
+      { id: 'a', label: 'a', min: -4, max: 4, step: 0.5, value: 1 },
+      { id: 'h', label: 'h', min: 0.001, max: 2, step: 0.001, value: 1.5, anim: 'shrink' },
+    ],
+    solve({ a, h }, f) {
+      const xl = a - h, xr = a + h, yl = f(xl), yr = f(xr);
+      const L = f(a - 1e-7), R = f(a + 1e-7), fa = f(a);
+      const big = 1e5;
+      const lim = (v) => (Math.abs(v) > big ? (v > 0 ? Infinity : -Infinity) : v);
+      const Ll = lim(L), Rl = lim(R);
+      const same = (Ll === Rl && !isFinite(Ll)) || (isFinite(Ll) && isFinite(Rl) && Math.abs(Ll - Rl) < 1e-3);
+      let verdict;
+      if (same && isFinite(Ll)) verdict = `좌극한 = 우극한 이므로 ${m(`lim<sub>x→${n3(a)}</sub> f(x) = ${n3((Ll + Rl) / 2)}`)}`;
+      else if (same) verdict = `좌우 모두 ${n3(Ll)}로 <b>발산</b>해요 (극한값 없음, ${m(`lim f(x) = ${n3(Ll)}`)}로 나타냄)`;
+      else verdict = '좌극한 ≠ 우극한 → <b>극한값이 존재하지 않아요</b>';
+      const rows = [1, 0.1, 0.01, 0.001].map((d) => `<tr><td>${n3(a - d, 4)}</td><td><b>${n3(f(a - d), 4)}</b></td><td>${n3(a + d, 4)}</td><td><b>${n3(f(a + d), 4)}</b></td></tr>`).join('');
+      return {
+        items: [{ color: C.blue, fn: f }],
+        overlay: (g) => {
+          draw.dashed(g, a, -1e3, a, 1e3, C.gray);
+          if (same && isFinite(Ll) && !isFinite(fa)) hollow(g, a, Ll, C.blue); // 구멍
+          if (!same) { if (isFinite(Ll)) hollow(g, a, Ll, C.blue); if (isFinite(Rl)) hollow(g, a, Rl, C.blue); }
+          if (isFinite(fa)) draw.point(g, a, fa, C.blue);
+          if (isFinite(yl)) { draw.point(g, xl, yl, C.orange); label(g, xl, yl, `x = a − h`, C.orange); draw.dashed(g, xl, 0, xl, yl, C.orange); }
+          if (isFinite(yr)) { draw.point(g, xr, yr, C.green); label(g, xr, yr, `x = a + h`, C.green); draw.dashed(g, xr, 0, xr, yr, C.green); }
+        },
+        info: `
+          <p>h를 0에 가깝게 줄이면(▶) 두 점이 x = ${n3(a)}로 다가가요.</p>
+          <table>
+            <tr><td colspan="2">${sw(C.orange)}왼쪽에서 (x → a−)</td><td colspan="2">${sw(C.green)}오른쪽에서 (x → a+)</td></tr>
+            <tr><td>x</td><td>f(x)</td><td>x</td><td>f(x)</td></tr>${rows}
+          </table>
+          <ul>
+            <li><b>좌극한</b> ${m(`lim<sub>x→a−</sub> f(x) = ${n3(Ll)}`)}, <b>우극한</b> ${m(`lim<sub>x→a+</sub> f(x) = ${n3(Rl)}`)}</li>
+            <li>함숫값 ${m(`f(${n3(a)}) = ${n3(fa)}`)} — 극한값과 함숫값은 다를 수 있어요</li>
+          </ul>
+          <div class="answer">${verdict}</div>`,
+      };
+    },
+  });
+
+  // ---------------------------------------------------------------- 2. 평균변화율 → 미분계수
+  scenes.push({
+    id: 'secant', group: '미분', name: '평균변화율과 미분계수',
+    expr: '0.25x^3-x',
+    fnPresets: [{ expr: '0.25x^3-x' }, { expr: 'x^2' }, { expr: 'sin(x)' }, { expr: '2^x' }, { expr: 'abs(x)', a: 0, note: '미분 불가능' }],
+    params: [
+      { id: 'a', label: 'a', min: -4, max: 4, step: 0.1, value: -1 },
+      { id: 'h', label: 'h', min: -3, max: 3, step: 0.001, value: 2.5, anim: 'shrink' },
+    ],
+    solve({ a, h }, f) {
+      const fa = f(a), fb = f(a + h);
+      const avg = h === 0 ? NaN : (fb - fa) / h;
+      const dl = (fa - f(a - 1e-6)) / 1e-6, dr = (f(a + 1e-6) - fa) / 1e-6;
+      const diffable = isFinite(dl) && isFinite(dr) && Math.abs(dl - dr) < 1e-3 * Math.max(1, Math.abs(dl));
+      const slope = diffable ? deriv(f, a) : NaN;
+      const items = [{ color: C.blue, fn: f }];
+      if (isFinite(avg)) items.push({ color: C.orange, fn: (x) => fa + avg * (x - a), width: 1.8 });
+      if (diffable) items.push({ color: C.green, fn: (x) => fa + slope * (x - a), width: 1.8, dash: true });
+      return {
+        items,
+        overlay: (g) => {
+          if (isFinite(avg) && isFinite(fb)) {
+            // Δx, Δy 직각삼각형
+            draw.dashed(g, a, fa, a + h, fa, C.orange); draw.dashed(g, a + h, fa, a + h, fb, C.orange);
+            label(g, a + h / 2, fa, `Δx = ${n3(h, 2)}`, C.orange, fb > fa ? 14 : -14);
+            label(g, a + h, (fa + fb) / 2, `Δy = ${n3(fb - fa, 2)}`, C.orange, 0);
+            draw.point(g, a + h, fb, C.orange, 'Q');
+          }
+          if (isFinite(fa)) draw.point(g, a, fa, C.blue, 'P');
+        },
+        info: `
+          <p>${sw(C.orange)}<b>평균변화율</b> (할선 PQ의 기울기)<br>${m(`(f(a+h) − f(a)) / h = (${n3(fb)} − ${n3(fa)}) / ${n3(h)} = <b>${n3(avg)}</b>`)}</p>
+          <p>${sw(C.green)}<b>미분계수</b> (접선의 기울기)<br>${m(`f′(${n3(a)}) = lim<sub>h→0</sub> (f(a+h) − f(a)) / h = <b>${diffable ? n3(slope) : '없음'}</b>`)}</p>
+          ${diffable ? `<div class="answer">h를 0으로 보내면(▶) 할선이 접선에 겹쳐요. 지금 차이: ${n3(Math.abs(avg - slope))}</div>`
+            : `<div class="answer">x = ${n3(a)}에서 <b>미분가능하지 않아요</b> — 왼쪽 기울기 ${n3(dl)} ≠ 오른쪽 기울기 ${n3(dr)} (뾰족한 점)</div>`}
+          <p class="hint">h를 음수로 하면 왼쪽에서 다가가요. 좌우에서 다가간 값이 같아야 미분가능해요.</p>`,
+      };
+    },
+  });
+
+  // ---------------------------------------------------------------- 3. 도함수와 그래프의 증가·감소
+  scenes.push({
+    id: 'derivative', group: '미분', name: '도함수와 증가·감소',
+    expr: 'x^3-3x',
+    fnPresets: [{ expr: 'x^3-3x' }, { expr: 'x^4-2x^2' }, { expr: '-x^3+3x^2' }, { expr: 'sin(x)' }, { expr: 'x*e^(-x)' }, { expr: 'ln(x)' }],
+    params: [],
+    toggles: [{ id: 'second', label: "이계도함수 f″ 보기", value: false }],
+    solve(o, f) {
+      const fp = (x) => deriv(f, x);
+      const fpp = (x) => { const h = 1e-3 * Math.max(1, Math.abs(x)); return (f(x + h) - 2 * f(x) + f(x - h)) / (h * h); };
+      const items = [{ color: C.blue, fn: f }, { color: C.red, fn: fp, width: 2 }];
+      if (o.second) items.push({ color: C.purple, fn: fpp, width: 1.6, dash: true });
+      // 화면 범위에서 극값 찾기
+      const ext = [];
+      for (let x = -10; x < 10; x += 0.01) {
+        const d1 = fp(x), d2 = fp(x + 0.01);
+        if (isFinite(d1) && isFinite(d2) && d1 * d2 < 0) {
+          let lo = x, hi = x + 0.01;
+          for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (fp(lo) * fp(mid) <= 0) hi = mid; else lo = mid; }
+          ext.push({ x: lo, y: f(lo), kind: d1 > 0 ? '극대' : '극소' });
+        }
+      }
+      return {
+        items,
+        overlay: (g) => {
+          // x축 아래 띠: 증가(초록)/감소(빨강)
+          const ctx = g.ctx, [, y0] = g.toPx(0, 0);
+          for (let px = 0; px < g.w; px += 2) {
+            const [x] = g.toWorld(px, 0), d = fp(x);
+            if (!isFinite(d)) continue;
+            ctx.fillStyle = d > 0 ? 'rgba(48,164,108,0.35)' : 'rgba(229,72,77,0.3)';
+            ctx.fillRect(px, y0 - 4, 2, 8);
+          }
+          for (const e of ext) {
+            draw.dashed(g, e.x, e.y, e.x, 0, C.gray);
+            draw.point(g, e.x, e.y, C.blue, `${e.kind} (${n3(e.x, 2)}, ${n3(e.y, 2)})`);
+            draw.point(g, e.x, 0, C.red);
+          }
+          // 마우스 위치: f의 접선 기울기 = f′의 높이
+          if (g.mouse) {
+            const [x] = g.toWorld(g.mouse.x, g.mouse.y), y = f(x), d = fp(x);
+            if (isFinite(y) && isFinite(d)) {
+              const L = 1.2;
+              const [ax, ay] = g.toPx(x - L, y - d * L), [bx, by] = g.toPx(x + L, y + d * L);
+              ctx.strokeStyle = C.red; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+              draw.dashed(g, x, y, x, d, C.red);
+              draw.point(g, x, d, C.red, `f′ = ${n3(d, 2)}`);
+            }
+          }
+        },
+        info: `
+          <p>${sw(C.blue)}${m('y = f(x)')} &nbsp; ${sw(C.red)}${m("y = f′(x)")} ${o.second ? `&nbsp; ${sw(C.purple)}${m('y = f″(x)')}` : ''}</p>
+          <ul>
+            <li>그래프 위에 마우스를 올리면 <b>접선의 기울기 = 도함수의 높이</b>인 걸 볼 수 있어요</li>
+            <li>${m("f′(x) > 0")} → f는 <b>증가</b> (x축 띠 초록), ${m("f′(x) < 0")} → <b>감소</b> (빨강)</li>
+            <li>${m("f′")}의 부호가 <b>+ → −</b>로 바뀌면 극대, <b>− → +</b>면 극소</li>
+            ${o.second ? `<li>${m('f″ > 0')}이면 아래로 볼록, ${m('f″ < 0')}이면 위로 볼록. 부호가 바뀌는 점이 변곡점</li>` : ''}
+          </ul>
+          <div class="answer">${ext.length ? ext.map((e) => `${e.kind}: x = ${n3(e.x, 3)}, 값 ${n3(e.y, 3)}`).join('<br>') : '−10 ≤ x ≤ 10 에서 극값이 없어요'}</div>`,
+      };
+    },
+  });
+
+  // ---------------------------------------------------------------- 4. 구분구적법 (리만 합)
+  scenes.push({
+    id: 'riemann', group: '적분', name: '정적분과 넓이 (구분구적법)',
+    expr: 'x^2',
+    fnPresets: [{ expr: 'x^2' }, { expr: '-x^2+4' }, { expr: 'sin(x)' }, { expr: 'x^3-3x' }, { expr: 'sqrt(x)' }, { expr: '1/x' }],
+    params: [
+      { id: 'a', label: 'a', min: -5, max: 5, step: 0.5, value: 0 },
+      { id: 'b', label: 'b', min: -5, max: 5, step: 0.5, value: 2 },
+      { id: 'n', label: 'n', min: 1, max: 100, step: 1, value: 4, anim: 'grow' },
+    ],
+    select: { id: 'rule', options: [['left', '왼쪽 끝'], ['right', '오른쪽 끝'], ['mid', '가운데'], ['trap', '사다리꼴']], value: 'right' },
+    solve({ a, b, n, rule }, f) {
+      const lo = Math.min(a, b), hi = Math.max(a, b), sign = b >= a ? 1 : -1;
+      const dx = (hi - lo) / n;
+      let sum = 0, bad = false;
+      const bars = [];
+      for (let i = 0; i < n; i++) {
+        const x0 = lo + i * dx, x1 = x0 + dx;
+        const y = rule === 'left' ? f(x0) : rule === 'right' ? f(x1) : rule === 'mid' ? f((x0 + x1) / 2) : (f(x0) + f(x1)) / 2;
+        if (!isFinite(y)) bad = true;
+        bars.push([x0, x1, rule === 'trap' ? [f(x0), f(x1)] : y]);
+        sum += (isFinite(y) ? y : 0) * dx;
+      }
+      sum *= sign;
+      const exact = sign * integral(f, lo, hi, 2000);
+      const ok = isFinite(exact) && !bad;
+      return {
+        items: [{ color: C.blue, fn: f }],
+        overlay: (g) => {
+          const ctx = g.ctx;
+          for (const [x0, x1, y] of bars) {
+            if (Array.isArray(y)) { // 사다리꼴
+              const [y0v, y1v] = y;
+              if (!isFinite(y0v) || !isFinite(y1v)) continue;
+              const col = y0v + y1v >= 0 ? C.green : C.red;
+              const p = [[x0, 0], [x0, y0v], [x1, y1v], [x1, 0]].map(([x, yy]) => g.toPx(x, yy));
+              ctx.fillStyle = col; ctx.globalAlpha = 0.22; ctx.beginPath(); p.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py))); ctx.closePath(); ctx.fill();
+              ctx.globalAlpha = 0.9; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
+            } else if (isFinite(y)) rect(g, x0, x1, y, y >= 0 ? C.green : C.red);
+          }
+          draw.dashed(g, a, -1e3, a, 1e3, C.gray); draw.dashed(g, b, -1e3, b, 1e3, C.gray);
+          label(g, a, 0, `a = ${n3(a)}`, '#4b5263', 16); label(g, b, 0, `b = ${n3(b)}`, '#4b5263', 16);
+        },
+        info: `
+          <p>[${n3(lo)}, ${n3(hi)}]를 <b>n = ${n}</b>등분 → 폭 ${m(`Δx = ${n3(dx, 4)}`)}</p>
+          <div class="big">사각형 넓이의 합 ${m(`Σ f(x<sub>k</sub>)Δx`)} = <b>${n3(sum, 4)}</b></div>
+          <div class="big">정적분 ${m(`∫<sub>${n3(a)}</sub><sup>${n3(b)}</sup> f(x) dx`)} ≈ <b>${ok ? n3(exact, 4) : '계산할 수 없음'}</b></div>
+          ${ok ? `<div class="answer">오차 ${n3(Math.abs(sum - exact), 4)} — n을 키우면(▶) 0에 가까워져요. 이 극한이 정적분이에요.</div>` : '<div class="answer">구간 안에 함수가 정의되지 않는 점이 있어요. a, b를 옮겨 보세요.</div>'}
+          <p class="hint">${sw(C.green)}x축 위 넓이는 +, ${sw(C.red)}x축 아래는 −로 더해져요. 그래서 정적분 = (위 넓이) − (아래 넓이).</p>`,
+      };
+    },
+  });
+
+  // ---------------------------------------------------------------- 5. 미적분의 기본정리
+  scenes.push({
+    id: 'ftc', group: '적분', name: '정적분으로 정의된 함수',
+    expr: 'x^2-2',
+    fnPresets: [{ expr: 'x^2-2' }, { expr: 'cos(x)' }, { expr: '2x' }, { expr: '1' }, { expr: '-x+1' }],
+    params: [
+      { id: 'a', label: 'a', min: -4, max: 4, step: 0.5, value: 0 },
+      { id: 'x', label: 'x', min: -4, max: 4, step: 0.01, value: 2, anim: 'sweep' },
+    ],
+    solve({ a, x }, f) {
+      const F = (t) => integral(f, a, t, 120);
+      const Fx = F(x), fx = f(x);
+      return {
+        items: [{ color: C.blue, fn: f }, { color: C.purple, fn: F, width: 2.2 }],
+        overlay: (g) => {
+          const lo = Math.min(a, x), hi = Math.max(a, x);
+          draw.fillBetween(g, f, lo, hi, x >= a ? C.green : C.orange);
+          draw.dashed(g, a, -1e3, a, 1e3, C.gray);
+          draw.dashed(g, x, fx, x, Fx, C.purple);
+          if (isFinite(fx)) draw.point(g, x, fx, C.blue, `f(x) = ${n3(fx, 2)}`);
+          if (isFinite(Fx)) {
+            const L = 1;
+            const [p1x, p1y] = g.toPx(x - L, Fx - fx * L), [p2x, p2y] = g.toPx(x + L, Fx + fx * L);
+            g.ctx.strokeStyle = C.purple; g.ctx.lineWidth = 1.5; g.ctx.beginPath(); g.ctx.moveTo(p1x, p1y); g.ctx.lineTo(p2x, p2y); g.ctx.stroke();
+            draw.point(g, x, Fx, C.purple, `F(x) = ${n3(Fx, 2)}`);
+          }
+        },
+        info: `
+          <p>${sw(C.blue)}${m('y = f(t)')} &nbsp; ${sw(C.purple)}${m('F(x) = ∫<sub>a</sub><sup>x</sup> f(t) dt')}</p>
+          <div class="big">${m(`F(${n3(x, 2)}) = ∫<sub>${n3(a)}</sub><sup>${n3(x, 2)}</sup> f(t) dt`)} = <b>${n3(Fx)}</b></div>
+          <ul>
+            <li>F(x)는 a부터 x까지 <b>칠해진 넓이</b>(x축 아래는 −)예요. x를 움직여(▶) 보세요</li>
+            <li>보라색 접선의 기울기 ${m(`F′(x) = ${n3(deriv(F, x))}`)} 와 ${m(`f(x) = ${n3(fx)}`)}가 같아요</li>
+            <li>그래서 ${m("d/dx ∫<sub>a</sub><sup>x</sup> f(t) dt = f(x)")} — <b>미분과 적분은 서로 거꾸로</b>인 연산</li>
+            <li>${m('F(a) = 0')} — 시작점에서는 넓이가 0</li>
+          </ul>`,
+      };
+    },
+  });
+
+  // 구분구적법을 '정적분으로 정의된 함수' 앞으로
+  const ri = scenes.findIndex((s) => s.id === 'riemann');
+  scenes.splice(3, 0, scenes.splice(ri, 1)[0]);
+  window.CALC_SCENES = scenes;
+})();

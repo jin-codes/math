@@ -107,10 +107,10 @@
     });
 
     const dot = h('button', {
-      class: 'dot' + (fo.visible ? '' : ' off'), style: `--c:${fo.color}`, title: fo.visible ? 'Hide' : 'Show',
+      class: 'dot' + (fo.visible ? '' : ' off'), style: `--c:${fo.color}`, title: fo.visible ? T('hide', 'Hide') : T('show', 'Show'),
       onclick: () => { fo.visible = !fo.visible; dot.classList.toggle('off', !fo.visible); syncGraph(); },
     });
-    const input = h('input', { class: 'expr', value: fo.expr, spellcheck: 'false', placeholder: 'e.g. 2x^2 - 3x + 1' });
+    const input = h('input', { class: 'expr', value: fo.expr, spellcheck: 'false', placeholder: T('fn.placeholder', 'e.g. 2x^2 - 3x + 1') });
     const err = h('div', { class: 'error' }, fo.error || '');
     const body = h('div', { class: 'card-body' });
 
@@ -125,7 +125,7 @@
     if (fo.error) input.classList.add('bad');
 
     const del = h('button', {
-      class: 'icon-btn', title: 'Delete', html: '&times;',
+      class: 'icon-btn', title: T('delete', 'Delete'), html: '&times;',
       onclick: () => {
         stopAll(fo.id);
         state.fns = state.fns.filter((f) => f !== fo);
@@ -158,7 +158,7 @@
       const valIn = h('input', { class: 'pval', type: 'number', step: String(step), value: fmt(fo.params[p]) });
       const slider = h('input', { type: 'range', min: String(min), max: String(max), step: String(step), value: String(fo.params[p]) });
       const key = `${fo.id}:${p}`;
-      const play = h('button', { class: 'icon-btn play' + (playing.has(key) ? ' on' : ''), title: 'Animate', html: playing.has(key) ? '❚❚' : '▶' });
+      const play = h('button', { class: 'icon-btn play' + (playing.has(key) ? ' on' : ''), title: T('animate', 'Animate'), html: playing.has(key) ? '❚❚' : '▶' });
 
       const set = (v, fromSlider) => {
         if (!(p in fo.params)) return;
@@ -221,7 +221,7 @@
     readout.hidden = false;
     let html = `x = <b>${fmt(info.x)}</b>, y = <b>${fmt(info.y)}</b>`;
     if (info.on) html = `<span class="sw" style="background:${info.on.color}"></span>` + html;
-    if (info.slope != null && isFinite(info.slope)) html += `<br>Tangent slope = <b>${fmt(info.slope)}</b>`;
+    if (info.slope != null && isFinite(info.slope)) html += `<br>${T('tangentSlope', 'Tangent slope')} = <b>${fmt(info.slope)}</b>`;
     readout.innerHTML = html;
   };
 
