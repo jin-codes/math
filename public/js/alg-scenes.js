@@ -144,17 +144,22 @@
       const zero = posX > 0 && negX > 0;
       const f1 = `(${poly([[a, 'x'], [b, '']])})`, f2 = `(${poly([[c, 'x'], [d, '']])})`;
       const factored = f1 === f2 ? `${f1}²` : f1 + f2; // 같은 인수 두 번이면 제곱으로
-      const expanded = poly([[ac, 'x²'], [mid, 'x'], [bd, '']]);
+      // 전개식의 각 항을 해당 타일 색으로 (그림과 식을 바로 잇기)
+      const cpoly = (terms) => terms.filter(([k]) => k !== 0).map(([k, v, col], i) =>
+        `${i ? (k < 0 ? ' − ' : ' + ') : k < 0 ? '−' : ''}<span style="color:${col}">${poly([[Math.abs(k), v]])}</span>`).join('') || '0';
+      const expanded = cpoly([[ac, 'x²', C.x2], [mid, 'x', mid < 0 ? C.neg : C.x], [bd, '', bd < 0 ? C.neg : C.one]]);
+      const hasNeg = b < 0 || d < 0;
+      const cnt = (v, col) => `<b class="cnt" style="color:${col}">${frac(v)}</b>`;
       return `
         <div class="big">${m(`${factored} = ${expanded}`)}</div>
-        <table>
-          <tr><td>${sw(C.x2)}x² ${T('alg.area.tile', 'tiles')}</td><td>a × c = <b>${ac}</b></td></tr>
-          <tr><td>${sw(C.x)}x ${T('alg.area.tile', 'tiles')}</td><td>a × d + b × c = ${par(a)}·${par(d)} + ${par(b)}·${par(c)} = <b>${frac(mid)}</b></td></tr>
-          <tr><td>${sw(C.one)}1 ${T('alg.area.tile', 'tiles')}</td><td>b × d = <b>${frac(bd)}</b></td></tr>
+        <div class="key">${T('alg.area.idea', 'The rectangle’s <b>width × height</b> is the product, and the <b>sum of the tiles</b> is the expanded form. Factoring is the same picture read backwards.')}</div>
+        <table class="tiles">
+          <tr><td>${sw(C.x2)}x² ${T('alg.area.tile', 'tiles')}</td><td>a × c = ${cnt(ac, C.x2)}</td></tr>
+          <tr><td>${sw(C.x)}x ${T('alg.area.tile', 'tiles')}</td><td>a × d + b × c = ${par(a)}·${par(d)} + ${par(b)}·${par(c)} = ${cnt(mid, mid < 0 ? C.neg : C.x)}</td></tr>
+          <tr><td>${sw(C.one)}1 ${T('alg.area.tile', 'tiles')}</td><td>b × d = ${cnt(bd, bd < 0 ? C.neg : C.one)}</td></tr>
         </table>
         <ul>
-          <li>${T('alg.area.idea', 'The rectangle’s <b>width × height</b> is the product, and the <b>sum of the tiles</b> is the expanded form. Factoring is the same picture read backwards.')}</li>
-          <li>${T('alg.area.neg', '{0}Red tiles are negative (one side is negative).', sw(C.neg))}</li>
+          ${hasNeg ? `<li>${T('alg.area.neg', '{0}Red tiles are negative (one side is negative).', sw(C.neg))}</li>` : ''}
           ${zero ? `<li>${T('alg.area.zero', 'There are both + and − x tiles: each pair cancels out (a <b>zero pair</b>), leaving {0}.', poly([[mid, 'x']]))}</li>` : ''}
           <li>${T('alg.area.x', 'Move the x slider: the picture changes but the identity always holds, because x can be any number.')}</li>
         </ul>`;

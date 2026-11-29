@@ -226,3 +226,7 @@ code { background: #eef0f4; border-radius: 4px; padding: 0 4px; font-size: 12px;
 .steps li.now { color: #1f2430; font-weight: 600; }
 .steps li:not(.now) { color: #6b7180; }
 #alg-controls .select-row button { font-size: 13px; white-space: nowrap; padding: 5px 4px; }
+.info .key { margin: 10px 0 8px; padding: 9px 12px; background: #eef1fd; border-left: 4px solid #3e63dd; border-radius: 6px; font-size: 14.5px; line-height: 1.55; color: #1f2430; }
+.info .key b { color: #2a3fa8; }
+.info table.tiles td { padding: 3px 6px 3px 0; }
+.info .cnt { font-size: 16px; }
