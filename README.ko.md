@@ -4,7 +4,7 @@
 
 수학 개념을 그림으로 보여 주는 웹 앱이에요. 그래프를 끌어 보고, 도형의 점을 옮겨 보고, 저울로 방정식을 풀어요. 숫자를 바꾸면 그림과 설명이 같이 바뀌어요.
 
-**사이트:** https://math.stories-lab.com/ko/ · 영어판: https://math.stories-lab.com
+**사이트:** https://math.stories-lab.com/ko/ (앱 바로 열기: [/ko/app/](https://math.stories-lab.com/ko/app/)) · 영어판: https://math.stories-lab.com
 
 ![대수 탭: (x + 2)(x + 3)을 타일 넓이 모형으로 나타낸 그림](docs/screenshots/alg.png)
 
@@ -31,7 +31,7 @@
 python3 serve.py
 ```
 
-그다음 http://localhost:5178/ko/ 를 열어요. `serve.py`는 `public/` 폴더를 캐시 없이 보여 줘서, 파일을 고치고 새로고침하면 바로 반영돼요.
+그다음 http://localhost:5178/ko/ (소개 페이지) 또는 http://localhost:5178/ko/app/ (앱)을 열어요. `serve.py`는 `public/` 폴더를 캐시 없이 보여 줘서, 파일을 고치고 새로고침하면 바로 반영돼요.
 
 코드 구조, 장면 추가 방법, 배포 방법은 [영어 README](README.md#how-the-code-is-organized)에 있어요. 코드 주석은 한국어예요.
 

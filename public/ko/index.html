@@ -3,195 +3,234 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>수학 시각화</title>
+  <!-- 예전 주소(/ko/#alg 같은 탭 링크)로 오면 앱으로 바로 보내기 -->
+  <script>
+    (function () {
+      var t = location.hash.slice(1);
+      if (['func', 'alg', 'geo', 'eq', 'calc', 'terms'].indexOf(t) >= 0) location.replace('app/#' + t);
+    })();
+  </script>
+  <title>수학 시각화: 수학 개념을 움직이는 그림으로 (무료)</title>
+  <meta name="description" content="브라우저에서 바로 쓰는 무료 수학 시각화 도구예요. 그래프와 도형을 끌고 슬라이더를 움직이면 그림과 풀이 설명이 함께 바뀌어요. 함수, 대수, 도형, 방정식, 미적분, 헷갈리는 영어 수학 용어 정리. 가입 없이 무료." />
+  <link rel="canonical" href="https://math.stories-lab.com/ko/" />
+  <link rel="alternate" hreflang="ko" href="https://math.stories-lab.com/ko/" />
+  <link rel="alternate" hreflang="en" href="https://math.stories-lab.com/" />
+  <link rel="alternate" hreflang="x-default" href="https://math.stories-lab.com/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=1" />
-  <link rel="stylesheet" href="../style.css?v=13" />
+  <link rel="stylesheet" href="../landing.css?v=2" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="수학 시각화" />
+  <meta property="og:title" content="수학 시각화: 수학 개념을 움직이는 그림으로" />
+  <meta property="og:description" content="무료, 설치 없이 브라우저에서. 끌고 움직이면 그림과 설명이 함께 바뀌어요." />
+  <meta property="og:url" content="https://math.stories-lab.com/ko/" />
+  <meta property="og:image" content="https://math.stories-lab.com/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "수학 시각화 (Math Visualizer)",
+    "url": "https://math.stories-lab.com/ko/",
+    "description": "수학 개념을 그림으로 보여 주는 무료 웹 앱. 모든 숫자를 슬라이더나 드래그로 바꿀 수 있고, 그림과 단계별 설명이 함께 바뀐다.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "웹 브라우저",
+    "browserRequirements": "JavaScript 필요",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "inLanguage": "ko",
+    "image": "https://math.stories-lab.com/img/og.png",
+    "screenshot": "https://math.stories-lab.com/img/ko-alg.jpg",
+    "featureList": [
+      "y = f(x) 그래프 그리기, 문자는 슬라이더로 조절",
+      "넓이 모형(타일)으로 다항식 전개와 인수분해",
+      "타일로 완전제곱식 만들기",
+      "저울로 일차방정식 풀기",
+      "수직선에서 절댓값을 거리로 보기",
+      "음수로 나누면 부등호 방향이 바뀌는 이유",
+      "등차·등비수열과 등차수열의 합",
+      "삼각형과 원의 점을 끌어 각, 오심, 피타고라스 정리, 삼각비 확인",
+      "방정식·부등식을 분수와 근호로 정확하게 풀이",
+      "극한, 미분, 리만 합, 미적분의 기본 정리를 애니메이션으로",
+      "헷갈리는 영어 수학 용어 87개 정리와 맞혀보기"
+    ],
+    "audience": { "@type": "EducationalAudience", "educationalRole": ["student", "teacher", "parent"] }
+  }
+  </script>
 </head>
 <body>
-  <aside class="sidebar">
-    <header class="brand">
-      <div class="brand-row"><h1>수학 시각화</h1><a class="lang" href="../" hreflang="en" lang="en">English</a></div>
-      <nav class="tabs">
-        <button class="tab active" data-tab="func">함수</button>
-        <button class="tab" data-tab="alg">대수</button>
-        <button class="tab" data-tab="geo">도형</button>
-        <button class="tab" data-tab="eq">방정식</button>
-        <button class="tab" data-tab="calc">미적분</button>
-        <button class="tab" data-tab="terms">영어 용어</button>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="../favicon.svg?v=1" alt="" width="26" height="26" />수학 시각화</a>
+      <nav aria-label="메뉴">
+        <a href="#explore">둘러보기</a>
+        <a href="#how">사용법</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a class="lang" href="../" hreflang="en" lang="en">English</a>
+        <a class="btn primary small" href="app/">무료로 시작</a>
       </nav>
-    </header>
-
-    <div data-module="func">
-    <section>
-      <h2>주제 고르기</h2>
-      <p class="hint">누르면 선택된 함수가 바뀌어요.</p>
-      <div id="presets"></div>
-    </section>
-
-    <section>
-      <div class="sec-head">
-        <h2>함수</h2>
-        <button id="add-fn" class="btn">+ 함수 추가</button>
-      </div>
-      <div id="fn-list"></div>
-      <details class="help">
-        <summary>식 입력 방법</summary>
-        <ul>
-          <li>거듭제곱 <code>x^2</code>, 곱셈 생략 <code>2x</code>, <code>3(x+1)</code></li>
-          <li>함수 <code>sqrt(x)</code> <code>abs(x)</code> <code>sin(x)</code> <code>cos(x)</code> <code>tan(x)</code> <code>ln(x)</code> <code>log(x)</code></li>
-          <li>상수 <code>pi</code>, <code>e</code></li>
-          <li>x 말고 다른 글자(a, k, p…)를 쓰면 <b>슬라이더</b>가 생겨요</li>
-          <li>글자와 함수가 붙을 땐 <code>a*sin(x)</code>처럼 <code>*</code>를 써 주세요</li>
-        </ul>
-      </details>
-    </section>
-
-    <section class="opts">
-      <label><input type="checkbox" id="opt-points" checked /> 절편·극값 표시</label>
-      <label><input type="checkbox" id="opt-tangent" /> 접선 보기 (마우스 위치)</label>
-    </section>
     </div>
+  </header>
 
-    <div data-module="alg" hidden>
-      <section>
-        <h2>주제 고르기</h2>
-        <p class="hint">식을 넓이, 저울, 수직선 같은 그림으로 봐요.</p>
-        <div id="alg-scenes"></div>
-      </section>
-      <section>
-        <h2 id="alg-title"></h2>
-        <div id="alg-equation" class="equation"></div>
-        <div id="alg-controls"></div>
-        <div id="alg-info" class="info"></div>
-      </section>
-    </div>
-    <div data-module="geo" hidden>
-      <section>
-        <h2>주제 고르기</h2>
-        <p class="hint">점을 드래그해서 모양을 바꿔 보세요.</p>
-        <div id="geo-scenes"></div>
-      </section>
-      <section>
-        <h2 id="geo-title"></h2>
-        <div id="geo-controls" class="opts"></div>
-        <div id="geo-info" class="info"></div>
-      </section>
-    </div>
-    <div data-module="eq" hidden>
-      <section>
-        <h2>주제 고르기</h2>
-        <p class="hint">계수를 바꾸면 그래프와 풀이가 같이 바뀌어요.</p>
-        <div id="eq-scenes"></div>
-      </section>
-      <section>
-        <h2 id="eq-title"></h2>
-        <div id="eq-equation" class="equation"></div>
-        <div id="eq-controls"></div>
-        <div id="eq-info" class="info"></div>
-      </section>
-    </div>
-    <div data-module="calc" hidden>
-      <section>
-        <h2>주제 고르기</h2>
-        <p class="hint">▶ 버튼으로 h → 0, n → ∞ 같은 극한 과정을 움직여 볼 수 있어요.</p>
-        <div id="calc-scenes"></div>
-      </section>
-      <section>
-        <h2 id="calc-title"></h2>
-        <div class="card-head calc-fn">
-          <span class="ylabel">f(x) =</span>
-          <input id="calc-expr" class="expr" spellcheck="false" />
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <h1 id="hero-title">수학을 보고,<br /><em>직접 움직여 봐요.</em></h1>
+          <p class="lead">수학 시각화는 수학 개념을 만질 수 있는 그림으로 보여 줘요. 점을 끌고 슬라이더를 움직이면 그래프와 도형, 설명이 함께 바뀌어요.</p>
+          <div class="cta">
+            <a class="btn primary" href="app/">무료로 시작하기 →</a>
+            <a class="btn ghost" href="#explore">무엇이 있는지 보기</a>
+          </div>
+          <ul class="badges">
+            <li>완전 무료</li>
+            <li>가입 없음</li>
+            <li>브라우저에서 바로, 휴대폰도 OK</li>
+            <li>한국어 &amp; English</li>
+          </ul>
         </div>
-        <div id="calc-err" class="error"></div>
-        <div id="calc-controls"></div>
-        <div id="calc-info" class="info"></div>
-      </section>
-    </div>
-    <div data-module="terms" hidden>
-      <section>
-        <h2>헷갈리는 영어 수학 용어</h2>
-        <p class="hint">영어로 된 수학 문제에서 자주 나오고, 우리말과 헷갈리기 쉬운 표현을 모았어요. 총 <b id="gl-total"></b>개, 그중 함정 설명이 있는 용어 <b id="gl-trap-total"></b>개.</p>
-        <input id="gl-search" type="search" placeholder="검색: 영어 또는 우리말 (예: factor, 약수, at least)" />
-        <div id="gl-cats" class="chips"></div>
-      </section>
-      <section class="opts">
-        <label><input type="checkbox" id="gl-traps" /> 헷갈림 주의가 있는 것만</label>
-        <label><input type="checkbox" id="gl-quiz" /> 맞혀보기 (영어만 보고 뜻 떠올리기)</label>
-      </section>
-    </div>
-    <footer class="side-foot">
-      다른 도구: <a href="https://geometry-extractor.stories-lab.com/" target="_blank" rel="noopener">기하 문제 추출기 ↗</a>
-      <span>기하 문제 글을 그림으로 바꿔 줘요</span>
-    </footer>
-  </aside>
+        <figure class="shot">
+          <img src="../img/ko-alg.jpg" width="1200" height="712" alt="대수 탭: (x + 2)(x + 3)을 x², x, 1 타일로 된 직사각형으로 그려서 x² + 5x + 6과 같음을 보여 주는 화면" />
+        </figure>
+      </div>
+    </section>
 
-  <main class="stage gl-main" data-module="terms" hidden>
-    <div class="gl-head"><h2>영어 수학 용어 총정리</h2><span id="gl-count"></span></div>
-    <div id="gl-cards"></div>
+    <section id="explore" class="alt" aria-labelledby="explore-title">
+      <div class="wrap">
+        <div class="sec-title">
+          <h2 id="explore-title">탭 6개, 움직이는 장면 약 40개</h2>
+          <p>장면마다 직접 조절하는 그림과, 바꿀 때마다 새로 쓰이는 설명이 있어요.</p>
+        </div>
+        <ul class="cards">
+          <li class="card">
+            <img src="../img/ko-func.jpg" width="1200" height="712" loading="lazy" alt="함수 탭: 꼭짓점, 절편, 축이 표시된 포물선" />
+            <div class="body">
+              <h3>함수</h3>
+              <p>y = f(x)를 직접 입력해요. a, k 같은 문자는 슬라이더가 돼요. 절편과 극값을 표시하고, 마우스 위치에 접선을 그려요. 일차함수부터 삼각함수까지 예시가 있어요.</p>
+              <a class="open" href="app/#func">함수 열기 →</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="../img/ko-alg.jpg" width="1200" height="712" loading="lazy" alt="대수 탭: 곱셈 공식을 타일 넓이 모형으로 나타낸 화면" />
+            <div class="body">
+              <h3>대수</h3>
+              <p>타일로 전개·인수분해, 완전제곱식 만들기, 저울로 방정식 풀기, 절댓값을 거리로 읽기, 수열을 막대로 보기.</p>
+              <a class="open" href="app/#alg">대수 열기 →</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="../img/ko-geo.jpg" width="1200" height="712" loading="lazy" alt="도형 탭: 꼭짓점을 끌 수 있는 삼각형과 세 내각의 합 180도" />
+            <div class="body">
+              <h3>도형</h3>
+              <p>꼭짓점을 끌면서 무엇이 변하지 않는지 확인해요. 내각의 합, 삼각형의 오심, 피타고라스 정리, 삼각비, 원주각과 중심각.</p>
+              <a class="open" href="app/#geo">도형 열기 →</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="../img/ko-eq.jpg" width="1200" height="712" loading="lazy" alt="방정식 탭: 그래프 옆에 단계별 풀이가 나오는 화면" />
+            <div class="body">
+              <h3>방정식</h3>
+              <p>일차·이차방정식, 연립방정식, 포물선과 직선, 부등식. 그래프 옆에서 분수와 근호로 정확하게 한 단계씩 풀어 줘요.</p>
+              <a class="open" href="app/#eq">방정식 열기 →</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="../img/ko-calc.jpg" width="1200" height="712" loading="lazy" alt="미적분 탭: h가 0으로 갈 때 양쪽에서 다가가는 극한" />
+            <div class="body">
+              <h3>미적분</h3>
+              <p>▶를 누르면 h → 0, n → ∞가 움직여요. 극한, 할선이 접선이 되는 과정, 도함수와 증가·감소, 리만 합, 미적분의 기본 정리.</p>
+              <a class="open" href="app/#calc">미적분 열기 →</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="../img/ko-terms.jpg" width="1200" height="712" loading="lazy" alt="영어 용어 탭: sum, difference, product 같은 영어 수학 용어 카드와 헷갈림 주의 설명" />
+            <div class="body">
+              <h3>영어 용어</h3>
+              <p>영어로 된 수학 문제에서 헷갈리기 쉬운 용어 87개. factor와 multiple처럼 뜻이 뒤바뀌기 쉬운 것에는 주의 설명이 있고, 맞혀보기 모드도 있어요.</p>
+              <a class="open" href="app/#terms">영어 용어 열기 →</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="sec-title">
+          <h2 id="how-title">사용법</h2>
+          <p>강의를 들을 필요 없어요. 바꿔 보고, 무엇이 달라지는지 보면 돼요.</p>
+        </div>
+        <ol class="steps3">
+          <li><h3>주제 고르기</h3><p>탭과 장면을 골라요. 예: "완전제곱식 만들기", "원주각과 중심각".</p></li>
+          <li><h3>바꿔 보기</h3><p>슬라이더를 움직이거나 점을 끌거나 식을 직접 입력해요. 단계 버튼으로 풀이를 한 걸음씩 따라가요.</p></li>
+          <li><h3>이유 읽기</h3><p>옆 칸에서 지금 그 숫자에 맞는 설명이 나와요. 정확한 답과 특별한 경우도 짚어 줘요.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="alt" aria-labelledby="ideas-title">
+      <div class="wrap">
+        <div class="sec-title">
+          <h2 id="ideas-title">그림으로 답하는 질문들</h2>
+        </div>
+        <ul class="ideas">
+          <li><b>왜 (x + 2)(x + 3) = x² + 5x + 6일까?</b><span>그 두 변으로 직사각형을 그리고 타일을 세어 봐요.</span></li>
+          <li><b>음수로 나누면 왜 부등호가 바뀔까?</b><span>x와 −2x + 1을 선으로 이으면 선들이 엇갈려요. 순서가 뒤집혀요.</span></li>
+          <li><b>삼각형의 세 각은 왜 항상 180°일까?</b><span>아무 꼭짓점이나 끌어 봐요. 합은 그대로예요.</span></li>
+          <li><b>|x − 3| &lt; 2는 무슨 뜻일까?</b><span>수직선에서 3까지의 거리가 2보다 가까운 점들이에요.</span></li>
+          <li><b>할선은 어떻게 접선이 될까?</b><span>▶를 누르고 h가 0으로 줄어드는 걸 봐요.</span></li>
+          <li><b>1 + 2 + … + 100은 왜 5050일까?</b><span>계단을 쌓고, 뒤집은 계단을 붙이고, 직사각형을 반으로.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="sec-title"><h2 id="faq-title">자주 묻는 질문</h2></div>
+        <div class="faq">
+          <details open>
+            <summary>정말 무료예요?</summary>
+            <p>네. 모든 탭과 장면을 무료로 쓸 수 있어요. 계정도, 가입도, 광고도 없어요.</p>
+          </details>
+          <details>
+            <summary>설치해야 하나요?</summary>
+            <p>아니요. 컴퓨터, 태블릿, 휴대폰의 브라우저에서 바로 열려요. 손가락으로 끌어도 돼요.</p>
+          </details>
+          <details>
+            <summary>누구를 위한 건가요?</summary>
+            <p>수학을 배우거나 가르치는 누구나요. 공식이 왜 성립하는지 보고 싶은 학생, 수업에서 움직이는 그림을 보여 주고 싶은 선생님, 숙제를 도와주는 부모님, 영어로 된 수학 시험을 준비하는 사람까지.</p>
+          </details>
+          <details>
+            <summary>특정 탭으로 바로 가는 링크를 줄 수 있나요?</summary>
+            <p>네. 탭마다 주소가 있어요. 예를 들어 도형 탭은 <a href="app/#geo">math.stories-lab.com/ko/app/#geo</a>예요.</p>
+          </details>
+          <details>
+            <summary>영어판도 있나요?</summary>
+            <p>네, <a href="../" hreflang="en">math.stories-lab.com</a>에 있어요. 영어판에는 SAT 문제를 그래프로 푸는 SAT Tricks 탭이 있어요.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt final" aria-labelledby="final-title">
+      <div class="wrap">
+        <h2 id="final-title">10초면 첫 장면을 열 수 있어요</h2>
+        <p>무료, 브라우저에서 바로, 가입 없이.</p>
+        <a class="btn primary" href="app/">수학 시각화 열기 →</a>
+      </div>
+    </section>
   </main>
 
-  <main class="stage" data-module="calc" hidden>
-    <canvas id="calc-graph"></canvas>
-    <div class="zoom">
-      <button id="calc-zoom-in" title="확대">+</button>
-      <button id="calc-zoom-out" title="축소">−</button>
-      <button id="calc-zoom-reset" title="원래대로">⟲</button>
+  <footer>
+    <div class="wrap">
+      <span>수학 시각화 · 무료</span>
+      <span>다른 도구: <a href="https://geometry-extractor.stories-lab.com/" target="_blank" rel="noopener">기하 문제 추출기 ↗</a> · <a href="../" hreflang="en" lang="en">English</a></span>
     </div>
-    <div id="calc-readout" class="readout" hidden></div>
-    <div class="stage-hint">드래그: 이동 · 휠: 확대/축소</div>
-  </main>
-
-  <main class="stage" data-module="eq" hidden>
-    <canvas id="eq-graph"></canvas>
-    <div class="zoom">
-      <button id="eq-zoom-in" title="확대">+</button>
-      <button id="eq-zoom-out" title="축소">−</button>
-      <button id="eq-zoom-reset" title="원래대로">⟲</button>
-    </div>
-    <div id="eq-readout" class="readout" hidden></div>
-    <div class="stage-hint">드래그: 이동 · 휠: 확대/축소</div>
-  </main>
-
-  <main class="stage" data-module="alg" hidden>
-    <canvas id="alg-canvas"></canvas>
-  </main>
-
-  <main class="stage" data-module="geo" hidden>
-    <canvas id="geo"></canvas>
-    <div class="zoom">
-      <button id="geo-reset" title="처음 모양으로">⟲</button>
-    </div>
-    <div class="stage-hint">파란 점: 드래그할 수 있어요</div>
-  </main>
-
-  <main class="stage" data-module="func">
-    <canvas id="graph"></canvas>
-    <div class="zoom">
-      <button id="zoom-in" title="확대">+</button>
-      <button id="zoom-out" title="축소">−</button>
-      <button id="zoom-reset" title="원래대로">⟲</button>
-    </div>
-    <div id="readout" hidden></div>
-    <div class="stage-hint">드래그: 이동 · 휠: 확대/축소</div>
-  </main>
-
-  <!-- 계산·그리기 코드는 영어판과 같이 쓰고, 글자가 많은 장면 파일만 한국어판(js/ko/)을 씀 -->
-  <script src="../js/ko/strings.js?v=11"></script>
-  <script src="../js/strings.js?v=8"></script>
-  <script src="../js/parser.js?v=8"></script>
-  <script src="../js/graph.js?v=8"></script>
-  <script src="../js/ko/presets.js?v=1"></script>
-  <script src="../js/app.js?v=8"></script>
-  <script src="../js/geometry.js?v=9"></script>
-  <script src="../js/ko/geo-scenes.js?v=2"></script>
-  <script src="../js/geo-app.js?v=8"></script>
-  <script src="../js/ko/eq-scenes.js?v=1"></script>
-  <script src="../js/eq-app.js?v=8"></script>
-  <script src="../js/alg-scenes.js?v=16"></script>
-  <script src="../js/alg-app.js?v=2"></script>
-  <script src="../js/ko/calc-scenes.js?v=1"></script>
-  <script src="../js/calc-app.js?v=8"></script>
-  <script src="../js/ko/glossary.js?v=1"></script>
-  <script src="../js/tabs.js?v=8"></script>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,27 @@
+# Math Visualizer
+
+> A free web app that shows math concepts as interactive pictures. Every number can be changed with a slider or by dragging, and the picture and a step-by-step explanation update together. No account, no sign-up, no install; it runs in any modern browser, including phones. Available in English and Korean.
+
+- Landing page (English): https://math.stories-lab.com/
+- App (English): https://math.stories-lab.com/app/
+- Landing page (Korean): https://math.stories-lab.com/ko/
+- App (Korean): https://math.stories-lab.com/ko/app/
+
+The app is a single page with tabs. Each tab can be opened directly with a URL hash, e.g. https://math.stories-lab.com/app/#geo. The pictures are drawn on a canvas with JavaScript, so a page fetch without a browser shows the controls but not the drawings.
+
+## Tabs and scenes
+
+- [Functions](https://math.stories-lab.com/app/#func): type any y = f(x); letters such as a, k, p become sliders. Marks intercepts and extrema; a tangent line follows the mouse. Presets: linear, quadratic (vertex and standard form), cubic, absolute value, rational, square root, exponential, logarithmic, trigonometric.
+- [Algebra](https://math.stories-lab.com/app/#alg): expanding and factoring with an area model of tiles; completing the square in three steps; solving linear equations on a balance scale; absolute value as distance on a number line; why an inequality sign flips when dividing by a negative number; arithmetic and geometric sequences as bars; the sum of an arithmetic sequence by adding a flipped copy.
+- [Geometry](https://math.stories-lab.com/app/#geo): draggable points. Interior and exterior angles of a triangle; triangle centers; Pythagorean theorem; trig ratios (sin, cos, tan); inscribed and central angles; dividing a segment in a ratio.
+- [Equations](https://math.stories-lab.com/app/#eq): linear equations, systems of linear equations, quadratic equations, a parabola and a line, a circle and a line, linear and quadratic inequalities. Worked solutions in exact form (fractions, simplified roots) next to the graph.
+- [Calculus](https://math.stories-lab.com/app/#calc): limits; average rate of change becoming the derivative; derivative and monotonicity; Riemann sums and definite integrals; the fundamental theorem of calculus. Animations for h → 0 and n → ∞.
+- [SAT Tricks](https://math.stories-lab.com/app/#sat) (English page): a multi-line graphing calculator with worked SAT-style problems: solving by graphing, systems, maximum and minimum, finding a constant with a slider, number of solutions, systems of inequalities, circles, line of best fit from a table.
+- [English math terms](https://math.stories-lab.com/ko/app/#terms) (Korean page): 87 English math terms that Korean speakers often confuse (e.g. factor vs. multiple, "difference of a and b"), with warnings and a quiz mode.
+
+## Facts
+
+- Price: free. No account, no ads.
+- Languages: English (/), Korean (/ko/).
+- Works offline once loaded: no server calls after the page loads.
+- Related tool by the same author: Geometry Extractor (https://geometry-extractor.stories-lab.com/), which turns a geometry word problem into a figure.

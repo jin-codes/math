@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://math.stories-lab.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://math.stories-lab.com/ko/" />
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://math.stories-lab.com/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://math.stories-lab.com/" />
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url><loc>https://math.stories-lab.com/app/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://math.stories-lab.com/ko/app/</loc><lastmod>2026-11-29</lastmod></url>
+</urlset>

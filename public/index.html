@@ -3,222 +3,235 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Math Visualizer</title>
+  <!-- 예전 주소(/#alg 같은 탭 링크)로 오면 앱으로 바로 보내기 -->
+  <script>
+    (function () {
+      var t = location.hash.slice(1);
+      if (['func', 'alg', 'geo', 'eq', 'calc', 'sat'].indexOf(t) >= 0) location.replace('app/#' + t);
+    })();
+  </script>
+  <title>Math Visualizer: see math ideas as interactive pictures (free)</title>
+  <meta name="description" content="A free, interactive math visualizer that runs in the browser. Drag graphs and shapes, move sliders, and watch the picture and a step-by-step explanation update together. Functions, algebra, geometry, equations, calculus and SAT graphing tricks. No sign-up." />
+  <link rel="canonical" href="https://math.stories-lab.com/" />
+  <link rel="alternate" hreflang="en" href="https://math.stories-lab.com/" />
+  <link rel="alternate" hreflang="ko" href="https://math.stories-lab.com/ko/" />
+  <link rel="alternate" hreflang="x-default" href="https://math.stories-lab.com/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1" />
-  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="stylesheet" href="landing.css?v=2" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Math Visualizer" />
+  <meta property="og:title" content="Math Visualizer: see math ideas as interactive pictures" />
+  <meta property="og:description" content="Free and in the browser. Drag, slide, and watch the picture and the explanation change together." />
+  <meta property="og:url" content="https://math.stories-lab.com/" />
+  <meta property="og:image" content="https://math.stories-lab.com/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Math Visualizer",
+    "url": "https://math.stories-lab.com/",
+    "description": "A free, interactive web app that shows math concepts as pictures. Every number can be changed with a slider or by dragging, and the picture and a step-by-step explanation update together.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any (runs in a web browser)",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "inLanguage": ["en", "ko"],
+    "image": "https://math.stories-lab.com/img/og.png",
+    "screenshot": "https://math.stories-lab.com/img/alg.jpg",
+    "featureList": [
+      "Graph any function y = f(x), with sliders for parameters",
+      "Expand and factor polynomials with an area model of tiles",
+      "Complete the square with tiles",
+      "Solve linear equations on a balance scale",
+      "Absolute value as distance on a number line",
+      "See why an inequality sign flips when dividing by a negative number",
+      "Arithmetic and geometric sequences, and the sum of an arithmetic sequence",
+      "Drag the points of triangles and circles: angles, centers, Pythagorean theorem, trig ratios",
+      "Equations and inequalities with exact worked solutions",
+      "Limits, derivatives, Riemann sums and the fundamental theorem of calculus, with animations",
+      "SAT-style graphing calculator with worked problems",
+      "Korean version with a glossary of confusing English math terms"
+    ],
+    "audience": { "@type": "EducationalAudience", "educationalRole": ["student", "teacher", "parent"] }
+  }
+  </script>
 </head>
 <body>
-  <aside class="sidebar">
-    <header class="brand">
-      <div class="brand-row"><h1>Math Visualizer</h1><a class="lang" href="ko/" hreflang="ko" lang="ko">한국어</a></div>
-      <nav class="tabs">
-        <button class="tab active" data-tab="func">Functions</button>
-        <button class="tab" data-tab="alg">Algebra</button>
-        <button class="tab" data-tab="geo">Geometry</button>
-        <button class="tab" data-tab="eq">Equations</button>
-        <button class="tab" data-tab="calc">Calculus</button>
-        <button class="tab" data-tab="sat">SAT Tricks</button>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg?v=1" alt="" width="26" height="26" />Math Visualizer</a>
+      <nav aria-label="Main">
+        <a href="#explore">What's inside</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a class="lang" href="ko/" hreflang="ko" lang="ko">한국어</a>
+        <a class="btn primary small" href="app/">Try it free</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <div data-module="func">
-    <section>
-      <h2>Choose a topic</h2>
-      <p class="hint">Click to replace the selected function.</p>
-      <div id="presets"></div>
-    </section>
-
-    <section>
-      <div class="sec-head">
-        <h2>Functions</h2>
-        <button id="add-fn" class="btn">+ Add function</button>
-      </div>
-      <div id="fn-list"></div>
-      <details class="help">
-        <summary>How to type expressions</summary>
-        <ul>
-          <li>Powers <code>x^2</code>; implied multiplication <code>2x</code>, <code>3(x+1)</code></li>
-          <li>Functions <code>sqrt(x)</code> <code>abs(x)</code> <code>sin(x)</code> <code>cos(x)</code> <code>tan(x)</code> <code>ln(x)</code> <code>log(x)</code></li>
-          <li>Constants <code>pi</code>, <code>e</code></li>
-          <li>Any other letter (a, k, p…) becomes a <b>slider</b></li>
-          <li>Put <code>*</code> between a letter and a function, e.g. <code>a*sin(x)</code></li>
-        </ul>
-      </details>
-    </section>
-
-    <section class="opts">
-      <label><input type="checkbox" id="opt-points" checked /> Show intercepts &amp; extrema</label>
-      <label><input type="checkbox" id="opt-tangent" /> Show tangent line (at mouse)</label>
-    </section>
-    </div>
-
-    <div data-module="alg" hidden>
-      <section>
-        <h2>Choose a topic</h2>
-        <p class="hint">Algebra as pictures: areas, balances and number lines.</p>
-        <div id="alg-scenes"></div>
-      </section>
-      <section>
-        <h2 id="alg-title"></h2>
-        <div id="alg-equation" class="equation"></div>
-        <div id="alg-controls"></div>
-        <div id="alg-info" class="info"></div>
-      </section>
-    </div>
-    <div data-module="geo" hidden>
-      <section>
-        <h2>Choose a topic</h2>
-        <p class="hint">Drag the points to change the shape.</p>
-        <div id="geo-scenes"></div>
-      </section>
-      <section>
-        <h2 id="geo-title"></h2>
-        <div id="geo-controls" class="opts"></div>
-        <div id="geo-info" class="info"></div>
-      </section>
-    </div>
-    <div data-module="eq" hidden>
-      <section>
-        <h2>Choose a topic</h2>
-        <p class="hint">Change the coefficients; the graph and the solution update together.</p>
-        <div id="eq-scenes"></div>
-      </section>
-      <section>
-        <h2 id="eq-title"></h2>
-        <div id="eq-equation" class="equation"></div>
-        <div id="eq-controls"></div>
-        <div id="eq-info" class="info"></div>
-      </section>
-    </div>
-    <div data-module="calc" hidden>
-      <section>
-        <h2>Choose a topic</h2>
-        <p class="hint">Press ▶ to animate limiting processes like h → 0 and n → ∞.</p>
-        <div id="calc-scenes"></div>
-      </section>
-      <section>
-        <h2 id="calc-title"></h2>
-        <div class="card-head calc-fn">
-          <span class="ylabel">f(x) =</span>
-          <input id="calc-expr" class="expr" spellcheck="false" />
-        </div>
-        <div id="calc-err" class="error"></div>
-        <div id="calc-controls"></div>
-        <div id="calc-info" class="info"></div>
-      </section>
-    </div>
-    <div data-module="sat" hidden>
-      <section>
-        <h2>Choose a trick</h2>
-        <p class="hint">Graphing-calculator moves for SAT questions. Each one comes with a sample problem.</p>
-        <div id="sat-tricks"></div>
-      </section>
-      <section>
-        <h2 id="sat-title"></h2>
-        <div id="sat-problem" class="info"></div>
-      </section>
-      <section>
-        <div class="sec-head">
-          <h2>Expressions</h2>
-          <div class="btn-row">
-            <button id="sat-add-expr" class="btn">+ Expression</button>
-            <button id="sat-add-table" class="btn">+ Table</button>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <h1 id="hero-title">See the math.<br /><em>Move the numbers.</em></h1>
+          <p class="lead">Math Visualizer turns math ideas into pictures you can touch. Drag a point, move a slider, and watch the graph, the shape and the explanation change together.</p>
+          <div class="cta">
+            <a class="btn primary" href="app/">Try it free →</a>
+            <a class="btn ghost" href="#explore">See what's inside</a>
           </div>
-        </div>
-        <div id="sat-rows"></div>
-        <div id="sat-sliders" hidden></div>
-        <details class="help">
-          <summary>What can I type?</summary>
-          <ul>
-            <li>Functions: <code>y = 2x + 1</code>, <code>f(x) = x^2 - 4</code>, or just <code>x^2</code></li>
-            <li>Equations in x: <code>2x + 3 = x^2</code> draws both sides</li>
-            <li>Any x–y equation: <code>3x + 2y = 12</code>, <code>x^2 + y^2 = 25</code>, <code>x = 3</code></li>
-            <li>Inequalities: <code>y > 2x - 1</code>, <code>y <= -x + 5</code>, <code>x^2 + y^2 < 9</code></li>
-            <li>Points: <code>(2, 5)</code></li>
-            <li>Other letters (a, k, c…) become sliders. Press Enter for a new line.</li>
+          <ul class="badges">
+            <li>Free</li>
+            <li>No sign-up</li>
+            <li>Runs in the browser, phone included</li>
+            <li>English &amp; 한국어</li>
           </ul>
-        </details>
-      </section>
-    </div>
-    <footer class="side-foot">
-      More tools: <a href="https://geometry-extractor.stories-lab.com/" target="_blank" rel="noopener">Geometry Extractor ↗</a>
-      <span>Turns a geometry problem into a figure</span>
-    </footer>
-  </aside>
+        </div>
+        <figure class="shot">
+          <img src="img/alg.jpg" width="1200" height="712" alt="The Algebra tab: (x + 2)(x + 3) drawn as a rectangle of x², x and 1 tiles, showing it equals x² + 5x + 6" />
+        </figure>
+      </div>
+    </section>
 
-  <main class="stage" data-module="sat" hidden>
-    <canvas id="sat-graph"></canvas>
-    <div class="zoom">
-      <button id="sat-zoom-in" title="Zoom in">+</button>
-      <button id="sat-zoom-out" title="Zoom out">−</button>
-      <button id="sat-zoom-reset" title="Reset view">⟲</button>
-    </div>
-    <div id="sat-readout" class="readout" hidden></div>
-    <div class="stage-hint">Click a gray dot to see its coordinates · Drag: pan · Wheel: zoom</div>
+    <section id="explore" class="alt" aria-labelledby="explore-title">
+      <div class="wrap">
+        <div class="sec-title">
+          <h2 id="explore-title">Six tabs, about 40 interactive scenes</h2>
+          <p>Each scene is a picture with live controls and an explanation that updates as you change it.</p>
+        </div>
+        <ul class="cards">
+          <li class="card">
+            <img src="img/func.jpg" width="1200" height="712" loading="lazy" alt="Functions tab: a parabola with its vertex, intercepts and axis of symmetry marked" />
+            <div class="body">
+              <h3>Functions</h3>
+              <p>Type any y = f(x). Letters like a or k become sliders. Intercepts and extrema are marked, and a tangent line follows the mouse. Presets from linear to trigonometric.</p>
+              <a class="open" href="app/#func">Open Functions →</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="img/alg.jpg" width="1200" height="712" loading="lazy" alt="Algebra tab: area model of tiles for expanding a product" />
+            <div class="body">
+              <h3>Algebra</h3>
+              <p>Expand and factor with tiles, complete the square, solve equations on a balance scale, read absolute value as distance, and see sequences as bars.</p>
+              <a class="open" href="app/#alg">Open Algebra →</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="img/geo.jpg" width="1200" height="712" loading="lazy" alt="Geometry tab: a triangle with draggable corners and its angles adding up to 180 degrees" />
+            <div class="body">
+              <h3>Geometry</h3>
+              <p>Drag the corners and watch what stays true: angle sums, triangle centers, the Pythagorean theorem, trig ratios, inscribed and central angles.</p>
+              <a class="open" href="app/#geo">Open Geometry →</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="img/eq.jpg" width="1200" height="712" loading="lazy" alt="Equations tab: an equation solved step by step next to its graph" />
+            <div class="body">
+              <h3>Equations</h3>
+              <p>Linear and quadratic equations, systems, a parabola meeting a line, and inequalities, each solved step by step with exact fractions and roots next to the graph.</p>
+              <a class="open" href="app/#eq">Open Equations →</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="img/calc.jpg" width="1200" height="712" loading="lazy" alt="Calculus tab: a function with a hole, approached from both sides as h goes to 0" />
+            <div class="body">
+              <h3>Calculus</h3>
+              <p>Press play and watch h → 0 and n → ∞: limits, secant lines becoming tangents, derivatives and monotonicity, Riemann sums, and the fundamental theorem.</p>
+              <a class="open" href="app/#calc">Open Calculus →</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="img/sat.jpg" width="1200" height="712" loading="lazy" alt="SAT Tricks tab: a graphing calculator with several expressions and their intersection" />
+            <div class="body">
+              <h3>SAT Tricks</h3>
+              <p>A graphing calculator for test prep: solve by graphing, find a constant with a slider, systems of inequalities, circles, and a line of best fit from a table.</p>
+              <a class="open" href="app/#sat">Open SAT Tricks →</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="sec-title">
+          <h2 id="how-title">How it works</h2>
+          <p>No lesson to sit through. You change something and see what happens.</p>
+        </div>
+        <ol class="steps3">
+          <li><h3>Pick a topic</h3><p>Choose a tab and a scene, like "Completing the square" or "Inscribed &amp; central angles".</p></li>
+          <li><h3>Change it</h3><p>Move a slider, drag a point, or type your own expression. Step buttons walk through a method one move at a time.</p></li>
+          <li><h3>Read why</h3><p>The side panel explains what you're seeing for those exact numbers, with exact answers and the special cases called out.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="alt" aria-labelledby="ideas-title">
+      <div class="wrap">
+        <div class="sec-title">
+          <h2 id="ideas-title">Questions it answers with a picture</h2>
+        </div>
+        <ul class="ideas">
+          <li><b>Why is (x + 2)(x + 3) = x² + 5x + 6?</b><span>Draw a rectangle with those sides and count the tiles.</span></li>
+          <li><b>Why does the inequality sign flip?</b><span>Connect each x to −2x + 1: the lines cross, so the order reverses.</span></li>
+          <li><b>Why do a triangle's angles add up to 180°?</b><span>Drag any corner. The sum never changes.</span></li>
+          <li><b>What does |x − 3| &lt; 2 mean?</b><span>All the points closer than 2 to the number 3.</span></li>
+          <li><b>How does a secant become a tangent?</b><span>Press play and let h shrink to 0.</span></li>
+          <li><b>Why is 1 + 2 + … + 100 = 5050?</b><span>Stack the staircase, add a flipped copy, and halve the rectangle.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="sec-title"><h2 id="faq-title">Questions</h2></div>
+        <div class="faq">
+          <details open>
+            <summary>Is it really free?</summary>
+            <p>Yes. Every tab and scene is free to use, with no account, no sign-up and no ads.</p>
+          </details>
+          <details>
+            <summary>Do I need to install anything?</summary>
+            <p>No. It runs in any modern browser on a computer, tablet or phone. Dragging works with a finger too.</p>
+          </details>
+          <details>
+            <summary>Who is it for?</summary>
+            <p>Anyone learning or teaching math: students who want to see why a rule works, teachers who want a live picture to show in class, parents helping with homework, and test-takers practicing graphing tricks.</p>
+          </details>
+          <details>
+            <summary>Can I link to a specific tab?</summary>
+            <p>Yes. Each tab has its own address, for example <a href="app/#geo">math.stories-lab.com/app/#geo</a> for Geometry.</p>
+          </details>
+          <details>
+            <summary>Is there a Korean version?</summary>
+            <p>Yes, at <a href="ko/" hreflang="ko">math.stories-lab.com/ko/</a>. It also has a glossary of English math terms that are easy to mix up, with a quiz mode.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt final" aria-labelledby="final-title">
+      <div class="wrap">
+        <h2 id="final-title">Try a scene in ten seconds</h2>
+        <p>Free, in your browser, nothing to sign up for.</p>
+        <a class="btn primary" href="app/">Open Math Visualizer →</a>
+      </div>
+    </section>
   </main>
 
-  <main class="stage" data-module="calc" hidden>
-    <canvas id="calc-graph"></canvas>
-    <div class="zoom">
-      <button id="calc-zoom-in" title="Zoom in">+</button>
-      <button id="calc-zoom-out" title="Zoom out">−</button>
-      <button id="calc-zoom-reset" title="Reset view">⟲</button>
+  <footer>
+    <div class="wrap">
+      <span>Math Visualizer · free to use</span>
+      <span>More tools: <a href="https://geometry-extractor.stories-lab.com/" target="_blank" rel="noopener">Geometry Extractor ↗</a> · <a href="ko/" hreflang="ko" lang="ko">한국어</a></span>
     </div>
-    <div id="calc-readout" class="readout" hidden></div>
-    <div class="stage-hint">Drag: pan · Wheel: zoom</div>
-  </main>
-
-  <main class="stage" data-module="eq" hidden>
-    <canvas id="eq-graph"></canvas>
-    <div class="zoom">
-      <button id="eq-zoom-in" title="Zoom in">+</button>
-      <button id="eq-zoom-out" title="Zoom out">−</button>
-      <button id="eq-zoom-reset" title="Reset view">⟲</button>
-    </div>
-    <div id="eq-readout" class="readout" hidden></div>
-    <div class="stage-hint">Drag: pan · Wheel: zoom</div>
-  </main>
-
-  <main class="stage" data-module="alg" hidden>
-    <canvas id="alg-canvas"></canvas>
-  </main>
-
-  <main class="stage" data-module="geo" hidden>
-    <canvas id="geo"></canvas>
-    <div class="zoom">
-      <button id="geo-reset" title="Reset shape">⟲</button>
-    </div>
-    <div class="stage-hint">Blue points can be dragged</div>
-  </main>
-
-  <main class="stage" data-module="func">
-    <canvas id="graph"></canvas>
-    <div class="zoom">
-      <button id="zoom-in" title="Zoom in">+</button>
-      <button id="zoom-out" title="Zoom out">−</button>
-      <button id="zoom-reset" title="Reset view">⟲</button>
-    </div>
-    <div id="readout" hidden></div>
-    <div class="stage-hint">Drag: pan · Wheel: zoom</div>
-  </main>
-
-  <script src="js/strings.js?v=8"></script>
-  <script src="js/parser.js?v=8"></script>
-  <script src="js/graph.js?v=8"></script>
-  <script src="js/presets.js?v=8"></script>
-  <script src="js/app.js?v=8"></script>
-  <script src="js/geometry.js?v=9"></script>
-  <script src="js/geo-scenes.js?v=9"></script>
-  <script src="js/geo-app.js?v=8"></script>
-  <script src="js/eq-scenes.js?v=8"></script>
-  <script src="js/eq-app.js?v=8"></script>
-  <script src="js/alg-scenes.js?v=16"></script>
-  <script src="js/alg-app.js?v=2"></script>
-  <script src="js/calc-scenes.js?v=8"></script>
-  <script src="js/calc-app.js?v=8"></script>
-  <script src="js/sat-engine.js?v=8"></script>
-  <script src="js/sat-scenes.js?v=8"></script>
-  <script src="js/sat-app.js?v=8"></script>
-  <script src="js/tabs.js?v=8"></script>
+  </footer>
 </body>
 </html>

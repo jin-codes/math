@@ -4,7 +4,7 @@
 
 Interactive pictures of math ideas: graphs you can drag, shapes you can reshape, equations you can solve on a balance scale. Change a number and watch the picture and the explanation update together.
 
-**Live site:** https://math.stories-lab.com · Korean version: https://math.stories-lab.com/ko/
+**Live site:** https://math.stories-lab.com (open the app directly: [/app/](https://math.stories-lab.com/app/)) · Korean version: https://math.stories-lab.com/ko/
 
 ![Algebra tab: (x + 2)(x + 3) drawn as an area model of tiles](docs/screenshots/alg.png)
 
@@ -40,14 +40,16 @@ No build step and no dependencies to install. You only need Python 3.
 python3 serve.py
 ```
 
-Then open http://localhost:5178. `serve.py` serves the `public/` folder with caching turned off, so edits show up on reload. (`npm run dev` does the same thing.)
+Then open http://localhost:5178 for the landing page, or http://localhost:5178/app/ for the app. `serve.py` serves the `public/` folder with caching turned off, so edits show up on reload. (`npm run dev` does the same thing.)
 
 ## How the code is organized
 
 ```
 public/
-  index.html          English page        ko/index.html   Korean page
-  style.css           all styles          favicon.svg
+  index.html          landing page (EN)   ko/index.html       landing page (KO)
+  app/index.html      the app (EN)        ko/app/index.html   the app (KO)
+  landing.css         landing styles      llms.txt, robots.txt, sitemap.xml   for search engines and AI readers
+  style.css           app styles          favicon.svg, img/      icon, screenshots, social preview
   js/
     strings.js        T(key, english) — UI text lookup; Korean text is in js/ko/strings.js
     parser.js         expression parser (implicit multiplication, sin2x, x^(2/3), …)
@@ -81,7 +83,7 @@ scenes.push({
 
 Text goes through `T('key', 'English text')`. The English text is the fallback; add the same key to `public/js/ko/strings.js` for Korean. (The Algebra scenes are shared by both pages this way. Older tabs keep Korean copies of their scene files in `public/js/ko/`, so a logic fix there must be made in both copies.)
 
-When you change a file, bump its `?v=N` in both `index.html` files so browsers fetch the new version.
+When you change a file, bump its `?v=N` in both app pages (`app/index.html`, `ko/app/index.html`) so browsers fetch the new version.
 
 ## Deploy
 
