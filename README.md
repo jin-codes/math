@@ -56,7 +56,8 @@ public/
     graph.js          coordinate-plane canvas: pan, zoom, key points, tangent
     geometry.js       canvas board with draggable points for the Geometry tab
     *-scenes.js       the scenes of each tab (data + draw + explanation)
-    *-app.js          the controls of each tab (scene list, sliders, info panel)
+    scene-ui.js       shared controls: scene list, mode/step buttons, sliders with ▶ playback, checkboxes
+    *-app.js          each tab's screen (canvas or graph + info panel), built on scene-ui.js
     tabs.js           tab switching (remembers the tab in the URL hash)
     ko/               Korean text (strings.js) and the Korean-only glossary tab
 ```
