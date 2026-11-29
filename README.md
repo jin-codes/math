@@ -90,7 +90,7 @@ When you change a file, bump its `?v=N` in both app pages (`app/index.html`, `ko
 
 ## Deploy
 
-The site is static, served by Cloudflare Workers static assets (`wrangler.jsonc` points at `public/`).
+The site is static, served by Cloudflare Workers static assets (`wrangler.jsonc` points at `public/`). A tiny Worker (`worker/index.js`) runs only for search-engine verification files such as `/naver….html`, so they answer 200 directly instead of Cloudflare's redirect to the address without `.html`.
 
 ```bash
 npm install
