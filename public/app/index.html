@@ -7,13 +7,13 @@
   <link rel="canonical" href="https://math.stories-lab.com/app/" />
   <title>Math Visualizer</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=1" />
-  <link rel="stylesheet" href="../style.css?v=14" />
+  <link rel="stylesheet" href="../style.css?v=15" />
 </head>
 <body>
   <aside class="sidebar">
     <header class="brand">
       <div class="brand-row"><h1><a class="home" href="../" title="About this site">Math Visualizer</a></h1><a class="lang" href="../ko/app/" hreflang="ko" lang="ko">한국어</a></div>
-      <nav class="tabs">
+      <nav class="tabs" aria-label="Tabs">
         <button class="tab active" data-tab="func">Functions</button>
         <button class="tab" data-tab="alg">Algebra</button>
         <button class="tab" data-tab="geo">Geometry</button>
@@ -149,79 +149,79 @@
   </aside>
 
   <main class="stage" data-module="sat" hidden>
-    <canvas id="sat-graph"></canvas>
+    <canvas id="sat-graph" tabindex="0" role="application" aria-label="Graphing calculator. Arrow keys pan, plus and minus zoom, 0 resets the view."></canvas>
     <div class="zoom">
       <button id="sat-zoom-in" title="Zoom in">+</button>
       <button id="sat-zoom-out" title="Zoom out">−</button>
       <button id="sat-zoom-reset" title="Reset view">⟲</button>
     </div>
     <div id="sat-readout" class="readout" hidden></div>
-    <div class="stage-hint">Click a gray dot to see its coordinates · Drag: pan · Wheel: zoom</div>
+    <div class="stage-hint">Click a gray dot to see its coordinates · Drag: pan · Wheel: zoom · Keys: arrows, + −</div>
   </main>
 
   <main class="stage" data-module="calc" hidden>
-    <canvas id="calc-graph"></canvas>
+    <canvas id="calc-graph" tabindex="0" role="application" aria-label="Calculus graph. Arrow keys pan, plus and minus zoom, 0 resets the view." aria-describedby="calc-info"></canvas>
     <div class="zoom">
       <button id="calc-zoom-in" title="Zoom in">+</button>
       <button id="calc-zoom-out" title="Zoom out">−</button>
       <button id="calc-zoom-reset" title="Reset view">⟲</button>
     </div>
     <div id="calc-readout" class="readout" hidden></div>
-    <div class="stage-hint">Drag: pan · Wheel: zoom</div>
+    <div class="stage-hint">Drag: pan · Wheel: zoom · Keys: arrows, + −</div>
   </main>
 
   <main class="stage" data-module="eq" hidden>
-    <canvas id="eq-graph"></canvas>
+    <canvas id="eq-graph" tabindex="0" role="application" aria-label="Equation graph. Arrow keys pan, plus and minus zoom, 0 resets the view." aria-describedby="eq-info"></canvas>
     <div class="zoom">
       <button id="eq-zoom-in" title="Zoom in">+</button>
       <button id="eq-zoom-out" title="Zoom out">−</button>
       <button id="eq-zoom-reset" title="Reset view">⟲</button>
     </div>
     <div id="eq-readout" class="readout" hidden></div>
-    <div class="stage-hint">Drag: pan · Wheel: zoom</div>
+    <div class="stage-hint">Drag: pan · Wheel: zoom · Keys: arrows, + −</div>
   </main>
 
   <main class="stage" data-module="alg" hidden>
-    <canvas id="alg-canvas"></canvas>
+    <canvas id="alg-canvas" tabindex="0" role="img" aria-label="Algebra picture. The explanation next to it describes what is drawn." aria-describedby="alg-info"></canvas>
   </main>
 
   <main class="stage" data-module="geo" hidden>
-    <canvas id="geo"></canvas>
+    <canvas id="geo" tabindex="0" role="application" aria-label="Geometry figure. Space or Enter picks a blue point, arrow keys move it, Shift moves it farther." aria-describedby="geo-info"></canvas>
     <div class="zoom">
       <button id="geo-reset" title="Reset shape">⟲</button>
     </div>
-    <div class="stage-hint">Blue points can be dragged</div>
+    <div class="stage-hint">Blue points can be dragged · Keyboard: Space picks a point, arrows move it</div>
   </main>
 
   <main class="stage" data-module="func">
-    <canvas id="graph"></canvas>
+    <canvas id="graph" tabindex="0" role="application" aria-label="Function graph. Arrow keys pan, plus and minus zoom, 0 resets the view."></canvas>
     <div class="zoom">
       <button id="zoom-in" title="Zoom in">+</button>
       <button id="zoom-out" title="Zoom out">−</button>
       <button id="zoom-reset" title="Reset view">⟲</button>
     </div>
     <div id="readout" hidden></div>
-    <div class="stage-hint">Drag: pan · Wheel: zoom</div>
+    <div class="stage-hint">Drag: pan · Wheel: zoom · Keys: arrows, + −</div>
   </main>
 
   <script src="../js/strings.js?v=8"></script>
   <script src="../js/scene-ui.js?v=1"></script>
   <script src="../js/parser.js?v=8"></script>
-  <script src="../js/graph.js?v=8"></script>
+  <script src="../js/graph.js?v=9"></script>
   <script src="../js/presets.js?v=9"></script>
   <script src="../js/app.js?v=8"></script>
-  <script src="../js/geometry.js?v=9"></script>
+  <script src="../js/geometry.js?v=11"></script>
   <script src="../js/geo-scenes.js?v=10"></script>
   <script src="../js/geo-app.js?v=9"></script>
   <script src="../js/eq-scenes.js?v=9"></script>
   <script src="../js/eq-app.js?v=9"></script>
-  <script src="../js/alg-scenes.js?v=16"></script>
+  <script src="../js/alg-scenes.js?v=17"></script>
   <script src="../js/alg-app.js?v=3"></script>
   <script src="../js/calc-scenes.js?v=9"></script>
   <script src="../js/calc-app.js?v=9"></script>
   <script src="../js/sat-engine.js?v=8"></script>
   <script src="../js/sat-scenes.js?v=8"></script>
   <script src="../js/sat-app.js?v=8"></script>
-  <script src="../js/tabs.js?v=8"></script>
+  <script src="../js/tabs.js?v=9"></script>
 </body>
 </html>

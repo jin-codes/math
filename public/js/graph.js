@@ -22,6 +22,7 @@
       this.mouse = null;
       this.onHover = null;
       this._bind();
+      this._keys();
       this.resize();
       new ResizeObserver(() => this.resize()).observe(canvas.parentElement);
     }
@@ -52,6 +53,22 @@
       const [nx, ny] = this.toWorld(px, py);
       this.view.cx += wx - nx; this.view.cy += wy - ny;
       this.draw();
+    }
+
+    // 키보드: 캔버스에 초점이 있을 때 화살표 = 이동, + / − = 확대·축소, 0 = 처음 모습
+    _keys() {
+      const c = this.canvas;
+      if (!c.hasAttribute('tabindex')) c.tabIndex = 0;
+      c.addEventListener('keydown', (e) => {
+        const step = 60 / this.view.scale; // 한 번에 60픽셀만큼
+        const pan = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
+        if (pan) { this.view.cx += pan[0]; this.view.cy += pan[1]; this.draw(); }
+        else if (e.key === '+' || e.key === '=') this.zoom(1.25);
+        else if (e.key === '-' || e.key === '_') this.zoom(0.8);
+        else if (e.key === '0') this.resetView();
+        else return;
+        e.preventDefault();
+      });
     }
 
     _bind() {

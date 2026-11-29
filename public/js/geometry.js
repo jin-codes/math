@@ -116,6 +116,47 @@
       const end = () => { drag = null; c.classList.remove('dragging'); };
       c.addEventListener('pointerup', end);
       c.addEventListener('pointercancel', end);
+      this._keys();
+    }
+
+    // 키보드로 점 옮기기: 캔버스에 초점 → 스페이스/엔터로 점 고르기, 화살표로 이동 (Shift = 크게)
+    _keys() {
+      const c = this.canvas;
+      if (!c.hasAttribute('tabindex')) c.tabIndex = 0;
+      // 화면 낭독기에 지금 고른 점과 좌표를 알려 주는 숨은 칸
+      this.live = document.createElement('div');
+      this.live.className = 'sr-only';
+      this.live.setAttribute('aria-live', 'polite');
+      c.after(this.live);
+      const names = () => [...this.draggable].filter((n) => this.points[n]);
+      const say = () => {
+        const p = this.points[this.kbPoint];
+        if (p) this.live.textContent = `${this.kbPoint} (${Math.round(p.x * 100) / 100}, ${Math.round(p.y * 100) / 100})`;
+      };
+      c.addEventListener('focus', () => {
+        if (!names().includes(this.kbPoint)) this.kbPoint = names()[0] || null;
+        this.focused = true; this.draw(); say();
+      });
+      c.addEventListener('blur', () => { this.focused = false; this.draw(); });
+      c.addEventListener('keydown', (e) => {
+        const list = names();
+        if (!list.length) return;
+        if (!list.includes(this.kbPoint)) this.kbPoint = list[0]; // 장면이 바뀌었거나 아직 안 골랐으면 첫 점
+        this.focused = true;
+        if (e.key === ' ' || e.key === 'Enter') {
+          this.kbPoint = list[(list.indexOf(this.kbPoint) + 1) % list.length];
+          e.preventDefault(); this.draw(); say(); return;
+        }
+        const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+        if (!d || !this.kbPoint) return;
+        e.preventDefault();
+        const step = this.snap || (e.shiftKey ? 1 : 0.25);
+        const cur = this.points[this.kbPoint];
+        let p = { x: cur.x + d[0] * step, y: cur.y + d[1] * step };
+        p.x = Math.max(-40, Math.min(40, p.x)); p.y = Math.max(-40, Math.min(40, p.y));
+        this.points[this.kbPoint] = this.onDrag ? this.onDrag(this.kbPoint, p, this.points) || p : p;
+        this.draw(); say();
+      });
     }
 
     draw() {
@@ -231,6 +272,9 @@
       const drag = this.draggable.has(name) && st.drag !== false;
       const r = drag ? (this.hover === name ? 8 : 6.5) : 4.5;
       if (drag) { ctx.beginPath(); ctx.arc(p.x, p.y, r + 5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(62,99,221,0.15)'; ctx.fill(); }
+      if (drag && this.focused && this.kbPoint === name) { // 키보드로 고른 점: 진한 테두리
+        ctx.beginPath(); ctx.arc(p.x, p.y, r + 7, 0, Math.PI * 2); ctx.lineWidth = 2.5; ctx.strokeStyle = '#1f2430'; ctx.stroke();
+      }
       ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
       ctx.fillStyle = st.color || (drag ? '#3e63dd' : '#1f2430'); ctx.fill();
       ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();

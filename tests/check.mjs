@@ -40,6 +40,7 @@ function fakeCanvas(w = 900, h = 600) {
     width: w, height: h, style: {},
     getContext: () => fakeCtx(),
     addEventListener() {}, removeEventListener() {}, setPointerCapture() {},
+    hasAttribute: () => false, setAttribute() {}, after() {}, classList: { add() {}, remove() {}, toggle() {} },
     getBoundingClientRect: () => ({ left: 0, top: 0, width: w, height: h }),
     parentElement: { getBoundingClientRect: () => ({ left: 0, top: 0, width: w, height: h }) },
   };

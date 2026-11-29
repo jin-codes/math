@@ -6,6 +6,15 @@
   const par = (v) => (v < 0 ? `(${frac(v)})` : frac(v)); // 음수는 괄호
   const sw = (c) => `<span class="swatch" style="background:${c}"></span>`;
 
+  // 음수 타일 빗금: 색을 못 구분해도, 라벨이 안 들어가는 작은 타일이어도 음수인 걸 알 수 있게
+  function hatch(ctx, x, y, w, h, col) {
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    ctx.strokeStyle = col; ctx.globalAlpha = 0.45; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let d = -h; d < w; d += 7) { ctx.moveTo(x + d, y + h); ctx.lineTo(x + d + h, y); }
+    ctx.stroke(); ctx.restore();
+  }
+
   // ---------- 넓이 모형 그리기 ----------
   // cols / rows: [{ len: 'x' | 1, sign: ±1 }, ...]  →  각 칸이 타일 하나
   function drawAreaModel(ctx, w, h, cols, rows, X, topLabel, leftLabel) {
@@ -47,6 +56,7 @@
         const kind = r.len === 'x' && c.len === 'x' ? 'x2' : r.len === 'x' || c.len === 'x' ? 'x' : 'one';
         const col = sign < 0 ? C.neg : C[kind];
         ctx.fillStyle = col; ctx.globalAlpha = sign < 0 ? 0.2 : 0.22; ctx.fillRect(cx, cy, tw, th);
+        if (sign < 0) { ctx.globalAlpha = 1; hatch(ctx, cx, cy, tw, th, col); }
         ctx.globalAlpha = 1; ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.strokeRect(cx + 0.75, cy + 0.75, tw - 1.5, th - 1.5);
         if (Math.min(tw, th) > 13) {
           const name = kind === 'x2' ? 'x²' : kind === 'x' ? 'x' : '1';
@@ -67,6 +77,7 @@
     const y = h / 2 - (X * k) / 2;
     const tile = (tw, th, col, label) => {
       ctx.fillStyle = col; ctx.globalAlpha = 0.22; ctx.fillRect(x, y, tw, th); ctx.globalAlpha = 1;
+      if (col === C.neg) hatch(ctx, x, y, tw, th, col);
       ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, tw, th);
       ctx.fillStyle = col; ctx.font = '600 12px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       if (Math.min(tw, th) > 12) ctx.fillText(label, x + tw / 2, y + th / 2);
@@ -82,6 +93,7 @@
       const sx = x + colI * (k + 3), sy = y + row * (k + 3);
       const col = r < 0 ? C.neg : C.one;
       ctx.fillStyle = col; ctx.globalAlpha = 0.22; ctx.fillRect(sx, sy, k, k); ctx.globalAlpha = 1;
+      if (col === C.neg) hatch(ctx, sx, sy, k, k, col);
       ctx.strokeStyle = col; ctx.strokeRect(sx, sy, k, k);
     }
   }
@@ -170,6 +182,7 @@
   // 타일 하나 그리기 (단위: 픽셀)
   function tileRect(ctx, x, y, tw, th, col, label, o = {}) {
     ctx.fillStyle = col; ctx.globalAlpha = o.alpha ?? 0.22; ctx.fillRect(x, y, tw, th); ctx.globalAlpha = 1;
+    if (col === C.neg && !o.dash) hatch(ctx, x, y, tw, th, col); // 점선(방금 뺀 타일)은 빼고
     ctx.strokeStyle = col; ctx.lineWidth = o.lw || 1.5;
     if (o.dash) ctx.setLineDash(o.dash);
     ctx.strokeRect(x + 0.75, y + 0.75, tw - 1.5, th - 1.5);
@@ -567,6 +580,8 @@
       // 시험 점 t
       const d = Math.abs(v.t - v.p), good = test(d, v.op, v.r), tc = good ? C.x : C.neg;
       ctx.fillStyle = tc; ctx.beginPath(); ctx.moveTo(X(v.t), y - 10); ctx.lineTo(X(v.t) - 7, y - 22); ctx.lineTo(X(v.t) + 7, y - 22); ctx.closePath(); ctx.fill();
+      ctx.font = '700 14px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.fillText(good ? '✓' : '✗', X(v.t), y - 24); // 색만으로 구분하지 않게
       if (d > 0) {
         const yy = y + 46;
         ctx.strokeStyle = tc; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
@@ -638,6 +653,8 @@
       ctx.strokeStyle = tc; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(XB(v.t), yB - 8); ctx.lineTo(XT(f(v.t)), yT + 8); ctx.stroke();
       for (const [x, yy] of [[XB(v.t), yB], [XT(f(v.t)), yT]]) { ctx.fillStyle = tc; ctx.beginPath(); ctx.arc(x, yy, 5, 0, Math.PI * 2); ctx.fill(); }
+      ctx.font = '700 14px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.fillText(good ? '✓' : '✗', XT(f(v.t)), yT - 30); // 색만으로 구분하지 않게
       ctx.fillStyle = C.one; ctx.font = '600 13px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
       ctx.fillText(`c = ${frac(c)}`, XT(c), yT - 14);
 
