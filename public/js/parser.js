@@ -104,7 +104,7 @@
       if (!tk) throw new Error(T('err.incomplete', 'The expression is incomplete'));
       pos++;
       if (tk.t === 'num') return { k: 'num', v: tk.v };
-      if (tk.t === 'const') return { k: 'num', v: CONSTS[tk.v] };
+      if (tk.t === 'const') return { k: 'num', v: CONSTS[tk.v], name: tk.v }; // 이름은 내보내기(.ggb)용
       if (tk.t === 'var') return { k: 'var', v: tk.v };
       if (tk.t === 'func') {
         let arg;
@@ -186,6 +186,7 @@
     return {
       params,
       fn: (x, scope) => evaluate(ast, Object.assign({ x }, scope)),
+      ast, // 식 구조 (GeoGebra 내보내기에서 씀)
     };
   }
 

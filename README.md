@@ -19,6 +19,8 @@ Interactive pictures of math ideas: graphs you can drag, shapes you can reshape,
 | **Calculus** | Limits · average rate → derivative · derivative and monotonicity · Riemann sums · fundamental theorem of calculus, with ▶ animations for h → 0 and n → ∞ |
 | **SAT Tricks** | A multi-line graphing calculator with worked SAT-style problems: solving by graphing, systems, max/min, finding a constant with a slider, systems of inequalities, circles, line of best fit |
 
+The Functions and SAT Tricks tabs can save the current graph as a GeoGebra file (`.ggb`): functions, equations, inequalities, points, sliders, table data with its fit line, and the view. The file is built in the browser (`js/ggb.js`), with no server and no library.
+
 The Korean page (`/ko/`) replaces SAT Tricks with a glossary of English math terms that are easy to mix up (87 terms, with a quiz mode).
 
 <table>

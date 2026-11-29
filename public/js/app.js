@@ -236,6 +236,40 @@
   });
   $('#opt-points').addEventListener('change', (e) => { graph.options.points = e.target.checked; graph.draw(); });
   $('#opt-tangent').addEventListener('change', (e) => { graph.options.tangent = e.target.checked; graph.draw(); });
+
+  // ---------- GeoGebra 파일로 내보내기 ----------
+  // 함수마다 매개변수가 따로라서, 같은 글자(a)가 두 함수에 있으면 GeoGebra에서는 a, a_{2} 처럼 나눠요
+  function geogebraDoc() {
+    const sliders = [], objects = [], skipped = [];
+    const used = new Set();
+    const fns = state.fns.filter((fo) => fo.expr.trim() && !fo.error && fo.compiled);
+    const renames = fns.map((fo) => {
+      const rename = {};
+      for (const p of Object.keys(fo.params)) {
+        let name = p, k = 2;
+        while (used.has(name)) name = `${p}_{${k++}}`;
+        used.add(name); rename[p] = name;
+        const [min, max] = fo.ranges[p];
+        sliders.push({ name, value: fo.params[p], min, max, step: (max - min) / 200 >= 0.05 ? 0.1 : 0.01 });
+      }
+      return rename;
+    });
+    const nextName = window.GGB.namer(used);
+    fns.forEach((fo, i) => {
+      try {
+        const l = window.GGB.line(fo.expr, renames[i]);
+        objects.push({ label: nextName(l.kind), exp: l.exp, kind: l.kind, color: fo.color, hidden: !fo.visible });
+      } catch (_) { skipped.push(fo.expr); }
+    });
+    return { doc: { view: { ...graph.view, w: graph.w, h: graph.h }, sliders, objects }, skipped };
+  }
+  $('#ggb-export').addEventListener('click', () => {
+    const { doc, skipped } = geogebraDoc();
+    window.GGB.download(doc, 'math-visualizer-functions.ggb');
+    $('#ggb-status').textContent = T('ggb.done', 'Saved {0} object(s). Open the file in GeoGebra.', doc.objects.length + doc.sliders.length)
+      + (skipped.length ? ' ' + T('ggb.skipped', 'Skipped: {0}', skipped.join(', ')) : '');
+  });
+  window.FN_GEOGEBRA = geogebraDoc; // 점검용
   $('#zoom-in').addEventListener('click', () => graph.zoom(1.4));
   $('#zoom-out').addEventListener('click', () => graph.zoom(1 / 1.4));
   $('#zoom-reset').addEventListener('click', () => graph.resetView());

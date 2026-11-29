@@ -52,6 +52,10 @@
       <label><input type="checkbox" id="opt-points" checked /> Show intercepts &amp; extrema</label>
       <label><input type="checkbox" id="opt-tangent" /> Show tangent line (at mouse)</label>
     </section>
+    <section>
+      <button id="ggb-export" class="btn" title="Opens in GeoGebra with the same functions, sliders and view">⤓ Download for GeoGebra (.ggb)</button>
+      <p id="ggb-status" class="hint param-hint" aria-live="polite"></p>
+    </section>
     </div>
 
     <div data-module="alg" hidden>
@@ -128,6 +132,8 @@
           </div>
         </div>
         <div id="sat-rows"></div>
+        <button id="sat-ggb" class="btn ggb-btn" title="Opens in GeoGebra with the same expressions, sliders, tables and view">⤓ Download for GeoGebra (.ggb)</button>
+        <p id="sat-ggb-status" class="hint param-hint" aria-live="polite"></p>
         <div id="sat-sliders" hidden></div>
         <details class="help">
           <summary>What can I type?</summary>
@@ -206,10 +212,11 @@
 
   <script src="../js/strings.js?v=8"></script>
   <script src="../js/scene-ui.js?v=1"></script>
-  <script src="../js/parser.js?v=8"></script>
+  <script src="../js/parser.js?v=9"></script>
+  <script src="../js/ggb.js?v=2"></script>
   <script src="../js/graph.js?v=9"></script>
   <script src="../js/presets.js?v=9"></script>
-  <script src="../js/app.js?v=8"></script>
+  <script src="../js/app.js?v=9"></script>
   <script src="../js/geometry.js?v=11"></script>
   <script src="../js/geo-scenes.js?v=10"></script>
   <script src="../js/geo-app.js?v=9"></script>
@@ -221,7 +228,7 @@
   <script src="../js/calc-app.js?v=9"></script>
   <script src="../js/sat-engine.js?v=8"></script>
   <script src="../js/sat-scenes.js?v=8"></script>
-  <script src="../js/sat-app.js?v=8"></script>
+  <script src="../js/sat-app.js?v=9"></script>
   <script src="../js/tabs.js?v=9"></script>
 </body>
 </html>

@@ -373,6 +373,38 @@
 
   $('#sat-add-expr').addEventListener('click', () => { const r = addExpr(''); renderRows(); render(); focusRow(r); });
   $('#sat-add-table').addEventListener('click', () => { addTable(); renderRows(); render(); });
+
+  // ---------- GeoGebra 파일로 내보내기 ----------
+  // 식 줄 → 함수·방정식·부등식·점, 표 → 점 목록 + 회귀선(FitLine / FitPoly / FitExp)
+  function geogebraDoc() {
+    const sliders = Object.entries(state.params).map(([name, p]) => ({ name, value: p.value, min: p.min, max: p.max, step: p.step }));
+    const nextName = window.GGB.namer(sliders.map((s) => s.name));
+    const objects = [], skipped = [];
+    for (const r of state.rows) {
+      if (r.kind === 'expr') {
+        if (!r.text.trim() || r.err) { if (r.text.trim()) skipped.push(r.text); continue; }
+        try {
+          const l = window.GGB.line(r.text);
+          objects.push({ label: nextName(l.kind), exp: l.exp, kind: l.kind, color: r.color, hidden: !r.visible });
+        } catch (_) { skipped.push(r.text); }
+      } else if (r.kind === 'table') {
+        const { xs, ys } = tableData(r);
+        if (!xs.length) continue;
+        const list = nextName('list');
+        objects.push({ label: list, exp: `{${xs.map((x, i) => `(${x}, ${ys[i]})`).join(', ')}}`, kind: 'list', color: r.color, hidden: !r.visible });
+        const fit = { linear: `FitLine(${list})`, quadratic: `FitPoly(${list}, 2)`, exponential: `FitExp(${list})` }[r.fit];
+        if (fit) objects.push({ label: nextName('fit'), exp: fit, kind: 'fit', color: r.color, hidden: !r.visible });
+      }
+    }
+    return { doc: { view: { ...graph.view, w: graph.w, h: graph.h }, sliders, objects }, skipped };
+  }
+  $('#sat-ggb').addEventListener('click', () => {
+    const { doc, skipped } = geogebraDoc();
+    window.GGB.download(doc, 'math-visualizer-sat.ggb');
+    $('#sat-ggb-status').textContent = T('ggb.done', 'Saved {0} object(s). Open the file in GeoGebra.', doc.objects.length + doc.sliders.length)
+      + (skipped.length ? ' ' + T('ggb.skipped', 'Skipped: {0}', skipped.join(', ')) : '');
+  });
+  window.SAT_GEOGEBRA = geogebraDoc; // 점검용
   $('#sat-zoom-in').addEventListener('click', () => graph.zoom(1.4));
   $('#sat-zoom-out').addEventListener('click', () => graph.zoom(1 / 1.4));
   $('#sat-zoom-reset').addEventListener('click', () => { graph.view = { ...(state.trick ? state.trick.view : { cx: 0, cy: 0, scale: 50 }) }; graph.draw(); });

@@ -384,4 +384,7 @@ window.STR = {
   'calc.the-slope-of-the': '<li>보라색 접선의 기울기 {0} 와 {1}가 같아요</li>',
   'calc.so-differentiation-and-integration': '<li>그래서 {0} — <b>미분과 적분은 서로 거꾸로</b>인 연산</li>',
   'calc.no-area-yet-at': '<li>{0} — 시작점에서는 넓이가 0</li>',
+  // GeoGebra 내보내기
+  'ggb.done': '{0}개를 저장했어요. GeoGebra에서 파일을 열어 보세요.',
+  'ggb.skipped': '빠진 식: {0}',
 };
