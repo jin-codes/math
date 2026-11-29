@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Math Visualizer</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1" />
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <aside class="sidebar">
@@ -13,6 +13,7 @@
       <div class="brand-row"><h1>Math Visualizer</h1><a class="lang" href="ko/" hreflang="ko" lang="ko">한국어</a></div>
       <nav class="tabs">
         <button class="tab active" data-tab="func">Functions</button>
+        <button class="tab" data-tab="alg">Algebra</button>
         <button class="tab" data-tab="geo">Geometry</button>
         <button class="tab" data-tab="eq">Equations</button>
         <button class="tab" data-tab="calc">Calculus</button>
@@ -51,6 +52,19 @@
     </section>
     </div>
 
+    <div data-module="alg" hidden>
+      <section>
+        <h2>Choose a topic</h2>
+        <p class="hint">Algebra as pictures: areas, balances and number lines.</p>
+        <div id="alg-scenes"></div>
+      </section>
+      <section>
+        <h2 id="alg-title"></h2>
+        <div id="alg-equation" class="equation"></div>
+        <div id="alg-controls"></div>
+        <div id="alg-info" class="info"></div>
+      </section>
+    </div>
     <div data-module="geo" hidden>
       <section>
         <h2>Choose a topic</h2>
@@ -165,6 +179,10 @@
     <div class="stage-hint">Drag: pan · Wheel: zoom</div>
   </main>
 
+  <main class="stage" data-module="alg" hidden>
+    <canvas id="alg-canvas"></canvas>
+  </main>
+
   <main class="stage" data-module="geo" hidden>
     <canvas id="geo"></canvas>
     <div class="zoom">
@@ -194,6 +212,8 @@
   <script src="js/geo-app.js?v=8"></script>
   <script src="js/eq-scenes.js?v=8"></script>
   <script src="js/eq-app.js?v=8"></script>
+  <script src="js/alg-scenes.js?v=15"></script>
+  <script src="js/alg-app.js?v=2"></script>
   <script src="js/calc-scenes.js?v=8"></script>
   <script src="js/calc-app.js?v=8"></script>
   <script src="js/sat-engine.js?v=8"></script>

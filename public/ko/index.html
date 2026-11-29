@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>수학 시각화</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=1" />
-  <link rel="stylesheet" href="../style.css?v=9" />
+  <link rel="stylesheet" href="../style.css?v=12" />
 </head>
 <body>
   <aside class="sidebar">
@@ -13,6 +13,7 @@
       <div class="brand-row"><h1>수학 시각화</h1><a class="lang" href="../" hreflang="en" lang="en">English</a></div>
       <nav class="tabs">
         <button class="tab active" data-tab="func">함수</button>
+        <button class="tab" data-tab="alg">대수</button>
         <button class="tab" data-tab="geo">도형</button>
         <button class="tab" data-tab="eq">방정식</button>
         <button class="tab" data-tab="calc">미적분</button>
@@ -51,6 +52,19 @@
     </section>
     </div>
 
+    <div data-module="alg" hidden>
+      <section>
+        <h2>주제 고르기</h2>
+        <p class="hint">식을 넓이, 저울, 수직선 같은 그림으로 봐요.</p>
+        <div id="alg-scenes"></div>
+      </section>
+      <section>
+        <h2 id="alg-title"></h2>
+        <div id="alg-equation" class="equation"></div>
+        <div id="alg-controls"></div>
+        <div id="alg-info" class="info"></div>
+      </section>
+    </div>
     <div data-module="geo" hidden>
       <section>
         <h2>주제 고르기</h2>
@@ -138,6 +152,10 @@
     <div class="stage-hint">드래그: 이동 · 휠: 확대/축소</div>
   </main>
 
+  <main class="stage" data-module="alg" hidden>
+    <canvas id="alg-canvas"></canvas>
+  </main>
+
   <main class="stage" data-module="geo" hidden>
     <canvas id="geo"></canvas>
     <div class="zoom">
@@ -158,7 +176,7 @@
   </main>
 
   <!-- 계산·그리기 코드는 영어판과 같이 쓰고, 글자가 많은 장면 파일만 한국어판(js/ko/)을 씀 -->
-  <script src="../js/ko/strings.js?v=1"></script>
+  <script src="../js/ko/strings.js?v=11"></script>
   <script src="../js/strings.js?v=8"></script>
   <script src="../js/parser.js?v=8"></script>
   <script src="../js/graph.js?v=8"></script>
@@ -169,6 +187,8 @@
   <script src="../js/geo-app.js?v=8"></script>
   <script src="../js/ko/eq-scenes.js?v=1"></script>
   <script src="../js/eq-app.js?v=8"></script>
+  <script src="../js/alg-scenes.js?v=15"></script>
+  <script src="../js/alg-app.js?v=2"></script>
   <script src="../js/ko/calc-scenes.js?v=1"></script>
   <script src="../js/calc-app.js?v=8"></script>
   <script src="../js/ko/glossary.js?v=1"></script>

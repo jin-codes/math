@@ -19,7 +19,7 @@ body {
   padding: 18px 16px 28px;
 }
 .brand h1 { font-size: 19px; margin: 0 0 12px; letter-spacing: -0.3px; }
-.tabs { display: flex; gap: 4px; background: #eef0f4; padding: 3px; border-radius: 9px; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: #eef0f4; padding: 3px; border-radius: 9px; }
 .tab {
   flex: 1; border: 0; background: transparent; padding: 6px 0; border-radius: 7px;
   font: inherit; font-size: 13px; color: #6b7280; cursor: pointer;
@@ -219,3 +219,10 @@ code { background: #eef0f4; border-radius: 4px; padding: 0 4px; font-size: 12px;
 .side-foot a { color: #3e63dd; text-decoration: none; font-weight: 600; }
 .side-foot a:hover { text-decoration: underline; }
 .side-foot span { display: block; color: #8a90a0; font-size: 12px; }
+
+/* ---------- 대수 ---------- */
+#alg-canvas { display: block; }
+.param-hint { margin: -2px 0 6px 24px; font-size: 11.5px; }
+.steps li.now { color: #1f2430; font-weight: 600; }
+.steps li:not(.now) { color: #6b7180; }
+#alg-controls .select-row button { font-size: 13px; white-space: nowrap; padding: 5px 4px; }
