@@ -41,9 +41,9 @@
     const max = Math.max(...angs);
     const sides = [dist(B, Cc), dist(Cc, A), dist(A, B)];
     const eq = (a, b) => Math.abs(a - b) < 0.05;
-    let byAngle = Math.abs(max - 90) < 0.5 ? 'right triangle' : max > 90 ? 'obtuse triangle' : 'acute triangle';
-    let bySide = eq(sides[0], sides[1]) && eq(sides[1], sides[2]) ? 'equilateral'
-      : eq(sides[0], sides[1]) || eq(sides[1], sides[2]) || eq(sides[0], sides[2]) ? 'isosceles' : '';
+    let byAngle = Math.abs(max - 90) < 0.5 ? T('geo.right-triangle', 'right triangle') : max > 90 ? T('geo.obtuse-triangle', 'obtuse triangle') : T('geo.acute-triangle', 'acute triangle');
+    let bySide = eq(sides[0], sides[1]) && eq(sides[1], sides[2]) ? T('geo.equilateral', 'equilateral')
+      : eq(sides[0], sides[1]) || eq(sides[1], sides[2]) || eq(sides[0], sides[2]) ? T('geo.isosceles', 'isosceles') : '';
     return { angs, max, byAngle, bySide };
   }
 
@@ -51,11 +51,11 @@
 
   // ---------------------------------------------------------------- 1. 삼각형의 각
   scenes.push({
-    id: 'tri-angles', group: 'Triangles', name: 'Interior & exterior angles',
+    id: 'tri-angles', group: T('geo.triangles', 'Triangles'), name: T('geo.interior-exterior-angles', 'Interior & exterior angles'),
     init: () => ({ points: { A: P(-1, 3), B: P(-4, -2), C: P(4, -2) }, drag: ['A', 'B', 'C'] }),
     controls: [
-      { type: 'check', id: 'ext', label: 'Show exterior angle (at C)', value: true },
-      { type: 'check', id: 'len', label: 'Show side lengths', value: false },
+      { type: 'check', id: 'ext', label: T('geo.show-exterior-angle-at', 'Show exterior angle (at C)'), value: true },
+      { type: 'check', id: 'len', label: T('geo.show-side-lengths', 'Show side lengths'), value: false },
     ],
     constrain: keepTriangle,
     draw(b, { A, B, C: Cc }, o) {
@@ -82,23 +82,23 @@
         </table>
         <div class="big">∠A + ∠B + ∠C = <b>${dg(a + bb + c)}</b></div>
         <ul>
-          <li>However you move the points, <b>the interior angles always add up to 180°</b></li>
-          ${o.ext ? `<li>${sw(C.purple)}<b>Exterior angle</b> = sum of the two opposite interior angles (∠A + ∠B = ${dg(a + bb)})</li>` : ''}
-          <li>Current shape: <b>${k.bySide ? k.bySide + ' ' : ''}${k.byAngle}</b></li>
+          ${T('geo.however-you-move-the', '<li>However you move the points, <b>the interior angles always add up to 180°</b></li>')}
+          ${o.ext ? T('geo.exterior-angle-sum-of', '<li>{0}<b>Exterior angle</b> = sum of the two opposite interior angles (∠A + ∠B = {1})</li>', sw(C.purple), dg(a + bb)) : ''}
+          <li>${k.bySide ? T('geo.current-shape', 'Current shape: <b>{0} {1}</b>', k.bySide, k.byAngle) : T('geo.current-shape-2', 'Current shape: <b>{0}</b>', k.byAngle)}</li>
         </ul>`;
     },
   });
 
   // ---------------------------------------------------------------- 2. 삼각형의 오심
   scenes.push({
-    id: 'tri-centers', group: 'Triangles', name: 'Triangle centers',
+    id: 'tri-centers', group: T('geo.triangles', 'Triangles'), name: T('geo.triangle-centers', 'Triangle centers'),
     init: () => ({ points: { A: P(-1, 3.5), B: P(-4.5, -2.5), C: P(4, -2.5) }, drag: ['A', 'B', 'C'] }),
     controls: [
-      { type: 'check', id: 'O', label: 'Circumcenter O (perpendicular bisectors, circumcircle)', value: true, color: C.red },
-      { type: 'check', id: 'I', label: 'Incenter I (angle bisectors, incircle)', value: false, color: C.green },
-      { type: 'check', id: 'G', label: 'Centroid G (medians)', value: false, color: C.purple },
-      { type: 'check', id: 'H', label: 'Orthocenter H (altitudes)', value: false, color: C.orange },
-      { type: 'check', id: 'euler', label: 'Euler line (O, G, H)', value: false },
+      { type: 'check', id: 'O', label: T('geo.circumcenter-o-perpendicular-bisectors', 'Circumcenter O (perpendicular bisectors, circumcircle)'), value: true, color: C.red },
+      { type: 'check', id: 'I', label: T('geo.incenter-i-angle-bisectors', 'Incenter I (angle bisectors, incircle)'), value: false, color: C.green },
+      { type: 'check', id: 'G', label: T('geo.centroid-g-medians', 'Centroid G (medians)'), value: false, color: C.purple },
+      { type: 'check', id: 'H', label: T('geo.orthocenter-h-altitudes', 'Orthocenter H (altitudes)'), value: false, color: C.orange },
+      { type: 'check', id: 'euler', label: T('geo.euler-line-o-g', 'Euler line (O, G, H)'), value: false },
     ],
     constrain: keepTriangle,
     draw(b, { A, B, C: Cc }, o) {
@@ -116,8 +116,8 @@
           b.segment(O, p, { color: C.red, width: 1.2, alpha: 0.5 });
         }
         const k = triangleKind(A, B, Cc);
-        const where = k.byAngle === 'right triangle' ? 'at the midpoint of the hypotenuse' : k.byAngle === 'obtuse triangle' ? 'outside the triangle' : 'inside the triangle';
-        notes.push(`${sw(C.red)}<b>Circumcenter O</b>: where the perpendicular bisectors of the sides meet. OA = OB = OC = <b>${r1(R)}</b> (the circumradius). This is ${/^[ao]/.test(k.byAngle) ? 'an' : 'a'} ${k.byAngle}, so O lies <b>${where}</b>.`);
+        const where = k.byAngle === T('geo.right-triangle', 'right triangle') ? T('geo.at-the-midpoint-of', 'at the midpoint of the hypotenuse') : k.byAngle === T('geo.obtuse-triangle', 'obtuse triangle') ? T('geo.outside-the-triangle', 'outside the triangle') : T('geo.inside-the-triangle', 'inside the triangle');
+        notes.push(T('geo.circumcenter-o-where-the', '{0}<b>Circumcenter O</b>: where the perpendicular bisectors of the sides meet. OA = OB = OC = <b>{1}</b> (the circumradius). This is {2} {3}, so O lies <b>{4}</b>.', sw(C.red), r1(R), /^[ao]/.test(k.byAngle) ? 'an' : 'a', k.byAngle, where));
       }
       if (o.I) {
         const s = (dist(A, B) + dist(B, Cc) + dist(Cc, A)) / 2, r = G.area(A, B, Cc) / s;
@@ -127,13 +127,13 @@
           const p = V[i], q = V[(i + 1) % 3], f = G.foot(I, p, q);
           b.segment(I, f, { color: C.green, width: 1, alpha: 0.6 });
         }
-        notes.push(`${sw(C.green)}<b>Incenter I</b>: where the angle bisectors meet. Its distance to every side is <b>${r1(r)}</b> (the inradius). Always <b>inside</b> the triangle.`);
+        notes.push(T('geo.incenter-i-where-the', '{0}<b>Incenter I</b>: where the angle bisectors meet. Its distance to every side is <b>{1}</b> (the inradius). Always <b>inside</b> the triangle.', sw(C.green), r1(r)));
       }
       if (o.G) {
         for (let i = 0; i < 3; i++) b.segment(V[i], mid(V[(i + 1) % 3], V[(i + 2) % 3]), { color: C.purple, width: 1.2, dash: true });
         for (let i = 0; i < 3; i++) b.point(mid(V[(i + 1) % 3], V[(i + 2) % 3]), '', { color: C.purple });
         const ma = mid(B, Cc);
-        notes.push(`${sw(C.purple)}<b>Centroid G</b>: where the medians meet. It splits each median <b>2 : 1</b> from the vertex (AG : GM = ${r1(dist(A, g))} : ${r1(dist(g, ma))}).`);
+        notes.push(T('geo.centroid-g-where-the', '{0}<b>Centroid G</b>: where the medians meet. It splits each median <b>2 : 1</b> from the vertex (AG : GM = {1} : {2}).', sw(C.purple), r1(dist(A, g)), r1(dist(g, ma))));
       }
       if (o.H && H) {
         for (let i = 0; i < 3; i++) {
@@ -143,11 +143,11 @@
           // 직각삼각형이면 수선의 발이 꼭짓점과 겹치니, 겹치지 않는 쪽 꼭짓점으로 직각 표시
           b.angle(f, p, dist(f, q) > 0.05 ? q : r, { color: C.orange, label: false });
         }
-        notes.push(`${sw(C.orange)}<b>Orthocenter H</b>: where the altitudes from the three vertices meet.`);
+        notes.push(T('geo.orthocenter-h-where-the', '{0}<b>Orthocenter H</b>: where the altitudes from the three vertices meet.', sw(C.orange)));
       }
       if (o.euler && O && H && dist(O, H) > 0.05) {
         b.line(O, sub(H, O), { color: '#1f2430', width: 1.5, alpha: 0.5 });
-        notes.push('<b>Euler line</b>: the circumcenter, centroid and orthocenter always lie on one line, with OG : GH = 1 : 2.');
+        notes.push(T('geo.euler-line-the-circumcenter', '<b>Euler line</b>: the circumcenter, centroid and orthocenter always lie on one line, with OG : GH = 1 : 2.'));
       }
 
       b.polygon(V, { color: '#1f2430' });
@@ -157,9 +157,9 @@
       if ((o.H || o.euler) && H) b.point(H, 'H', { color: C.orange, labelColor: C.orange, dir: P(-0.7, -0.7) });
       V.forEach((p, i) => b.point(p, names[i], { away: g }));
 
-      if (!notes.length) notes.push('Pick a center to show on the left.');
+      if (!notes.length) notes.push(T('geo.pick-a-center-to', 'Pick a center to show on the left.'));
       return `<ul>${notes.map((n) => `<li>${n}</li>`).join('')}</ul>
-        <p class="hint">Make the triangle nearly equilateral and the centers merge into one point.</p>`;
+        ${T('geo.make-the-triangle-nearly', '<p class="hint">Make the triangle nearly equilateral and the centers merge into one point.</p>')}`;
     },
   });
 
@@ -170,11 +170,11 @@
     return [p, q, add(q, n), add(p, n)];
   }
   scenes.push({
-    id: 'pythagoras', group: 'Triangles', name: 'Pythagorean theorem',
+    id: 'pythagoras', group: T('geo.triangles', 'Triangles'), name: T('geo.pythagorean-theorem', 'Pythagorean theorem'),
     init: () => ({ points: { A: P(-1.6, -0.4), B: P(2.4, -0.4), C: P(0.96, 1.52) }, drag: ['A', 'B', 'C'] }),
     controls: [
-      { type: 'check', id: 'sq', label: 'Draw squares on the sides', value: true },
-      { type: 'check', id: 'thales', label: 'Show the circle with the hypotenuse as diameter', value: false },
+      { type: 'check', id: 'sq', label: T('geo.draw-squares-on-the', 'Draw squares on the sides'), value: true },
+      { type: 'check', id: 'thales', label: T('geo.show-the-circle-with', 'Show the circle with the hypotenuse as diameter'), value: false },
     ],
     // C는 AB를 지름으로 하는 원 위에서만 움직임 → ∠C는 항상 90°
     constrain(name, p, pts) {
@@ -214,9 +214,9 @@
         <div class="big">${sw(C.red)}a² + ${sw(C.blue)}b² = ${sw(C.green)}c²</div>
         <div class="big">${r1(a * a)} + ${r1(bb * bb)} = <b>${r1(a * a + bb * bb)}</b> &nbsp;/&nbsp; c² = <b>${r1(c * c)}</b></div>
         <ul>
-          <li>In a right triangle (∠C = 90°), the squares on the two legs add up to the square on the hypotenuse</li>
-          <li>Point C only moves on <b>the circle with diameter AB</b> → so ∠C is always 90°</li>
-          <li>Try making <b>Pythagorean triples</b> like 3 : 4 : 5 or 5 : 12 : 13</li>
+          ${T('geo.in-a-right-triangle', '<li>In a right triangle (∠C = 90°), the squares on the two legs add up to the square on the hypotenuse</li>')}
+          ${T('geo.point-c-only-moves', '<li>Point C only moves on <b>the circle with diameter AB</b> → so ∠C is always 90°</li>')}
+          ${T('geo.try-making-pythagorean-triples', '<li>Try making <b>Pythagorean triples</b> like 3 : 4 : 5 or 5 : 12 : 13</li>')}
         </ul>`;
     },
   });
@@ -224,11 +224,11 @@
   // ---------------------------------------------------------------- 4. 삼각비
   const SPECIAL = [30, 45, 60];
   scenes.push({
-    id: 'trig-ratio', group: 'Triangles', name: 'Trig ratios (sin, cos, tan)',
+    id: 'trig-ratio', group: T('geo.triangles', 'Triangles'), name: T('geo.trig-ratios-sin-cos', 'Trig ratios (sin, cos, tan)'),
     init: () => ({ points: { A: P(-4, -2.5), B: P(2, 1.5) }, drag: ['B'] }),
     controls: [
-      { type: 'check', id: 'snap', label: 'Snap to special angles (30°, 45°, 60°)', value: true },
-      { type: 'check', id: 'sim', label: 'Show a similar triangle', value: false },
+      { type: 'check', id: 'snap', label: T('geo.snap-to-special-angles', 'Snap to special angles (30°, 45°, 60°)'), value: true },
+      { type: 'check', id: 'sim', label: T('geo.show-a-similar-triangle', 'Show a similar triangle'), value: false },
     ],
     constrain(name, p, pts, o) {
       const A = pts.A;
@@ -255,24 +255,24 @@
       b.angle(Cc, A, B, { color: '#1f2430' });
       b.angle(A, Cc, B, { label: 'θ', r: 34 });
       const g = G.centroid(A, B, Cc);
-      b.lengthLabel(B, Cc, `opposite ${r1(opp)}`, g, C.red);
-      b.lengthLabel(A, Cc, `adjacent ${r1(adj)}`, g, C.blue);
-      b.lengthLabel(A, B, `hypotenuse ${r1(hyp)}`, g, C.green);
+      b.lengthLabel(B, Cc, T('geo.opposite', 'opposite {0}', r1(opp)), g, C.red);
+      b.lengthLabel(A, Cc, T('geo.adjacent', 'adjacent {0}', r1(adj)), g, C.blue);
+      b.lengthLabel(A, B, T('geo.hypotenuse', 'hypotenuse {0}', r1(hyp)), g, C.green);
       b.point(A, 'A', { away: g }); b.point(Cc, 'C', { away: g }); b.point(B, 'B', { away: g });
       const t = deg(th);
       const special = SPECIAL.find((s) => Math.abs(t - s) < 0.01);
       const exact = { 30: ['1/2', '√3/2', '1/√3'], 45: ['1/√2', '1/√2', '1'], 60: ['√3/2', '1/2', '√3'] }[special];
       const row = (name, col1, col2, v, ex) => `<tr><td><b>${name} θ</b></td><td>= ${sw(col1)}/${sw(col2)}</td><td>= <b>${v.toFixed(3)}</b></td><td>${ex ? `(${ex})` : ''}</td></tr>`;
       return `
-        <div class="big">θ = <b>${dg(t)}</b>${special ? ' — a special angle!' : ''}</div>
+        <div class="big">θ = <b>${dg(t)}</b>${special ? T('geo.a-special-angle', ' — a special angle!') : ''}</div>
         <table>
           ${row('sin', C.red, C.green, opp / hyp, exact && exact[0])}
           ${row('cos', C.blue, C.green, adj / hyp, exact && exact[1])}
           ${row('tan', C.red, C.blue, opp / adj, exact && exact[2])}
         </table>
         <ul>
-          <li>${sw(C.red)}opposite ${sw(C.blue)}adjacent ${sw(C.green)}hypotenuse (relative to θ)</li>
-          <li>Move B <b>farther or closer along the same direction</b>. The size changes, but with the same θ the ratios stay the same (similar triangles).</li>
+          ${T('geo.opposite-adjacent-hypotenuse-relative', '<li>{0}opposite {1}adjacent {2}hypotenuse (relative to θ)</li>', sw(C.red), sw(C.blue), sw(C.green))}
+          ${T('geo.move-b-farther-or', '<li>Move B <b>farther or closer along the same direction</b>. The size changes, but with the same θ the ratios stay the same (similar triangles).</li>')}
           <li>sin²θ + cos²θ = ${((opp / hyp) ** 2 + (adj / hyp) ** 2).toFixed(3)}</li>
         </ul>`;
     },
@@ -280,14 +280,14 @@
 
   // ---------------------------------------------------------------- 5. 원주각
   scenes.push({
-    id: 'inscribed', group: 'Circles', name: 'Inscribed & central angles',
+    id: 'inscribed', group: T('geo.circles', 'Circles'), name: T('geo.inscribed-central-angles', 'Inscribed & central angles'),
     init: () => ({
       points: { O: P(0, 0), A: G.onCircle(P(0, 0), 4, P(-3, -2.4)), B: G.onCircle(P(0, 0), 4, P(3.2, -2.2)), P: G.onCircle(P(0, 0), 4, P(-1, 4)), Q: G.onCircle(P(0, 0), 4, P(3, 3)) },
       drag: ['A', 'B', 'P', 'Q'],
     }),
     controls: [
-      { type: 'check', id: 'central', label: 'Show central angle', value: true },
-      { type: 'check', id: 'q', label: 'Add another inscribed angle on the same arc (Q)', value: false },
+      { type: 'check', id: 'central', label: T('geo.show-central-angle', 'Show central angle'), value: true },
+      { type: 'check', id: 'q', label: T('geo.add-another-inscribed-angle', 'Add another inscribed angle on the same arc (Q)'), value: false },
     ],
     constrain(name, p, pts, o) {
       const c = G.onCircle(pts.O, 4, p);
@@ -320,27 +320,27 @@
       const diameter = Math.abs(dist(A, B) - 8) < 0.05;
       const qSame = o.q && side(Q) * side(Pp) > 0;
       return `
-        <div class="big">${sw(C.blue)}Inscribed angle ∠APB = <b>${dg(ins)}</b></div>
-        ${o.central ? `<div class="big">${sw(C.red)}Central angle ∠AOB = <b>${dg(2 * ins)}</b></div>` : ''}
+        ${T('geo.inscribed-angle-apb', '<div class="big">{0}Inscribed angle ∠APB = <b>{1}</b></div>', sw(C.blue), dg(ins))}
+        ${o.central ? T('geo.central-angle-aob', '<div class="big">{0}Central angle ∠AOB = <b>{1}</b></div>', sw(C.red), dg(2 * ins)) : ''}
         ${o.q ? `<div class="big">${sw(C.green)}∠AQB = <b>${dg(qAng)}</b></div>` : ''}
         <ul>
-          <li>On the same arc, <b>inscribed angle = ½ × central angle</b></li>
-          <li>Moving P around the circle (while it stays off arc AB) <b>does not change</b> the inscribed angle</li>
-          ${o.q ? `<li>${qSame ? 'P and Q are on the same side → inscribed angles on the same arc are equal' : 'P and Q are on opposite sides of AB → the two angles add up to 180° (a cyclic quadrilateral)'}</li>` : ''}
-          ${diameter ? '<li><b>AB is a diameter!</b> An angle inscribed in a semicircle is always 90°</li>' : '<li>Try placing A and B at the two ends of a diameter</li>'}
+          ${T('geo.on-the-same-arc', '<li>On the same arc, <b>inscribed angle = ½ × central angle</b></li>')}
+          ${T('geo.moving-p-around-the', '<li>Moving P around the circle (while it stays off arc AB) <b>does not change</b> the inscribed angle</li>')}
+          ${o.q ? `<li>${qSame ? T('geo.p-and-q-are', 'P and Q are on the same side → inscribed angles on the same arc are equal') : T('geo.p-and-q-are-2', 'P and Q are on opposite sides of AB → the two angles add up to 180° (a cyclic quadrilateral)')}</li>` : ''}
+          ${diameter ? T('geo.ab-is-a-diameter', '<li><b>AB is a diameter!</b> An angle inscribed in a semicircle is always 90°</li>') : T('geo.try-placing-a-and', '<li>Try placing A and B at the two ends of a diameter</li>')}
         </ul>`;
     },
   });
 
   // ---------------------------------------------------------------- 6. 내분점과 외분점
   scenes.push({
-    id: 'division', group: 'Coordinates', name: 'Dividing a segment',
+    id: 'division', group: T('geo.coordinates', 'Coordinates'), name: T('geo.dividing-a-segment', 'Dividing a segment'),
     init: () => ({ points: { A: P(-4, -2), B: P(3, 2) }, drag: ['A', 'B'], snap: 1, grid: true }),
     controls: [
       { type: 'range', id: 'm', label: 'm', min: 1, max: 6, step: 1, value: 2 },
       { type: 'range', id: 'n', label: 'n', min: 1, max: 6, step: 1, value: 1 },
-      { type: 'check', id: 'ext', label: 'Show external division point', value: false },
-      { type: 'check', id: 'dist', label: 'Distance between the points', value: false },
+      { type: 'check', id: 'ext', label: T('geo.show-external-division-point', 'Show external division point'), value: false },
+      { type: 'check', id: 'dist', label: T('geo.distance-between-the-points', 'Distance between the points'), value: false },
     ],
     constrain(name, p, pts) {
       const other = pts[name === 'A' ? 'B' : 'A'];
@@ -380,17 +380,17 @@
       };
       const d2 = (B.x - A.x) ** 2 + (B.y - A.y) ** 2;
       return `
-        <div class="big">${sw(C.red)}<b>Internal division point</b> P (m : n = ${m} : ${n})</div>
+        ${T('geo.internal-division-point-p', '<div class="big">{0}<b>Internal division point</b> P (m : n = {1} : {2})</div>', sw(C.red), m, n)}
         <div>P = ( (m·x₂ + n·x₁)/(m+n), (m·y₂ + n·y₁)/(m+n) )</div>
         <div>x = (${m}·${pr(B.x)} + ${n}·${pr(A.x)}) / ${m + n} = <b>${frac(m * B.x + n * A.x, m + n)}</b></div>
         <div>y = (${m}·${pr(B.y)} + ${n}·${pr(A.y)}) / ${m + n} = <b>${frac(m * B.y + n * A.y, m + n)}</b></div>
-        ${m === n ? '<p>When m = n, P is the <b>midpoint</b>.</p>' : ''}
-        ${o.ext ? (m === n ? '<p>When m = n there is no external division point.</p>' : `
-          <div class="big" style="margin-top:10px">${sw(C.purple)}<b>External division point</b> Q</div>
+        ${m === n ? T('geo.when-m-n-p', '<p>When m = n, P is the <b>midpoint</b>.</p>') : ''}
+        ${o.ext ? (m === n ? T('geo.when-m-n-there', '<p>When m = n there is no external division point.</p>') : `
+          ${T('geo.external-division-point-q', '<div class="big" style="margin-top:10px">{0}<b>External division point</b> Q</div>', sw(C.purple))}
           <div>Q = ( (m·x₂ − n·x₁)/(m−n), (m·y₂ − n·y₁)/(m−n) ) = <b>(${r1(Q.x)}, ${r1(Q.y)})</b></div>
-          <p>${m > n ? 'With m > n it lies beyond B' : 'With m < n it lies beyond A'}.</p>`) : ''}
+          ${T('geo.x', '<p>{0}.</p>', m > n ? T('geo.with-m-n-it', 'With m > n it lies beyond B') : T('geo.with-m-n-it-2', 'With m < n it lies beyond A'))}`) : ''}
         ${o.dist ? `<div class="big" style="margin-top:10px">AB = √((${ng(B.x)} − ${pr(A.x)})² + (${ng(B.y)} − ${pr(A.y)})²) = √${d2} ≈ <b>${r1(Math.sqrt(d2))}</b></div>` : ''}
-        <p class="hint">A and B snap to grid points.</p>`;
+        ${T('geo.a-and-b-snap', '<p class="hint">A and B snap to grid points.</p>')}`;
     },
   });
 

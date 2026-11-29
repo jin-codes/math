@@ -4,7 +4,7 @@
   const { draw } = window.EqUtil;
   const MINUS = '−';
   const n3 = (v, d = 3) => {
-    if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? MINUS + '∞' : 'undefined';
+    if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? MINUS + '∞' : T('calc.undefined', 'undefined');
     const r = Math.round(v * 10 ** d) / 10 ** d;
     return (Object.is(r, -0) ? 0 : r).toString().replace('-', MINUS);
   };
@@ -47,15 +47,15 @@
 
   // ---------------------------------------------------------------- 1. 함수의 극한
   scenes.push({
-    id: 'limit', group: 'Limits', name: 'Limits',
+    id: 'limit', group: T('calc.limits', 'Limits'), name: T('calc.limits-2', 'Limits'),
     expr: '(x^2-1)/(x-1)',
     fnPresets: [
-      { expr: '(x^2-1)/(x-1)', a: 1, note: 'hole' },
+      { expr: '(x^2-1)/(x-1)', a: 1, note: T('calc.hole', 'hole') },
       { expr: 'sin(x)/x', a: 0 },
-      { expr: '1/x^2', a: 0, note: 'diverges to ∞' },
-      { expr: '1/x', a: 0, note: 'sides differ' },
-      { expr: 'abs(x)/x', a: 0, note: 'left ≠ right' },
-      { expr: 'floor(x)', a: 1, note: 'step' },
+      { expr: '1/x^2', a: 0, note: T('calc.diverges-to', 'diverges to ∞') },
+      { expr: '1/x', a: 0, note: T('calc.sides-differ', 'sides differ') },
+      { expr: 'abs(x)/x', a: 0, note: T('calc.left-right', 'left ≠ right') },
+      { expr: 'floor(x)', a: 1, note: T('calc.step', 'step') },
     ],
     params: [
       { id: 'a', label: 'a', min: -4, max: 4, step: 0.5, value: 1 },
@@ -69,9 +69,9 @@
       const Ll = lim(L), Rl = lim(R);
       const same = (Ll === Rl && !isFinite(Ll)) || (isFinite(Ll) && isFinite(Rl) && Math.abs(Ll - Rl) < 1e-3);
       let verdict;
-      if (same && isFinite(Ll)) verdict = `Left limit = right limit, so ${m(`lim<sub>x→${n3(a)}</sub> f(x) = ${n3((Ll + Rl) / 2)}`)}`;
-      else if (same) verdict = `Both sides <b>diverge</b> to ${n3(Ll)} (no limit; written ${m(`lim f(x) = ${n3(Ll)}`)})`;
-      else verdict = 'Left limit ≠ right limit → <b>the limit does not exist</b>';
+      if (same && isFinite(Ll)) verdict = T('calc.left-limit-right-limit', 'Left limit = right limit, so {0}', m(`lim<sub>x→${n3(a)}</sub> f(x) = ${n3((Ll + Rl) / 2)}`));
+      else if (same) verdict = T('calc.both-sides-diverge-to', 'Both sides <b>diverge</b> to {0} (no limit; written {1})', n3(Ll), m(`lim f(x) = ${n3(Ll)}`));
+      else verdict = T('calc.left-limit-right-limit-2', 'Left limit ≠ right limit → <b>the limit does not exist</b>');
       const rows = [1, 0.1, 0.01, 0.001].map((d) => `<tr><td>${n3(a - d, 4)}</td><td><b>${n3(f(a - d), 4)}</b></td><td>${n3(a + d, 4)}</td><td><b>${n3(f(a + d), 4)}</b></td></tr>`).join('');
       return {
         items: [{ color: C.blue, fn: f }],
@@ -84,14 +84,14 @@
           if (isFinite(yr)) { draw.point(g, xr, yr, C.green); label(g, xr, yr, `x = a + h`, C.green); draw.dashed(g, xr, 0, xr, yr, C.green); }
         },
         info: `
-          <p>Shrink h toward 0 (▶) and both points close in on x = ${n3(a)}.</p>
+          ${T('calc.shrink-h-toward-0', '<p>Shrink h toward 0 (▶) and both points close in on x = {0}.</p>', n3(a))}
           <table>
-            <tr><td colspan="2">${sw(C.orange)}From the left (x → a−)</td><td colspan="2">${sw(C.green)}From the right (x → a+)</td></tr>
+            ${T('calc.from-the-left-x', '<tr><td colspan="2">{0}From the left (x → a−)</td><td colspan="2">{1}From the right (x → a+)</td></tr>', sw(C.orange), sw(C.green))}
             <tr><td>x</td><td>f(x)</td><td>x</td><td>f(x)</td></tr>${rows}
           </table>
           <ul>
-            <li><b>Left limit</b> ${m(`lim<sub>x→a−</sub> f(x) = ${n3(Ll)}`)}, <b>right limit</b> ${m(`lim<sub>x→a+</sub> f(x) = ${n3(Rl)}`)}</li>
-            <li>Function value ${m(`f(${n3(a)}) = ${n3(fa)}`)} — the limit and the value can differ</li>
+            ${T('calc.left-limit-right-limit-3', '<li><b>Left limit</b> {0}, <b>right limit</b> {1}</li>', m(`lim<sub>x→a−</sub> f(x) = ${n3(Ll)}`), m(`lim<sub>x→a+</sub> f(x) = ${n3(Rl)}`))}
+            ${T('calc.function-value-the-limit', '<li>Function value {0} — the limit and the value can differ</li>', m(`f(${n3(a)}) = ${n3(fa)}`))}
           </ul>
           <div class="answer">${verdict}</div>`,
       };
@@ -100,9 +100,9 @@
 
   // ---------------------------------------------------------------- 2. 평균변화율 → 미분계수
   scenes.push({
-    id: 'secant', group: 'Derivatives', name: 'Average rate → derivative',
+    id: 'secant', group: T('calc.derivatives', 'Derivatives'), name: T('calc.average-rate-derivative', 'Average rate → derivative'),
     expr: '0.25x^3-x',
-    fnPresets: [{ expr: '0.25x^3-x' }, { expr: 'x^2' }, { expr: 'sin(x)' }, { expr: '2^x' }, { expr: 'abs(x)', a: 0, note: 'not differentiable' }],
+    fnPresets: [{ expr: '0.25x^3-x' }, { expr: 'x^2' }, { expr: 'sin(x)' }, { expr: '2^x' }, { expr: 'abs(x)', a: 0, note: T('calc.not-differentiable', 'not differentiable') }],
     params: [
       { id: 'a', label: 'a', min: -4, max: 4, step: 0.1, value: -1 },
       { id: 'h', label: 'h', min: -3, max: 3, step: 0.001, value: 2.5, anim: 'shrink' },
@@ -129,22 +129,22 @@
           if (isFinite(fa)) draw.point(g, a, fa, C.blue, 'P');
         },
         info: `
-          <p>${sw(C.orange)}<b>Average rate of change</b> (slope of secant PQ)<br>${m(`(f(a+h) − f(a)) / h = (${n3(fb)} − ${n3(fa)}) / ${n3(h)} = <b>${n3(avg)}</b>`)}</p>
-          <p>${sw(C.green)}<b>Derivative</b> (slope of the tangent)<br>${m(`f′(${n3(a)}) = lim<sub>h→0</sub> (f(a+h) − f(a)) / h = <b>${diffable ? n3(slope) : 'none'}</b>`)}</p>
-          ${diffable ? `<div class="answer">Send h to 0 (▶) and the secant becomes the tangent. Current difference: ${n3(Math.abs(avg - slope))}</div>`
-            : `<div class="answer"><b>Not differentiable</b> at x = ${n3(a)} — left slope ${n3(dl)} ≠ right slope ${n3(dr)} (a corner)</div>`}
-          <p class="hint">A negative h approaches from the left. f is differentiable only if both sides give the same value.</p>`,
+          ${T('calc.average-rate-of-change', '<p>{0}<b>Average rate of change</b> (slope of secant PQ)<br>{1}</p>', sw(C.orange), m(`(f(a+h) − f(a)) / h = (${n3(fb)} − ${fa < 0 ? `(${n3(fa)})` : n3(fa)}) / ${h < 0 ? `(${n3(h)})` : n3(h)} = <b>${n3(avg)}</b>`))}
+          ${T('calc.derivative-slope-of-the', '<p>{0}<b>Derivative</b> (slope of the tangent)<br>{1}</p>', sw(C.green), m(`f′(${n3(a)}) = lim<sub>h→0</sub> (f(a+h) − f(a)) / h = <b>${diffable ? n3(slope) : T('calc.none', 'none')}</b>`))}
+          ${diffable ? T('calc.send-h-to-0', '<div class="answer">Send h to 0 (▶) and the secant becomes the tangent. Current difference: {0}</div>', n3(Math.abs(avg - slope)))
+            : T('calc.not-differentiable-at-x', '<div class="answer"><b>Not differentiable</b> at x = {0} — left slope {1} ≠ right slope {2} (a corner)</div>', n3(a), n3(dl), n3(dr))}
+          ${T('calc.a-negative-h-approaches', '<p class="hint">A negative h approaches from the left. f is differentiable only if both sides give the same value.</p>')}`,
       };
     },
   });
 
   // ---------------------------------------------------------------- 3. 도함수와 그래프의 증가·감소
   scenes.push({
-    id: 'derivative', group: 'Derivatives', name: 'Derivative & monotonicity',
+    id: 'derivative', group: T('calc.derivatives', 'Derivatives'), name: T('calc.derivative-monotonicity', 'Derivative & monotonicity'),
     expr: 'x^3-3x',
     fnPresets: [{ expr: 'x^3-3x' }, { expr: 'x^4-2x^2' }, { expr: '-x^3+3x^2' }, { expr: 'sin(x)' }, { expr: 'x*e^(-x)' }, { expr: 'ln(x)' }],
     params: [],
-    toggles: [{ id: 'second', label: "Show second derivative f″", value: false }],
+    toggles: [{ id: 'second', label: T('calc.show-second-derivative-f', 'Show second derivative f″'), value: false }],
     solve(o, f) {
       const fp = (x) => deriv(f, x);
       const fpp = (x) => { const h = 1e-3 * Math.max(1, Math.abs(x)); return (f(x + h) - 2 * f(x) + f(x - h)) / (h * h); };
@@ -157,7 +157,7 @@
         if (isFinite(d1) && isFinite(d2) && d1 * d2 < 0) {
           let lo = x, hi = x + 0.01;
           for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (fp(lo) * fp(mid) <= 0) hi = mid; else lo = mid; }
-          ext.push({ x: lo, y: f(lo), kind: d1 > 0 ? 'Local max' : 'Local min' });
+          ext.push({ x: lo, y: f(lo), kind: d1 > 0 ? T('calc.local-max', 'Local max') : T('calc.local-min', 'Local min') });
         }
       }
       return {
@@ -191,19 +191,19 @@
         info: `
           <p>${sw(C.blue)}${m('y = f(x)')} &nbsp; ${sw(C.red)}${m("y = f′(x)")} ${o.second ? `&nbsp; ${sw(C.purple)}${m('y = f″(x)')}` : ''}</p>
           <ul>
-            <li>Hover over the graph: <b>the tangent slope equals the height of f′</b></li>
-            <li>${m("f′(x) > 0")} → f is <b>increasing</b> (green band on the x-axis), ${m("f′(x) < 0")} → <b>decreasing</b> (red)</li>
-            <li>If ${m("f′")} changes sign <b>+ → −</b> it is a local max; <b>− → +</b> a local min</li>
-            ${o.second ? `<li>${m('f″ > 0')}: concave up, ${m('f″ < 0')}: concave down. Where the sign changes is an inflection point</li>` : ''}
+            ${T('calc.hover-over-the-graph', '<li>Hover over the graph: <b>the tangent slope equals the height of f′</b></li>')}
+            ${T('calc.f-is-increasing-green', '<li>{0} → f is <b>increasing</b> (green band on the x-axis), {1} → <b>decreasing</b> (red)</li>', m("f′(x) > 0"), m("f′(x) < 0"))}
+            ${T('calc.if-changes-sign-it', '<li>If {0} changes sign <b>+ → −</b> it is a local max; <b>− → +</b> a local min</li>', m("f′"))}
+            ${o.second ? T('calc.concave-up-concave-down', '<li>{0}: concave up, {1}: concave down. Where the sign changes is an inflection point</li>', m('f″ > 0'), m('f″ < 0')) : ''}
           </ul>
-          <div class="answer">${ext.length ? ext.map((e) => `${e.kind}: x = ${n3(e.x, 3)}, value ${n3(e.y, 3)}`).join('<br>') : 'No extrema for −10 ≤ x ≤ 10'}</div>`,
+          <div class="answer">${ext.length ? ext.map((e) => T('calc.x-value', '{0}: x = {1}, value {2}', e.kind, n3(e.x, 3), n3(e.y, 3))).join('<br>') : T('calc.no-extrema-for-10', 'No extrema for −10 ≤ x ≤ 10')}</div>`,
       };
     },
   });
 
   // ---------------------------------------------------------------- 4. 구분구적법 (리만 합)
   scenes.push({
-    id: 'riemann', group: 'Integrals', name: 'Riemann sums & definite integrals',
+    id: 'riemann', group: T('calc.integrals', 'Integrals'), name: T('calc.riemann-sums-definite-integrals', 'Riemann sums & definite integrals'),
     expr: 'x^2',
     fnPresets: [{ expr: 'x^2' }, { expr: '-x^2+4' }, { expr: 'sin(x)' }, { expr: 'x^3-3x' }, { expr: 'sqrt(x)' }, { expr: '1/x' }],
     params: [
@@ -211,7 +211,7 @@
       { id: 'b', label: 'b', min: -5, max: 5, step: 0.5, value: 2 },
       { id: 'n', label: 'n', min: 1, max: 100, step: 1, value: 4, anim: 'grow' },
     ],
-    select: { id: 'rule', options: [['left', 'Left'], ['right', 'Right'], ['mid', 'Midpoint'], ['trap', 'Trapezoid']], value: 'right' },
+    select: { id: 'rule', options: [['left', T('calc.left', 'Left')], ['right', T('calc.right', 'Right')], ['mid', T('calc.midpoint', 'Midpoint')], ['trap', T('calc.trapezoid', 'Trapezoid')]], value: 'right' },
     solve({ a, b, n, rule }, f) {
       const lo = Math.min(a, b), hi = Math.max(a, b), sign = b >= a ? 1 : -1;
       const dx = (hi - lo) / n;
@@ -245,18 +245,18 @@
           label(g, a, 0, `a = ${n3(a)}`, '#4b5263', 16); label(g, b, 0, `b = ${n3(b)}`, '#4b5263', 16);
         },
         info: `
-          <p>Split [${n3(lo)}, ${n3(hi)}] into <b>n = ${n}</b> parts → width ${m(`Δx = ${n3(dx, 4)}`)}</p>
-          <div class="big">Sum of rectangles ${m(`Σ f(x<sub>k</sub>)Δx`)} = <b>${n3(sum, 4)}</b></div>
-          <div class="big">Definite integral ${m(`∫<sub>${n3(a)}</sub><sup>${n3(b)}</sup> f(x) dx`)} ≈ <b>${ok ? n3(exact, 4) : 'cannot be computed'}</b></div>
-          ${ok ? `<div class="answer">Error ${n3(Math.abs(sum - exact), 4)} — increase n (▶) and it goes to 0. That limit is the definite integral.</div>` : '<div class="answer">The function is undefined somewhere in the interval. Try moving a or b.</div>'}
-          <p class="hint">${sw(C.green)}Area above the x-axis counts as +, ${sw(C.red)}area below as −. So the integral = (area above) − (area below).</p>`,
+          ${T('calc.split-into-n-parts', '<p>Split [{0}, {1}] into <b>n = {2}</b> parts → width {3}</p>', n3(lo), n3(hi), n, m(`Δx = ${n3(dx, 4)}`))}
+          ${T('calc.sum-of-rectangles', '<div class="big">Sum of rectangles {0} = <b>{1}</b></div>', m(`Σ f(x<sub>k</sub>)Δx`), n3(sum, 4))}
+          ${T('calc.definite-integral', '<div class="big">Definite integral {0} ≈ <b>{1}</b></div>', m(`∫<sub>${n3(a)}</sub><sup>${n3(b)}</sup> f(x) dx`), ok ? n3(exact, 4) : T('calc.cannot-be-computed', 'cannot be computed'))}
+          ${ok ? T('calc.error-increase-n-and', '<div class="answer">Error {0} — increase n (▶) and it goes to 0. That limit is the definite integral.</div>', n3(Math.abs(sum - exact), 4)) : T('calc.the-function-is-undefined', '<div class="answer">The function is undefined somewhere in the interval. Try moving a or b.</div>')}
+          ${T('calc.area-above-the-x', '<p class="hint">{0}Area above the x-axis counts as +, {1}area below as −. So the integral = (area above) − (area below).</p>', sw(C.green), sw(C.red))}`,
       };
     },
   });
 
   // ---------------------------------------------------------------- 5. 미적분의 기본정리
   scenes.push({
-    id: 'ftc', group: 'Integrals', name: 'Fundamental theorem of calculus',
+    id: 'ftc', group: T('calc.integrals', 'Integrals'), name: T('calc.fundamental-theorem-of-calculus', 'Fundamental theorem of calculus'),
     expr: 'x^2-2',
     fnPresets: [{ expr: 'x^2-2' }, { expr: 'cos(x)' }, { expr: '2x' }, { expr: '1' }, { expr: '-x+1' }],
     params: [
@@ -285,10 +285,10 @@
           <p>${sw(C.blue)}${m('y = f(t)')} &nbsp; ${sw(C.purple)}${m('F(x) = ∫<sub>a</sub><sup>x</sup> f(t) dt')}</p>
           <div class="big">${m(`F(${n3(x, 2)}) = ∫<sub>${n3(a)}</sub><sup>${n3(x, 2)}</sup> f(t) dt`)} = <b>${n3(Fx)}</b></div>
           <ul>
-            <li>F(x) is the <b>shaded area</b> from a to x (negative below the x-axis). Move x (▶)</li>
-            <li>The slope of the purple tangent ${m(`F′(x) = ${n3(deriv(F, x))}`)} equals ${m(`f(x) = ${n3(fx)}`)}</li>
-            <li>So ${m("d/dx ∫<sub>a</sub><sup>x</sup> f(t) dt = f(x)")} — <b>differentiation and integration undo each other</b></li>
-            <li>${m('F(a) = 0')} — no area yet at the starting point</li>
+            ${T('calc.f-x-is-the', '<li>F(x) is the <b>shaded area</b> from a to x (negative below the x-axis). Move x (▶)</li>')}
+            ${T('calc.the-slope-of-the', '<li>The slope of the purple tangent {0} equals {1}</li>', m(`F′(x) = ${n3(deriv(F, x))}`), m(`f(x) = ${n3(fx)}`))}
+            ${T('calc.so-differentiation-and-integration', '<li>So {0} — <b>differentiation and integration undo each other</b></li>', m("d/dx ∫<sub>a</sub><sup>x</sup> f(t) dt = f(x)"))}
+            ${T('calc.no-area-yet-at', '<li>{0} — no area yet at the starting point</li>', m('F(a) = 0'))}
           </ul>`,
       };
     },

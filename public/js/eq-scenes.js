@@ -141,7 +141,7 @@
 
   // ---------------------------------------------------------------- 일차방정식
   scenes.push({
-    id: 'linear', group: 'Linear', name: 'Linear equation',
+    id: 'linear', group: T('eq.linear', 'Linear'), name: T('eq.linear-equation', 'Linear equation'),
     params: [
       { id: 'a', label: 'a', min: -6, max: 6, value: 2 }, { id: 'b', label: 'b', min: -10, max: 10, value: 3 },
       { id: 'c', label: 'c', min: -6, max: 6, value: -1 }, { id: 'd', label: 'd', min: -10, max: 10, value: 9 },
@@ -154,39 +154,39 @@
         { color: C.red, fn: (x) => c * x + d },
       ];
       const steps = [
-        `Move x terms to the left and constants to the right (a term <b>changes sign</b> when it crosses =)<br>${m(`${poly([[a, 'x'], [-c, 'x']])} = ${poly([[d, ''], [-b, '']])}`)}`,
-        `Simplify: ${m(`${poly([[A, 'x']])} = ${frac(B)}`)}`,
+        T('eq.move-x-terms-to', 'Move x terms to the left and constants to the right (a term <b>changes sign</b> when it crosses =)<br>{0}', m(`${poly([[a, 'x'], [-c, 'x']])} = ${poly([[d, ''], [-b, '']])}`)),
+        T('eq.simplify', 'Simplify: {0}', m(`${poly([[A, 'x']])} = ${frac(B)}`)),
       ];
       let answer, overlay;
       if (Math.abs(A) > EPS) {
         const x = B / A, y = a * x + b;
         const par = (v) => (v < 0 ? `(${frac(v)})` : frac(v));
-        steps.push(`Divide both sides by ${par(A)}: ${m(`x = ${par(B)} ÷ ${par(A)}`)}`);
-        answer = `Solution: ${m(`x = ${frac(x)}`)}`;
+        steps.push(T('eq.divide-both-sides-by', 'Divide both sides by {0}: {1}', par(A), m(`x = ${par(B)} ÷ ${par(A)}`)));
+        answer = T('eq.solution', 'Solution: {0}', m(`x = ${frac(x)}`));
         overlay = (g) => {
           draw.dashed(g, x, y, x, 0, C.green);
           draw.point(g, x, y, C.purple, `(${frac(x)}, ${frac(y)})`);
           draw.point(g, x, 0, C.green, `x = ${frac(x)}`);
         };
       } else if (Math.abs(B) < EPS) {
-        answer = '<b>Infinitely many solutions</b> (an identity) — the two lines coincide';
+        answer = T('eq.infinitely-many-solutions-an', '<b>Infinitely many solutions</b> (an identity) — the two lines coincide');
       } else {
-        answer = `<b>No solution</b> — no x makes ${m(`0·x = ${frac(B)}`)} true. The two lines are parallel`;
+        answer = T('eq.no-solution-no-x', '<b>No solution</b> — no x makes {0} true. The two lines are parallel', m(`0·x = ${frac(B)}`));
       }
       return {
         items, overlay,
         info: `
-          <p>${sw(C.blue)}Left side ${m('y = ' + poly([[a, 'x'], [b, '']]))} &nbsp; ${sw(C.red)}Right side ${m('y = ' + poly([[c, 'x'], [d, '']]))}</p>
+          ${T('eq.left-side-nbsp-right', '<p>{0}Left side {1} &nbsp; {2}Right side {3}</p>', sw(C.blue), m('y = ' + poly([[a, 'x'], [b, '']])), sw(C.red), m('y = ' + poly([[c, 'x'], [d, '']])))}
           <ol class="steps">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>
           <div class="answer">${answer}</div>
-          <p class="hint">Graph each side as a line: the x-coordinate where they meet is the solution.</p>`,
+          ${T('eq.graph-each-side-as', '<p class="hint">Graph each side as a line: the x-coordinate where they meet is the solution.</p>')}`,
       };
     },
   });
 
   // ---------------------------------------------------------------- 연립일차방정식
   scenes.push({
-    id: 'system', group: 'Linear', name: 'System of linear equations',
+    id: 'system', group: T('eq.linear', 'Linear'), name: T('eq.system-of-linear-equations', 'System of linear equations'),
     params: [
       { id: 'a1', label: 'a', min: -6, max: 6, value: 1 }, { id: 'b1', label: 'b', min: -6, max: 6, value: 1 }, { id: 'c1', label: 'c', min: -12, max: 12, value: 5 },
       { id: 'a2', label: 'd', min: -6, max: 6, value: 2 }, { id: 'b2', label: 'e', min: -6, max: 6, value: -1 }, { id: 'c2', label: 'f', min: -12, max: 12, value: 1 },
@@ -200,33 +200,33 @@
       };
       line(a1, b1, c1, C.blue); line(a2, b2, c2, C.red);
       const D = a1 * b2 - a2 * b1;
-      const slope = (a, b) => (Math.abs(b) < EPS ? (Math.abs(a) < EPS ? '— (not a line)' : 'undefined (vertical line)') : frac(-a / b));
+      const slope = (a, b) => (Math.abs(b) < EPS ? (Math.abs(a) < EPS ? T('eq.not-a-line', '— (not a line)') : T('eq.undefined-vertical-line', 'undefined (vertical line)')) : frac(-a / b));
       let answer, pt = null;
       const zero1 = Math.abs(a1) < EPS && Math.abs(b1) < EPS, zero2 = Math.abs(a2) < EPS && Math.abs(b2) < EPS;
       if (zero1 || zero2) {
         // x, y가 모두 사라진 식: 0 = c
         const bad = (zero1 && Math.abs(c1) > EPS) || (zero2 && Math.abs(c2) > EPS);
-        answer = bad ? '<b>No solution</b> — both x and y coefficients are 0 but the right side is not, so the equation is false'
-          : zero1 && zero2 ? '<b>Every (x, y) is a solution</b> — both equations are 0 = 0'
-            : '<b>Infinitely many solutions</b> — 0 = 0 is always true, so every point on the other line is a solution';
+        answer = bad ? T('eq.no-solution-both-x', '<b>No solution</b> — both x and y coefficients are 0 but the right side is not, so the equation is false')
+          : zero1 && zero2 ? T('eq.every-x-y-is', '<b>Every (x, y) is a solution</b> — both equations are 0 = 0')
+            : T('eq.infinitely-many-solutions-0', '<b>Infinitely many solutions</b> — 0 = 0 is always true, so every point on the other line is a solution');
       } else if (Math.abs(D) > EPS) {
         const x = (c1 * b2 - c2 * b1) / D, y = (a1 * c2 - a2 * c1) / D;
         pt = [x, y];
-        answer = `Solution: ${m(`x = ${frac(x)}, y = ${frac(y)}`)} — the lines meet at <b>one point</b>`;
+        answer = T('eq.solution-the-lines-meet', 'Solution: {0} — the lines meet at <b>one point</b>', m(`x = ${frac(x)}, y = ${frac(y)}`));
       } else {
         const same = Math.abs(a1 * c2 - a2 * c1) < EPS && Math.abs(b1 * c2 - b2 * c1) < EPS;
-        answer = same ? '<b>Infinitely many solutions</b> — the two lines coincide' : '<b>No solution</b> — the lines are parallel (same slope, different y-intercepts)';
+        answer = same ? T('eq.infinitely-many-solutions-the', '<b>Infinitely many solutions</b> — the two lines coincide') : T('eq.no-solution-the-lines', '<b>No solution</b> — the lines are parallel (same slope, different y-intercepts)');
       }
       // 가감법 풀이 (y 소거)
       const steps = [];
       if (Math.abs(b1) > EPS && Math.abs(b2) > EPS && Math.abs(D) > EPS) {
         const k1 = b2, k2 = b1;
-        steps.push(`Match the y coefficients: multiply the first equation by ${frac(k1)} and the second by ${frac(k2)}`);
+        steps.push(T('eq.match-the-y-coefficients', 'Match the y coefficients: multiply the first equation by {0} and the second by {1}', frac(k1), frac(k2)));
         steps.push(`${m(`${poly([[a1 * k1, 'x'], [b1 * k1, 'y']])} = ${frac(c1 * k1)}`)}<br>${m(`${poly([[a2 * k2, 'x'], [b2 * k2, 'y']])} = ${frac(c2 * k2)}`)}`);
-        steps.push(`Subtract to eliminate y: ${m(`${poly([[D, 'x']])} = ${frac(c1 * k1 - c2 * k2)}`)} → ${m(`x = ${frac(pt[0])}`)}`);
-        steps.push(`Substitute x into the first equation: ${m(`y = ${frac(pt[1])}`)}`);
+        steps.push(T('eq.subtract-to-eliminate-y', 'Subtract to eliminate y: {0} → {1}', m(`${poly([[D, 'x']])} = ${frac(c1 * k1 - c2 * k2)}`), m(`x = ${frac(pt[0])}`)));
+        steps.push(T('eq.substitute-x-into-the', 'Substitute x into the first equation: {0}', m(`y = ${frac(pt[1])}`)));
       } else if (Math.abs(D) > EPS) {
-        steps.push('One equation has no y: solve it for x, then substitute into the other');
+        steps.push(T('eq.one-equation-has-no', 'One equation has no y: solve it for x, then substitute into the other'));
       }
       return {
         items,
@@ -238,17 +238,17 @@
           }
         },
         info: `
-          <p>${sw(C.blue)}slope ${slope(a1, b1)} &nbsp; ${sw(C.red)}slope ${slope(a2, b2)}</p>
+          ${T('eq.slope-nbsp-slope', '<p>{0}slope {1} &nbsp; {2}slope {3}</p>', sw(C.blue), slope(a1, b1), sw(C.red), slope(a2, b2))}
           ${steps.length ? `<ol class="steps">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>` : ''}
           <div class="answer">${answer}</div>
-          <p class="hint">Each linear equation is a line; their intersection solves the system. Try making them parallel.</p>`,
+          ${T('eq.each-linear-equation-is', '<p class="hint">Each linear equation is a line; their intersection solves the system. Try making them parallel.</p>')}`,
       };
     },
   });
 
   // ---------------------------------------------------------------- 이차방정식
   scenes.push({
-    id: 'quadratic', group: 'Quadratic & intersections', name: 'Quadratic equation',
+    id: 'quadratic', group: T('eq.quadratic-intersections', 'Quadratic & intersections'), name: T('eq.quadratic-equation', 'Quadratic equation'),
     params: [
       { id: 'a', label: 'a', min: -5, max: 5, value: 1, nonzero: true },
       { id: 'b', label: 'b', min: -10, max: 10, value: -2 },
@@ -256,19 +256,19 @@
     ],
     equation: ({ a, b, c }) => `${poly([[a, 'x²'], [b, 'x'], [c, '']])} = 0`,
     solve({ a, b, c }) {
-      if (Math.abs(a) < EPS) return { items: [], info: '<p>With a = 0 it is not a quadratic equation.</p>' };
+      if (Math.abs(a) < EPS) return { items: [], info: T('eq.with-a-0-it', '<p>With a = 0 it is not a quadratic equation.</p>') };
       const r = quadRoots(a, b, c);
       const items = [{ color: C.blue, fn: (x) => a * x * x + b * x + c }];
       const steps = [
-        `<b>Discriminant</b> ${m(`D = b² − 4ac = (${frac(b)})² − 4·(${frac(a)})·(${frac(c)}) = ${frac(r.D)}`)}`,
-        r.kind === 'two' ? 'D > 0 → <b>two distinct real roots</b> (the graph meets the x-axis twice)'
-          : r.kind === 'double' ? 'D = 0 → <b>a double root</b> (the graph touches the x-axis)'
-            : 'D < 0 → <b>two complex roots</b> (the graph does not meet the x-axis)',
-        `<b>Quadratic formula</b> ${m('x = (−b ± √D) / 2a')}`,
+        T('eq.discriminant', '<b>Discriminant</b> {0}', m(`D = b² − 4ac = (${frac(b)})² − 4·(${frac(a)})·(${frac(c)}) = ${frac(r.D)}`)),
+        r.kind === 'two' ? T('eq.d-0-two-distinct', 'D > 0 → <b>two distinct real roots</b> (the graph meets the x-axis twice)')
+          : r.kind === 'double' ? T('eq.d-0-a-double', 'D = 0 → <b>a double root</b> (the graph touches the x-axis)')
+            : T('eq.d-two-complex-roots', 'D < 0 → <b>two complex roots</b> (the graph does not meet the x-axis)'),
+        T('eq.quadratic-formula', '<b>Quadratic formula</b> {0}', m('x = (−b ± √D) / 2a')),
       ];
       let answer;
-      if (r.kind === 'double') answer = `${m(`x = ${r.text[0]}`)} (double root)`;
-      else if (r.text.length === 2) answer = `${m(`x = ${r.text[0]}`)} or ${m(`x = ${r.text[1]}`)}`;
+      if (r.kind === 'double') answer = T('eq.double-root', '{0} (double root)', m(`x = ${r.text[0]}`));
+      else if (r.text.length === 2) answer = T('eq.or', '{0} or {1}', m(`x = ${r.text[0]}`), m(`x = ${r.text[1]}`));
       else answer = `${m(`x = ${r.text[0]}`)}${r.textApprox ? ` &nbsp;(≈ ${r.textApprox.join(', ')})` : ''}`;
       // 유리수 근이면 인수분해 꼴
       let factor = '';
@@ -279,7 +279,7 @@
         const qs = parts.reduce((acc, [, q]) => acc * q, 1) * (r.kind === 'double' ? parts[0][1] : 1);
         const lead = a / qs;
         const leadTxt = Math.abs(lead - 1) < EPS ? '' : Math.abs(lead + 1) < EPS ? MINUS : frac(lead);
-        factor = `<b>Factored</b> ${m(`${leadTxt}${r.kind === 'double' ? fs[0] + '²' : fs.join('')} = 0`)}`;
+        factor = T('eq.factored', '<b>Factored</b> {0}', m(`${leadTxt}${r.kind === 'double' ? fs[0] + '²' : fs.join('')} = 0`));
       }
       if (factor) steps.splice(2, 0, factor);
       return {
@@ -292,15 +292,15 @@
         info: `
           <ol class="steps">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>
           <div class="answer">${answer}</div>
-          <p style="margin-top:10px"><b>Vieta’s formulas</b>: sum of roots ${m(`−b/a = ${frac(-b / a)}`)}, product of roots ${m(`c/a = ${frac(c / a)}`)}</p>
-          <p class="hint">Real roots = x-coordinates where the parabola meets the x-axis</p>`,
+          ${T('eq.vieta-s-formulas-sum', '<p style="margin-top:10px"><b>Vieta’s formulas</b>: sum of roots {0}, product of roots {1}</p>', m(`−b/a = ${frac(-b / a)}`), m(`c/a = ${frac(c / a)}`))}
+          ${T('eq.real-roots-x-coordinates', '<p class="hint">Real roots = x-coordinates where the parabola meets the x-axis</p>')}`,
       };
     },
   });
 
   // ---------------------------------------------------------------- 이차함수와 직선
   scenes.push({
-    id: 'parabola-line', group: 'Quadratic & intersections', name: 'Parabola and line',
+    id: 'parabola-line', group: T('eq.quadratic-intersections', 'Quadratic & intersections'), name: T('eq.parabola-and-line', 'Parabola and line'),
     params: [
       { id: 'a', label: 'a', min: -3, max: 3, value: 1, nonzero: true }, { id: 'b', label: 'b', min: -6, max: 6, value: 0 }, { id: 'c', label: 'c', min: -6, max: 6, value: 0 },
       { id: 'm', label: 'm', min: -6, max: 6, value: 2 }, { id: 'n', label: 'n', min: -8, max: 8, value: -1 },
@@ -308,10 +308,10 @@
     equation: (p) => `<span class="lhs">y = ${poly([[p.a, 'x²'], [p.b, 'x'], [p.c, '']])}</span><br><span class="rhs">y = ${poly([[p.m, 'x'], [p.n, '']])}</span>`,
     solve({ a, b, c, m: mm, n }) {
       const items = [{ color: C.blue, fn: (x) => a * x * x + b * x + c }, { color: C.red, fn: (x) => mm * x + n }];
-      if (Math.abs(a) < EPS) return { items, info: '<p>With a = 0 it is not a quadratic function.</p>' };
+      if (Math.abs(a) < EPS) return { items, info: T('eq.with-a-0-it-2', '<p>With a = 0 it is not a quadratic function.</p>') };
       const A = a, B = b - mm, Cc = c - n;
       const r = quadRoots(A, B, Cc);
-      const rel = r.kind === 'two' ? '<b>They meet at two points</b> (D > 0)' : r.kind === 'double' ? '<b>They touch at one point</b> (D = 0) — the line is a tangent!' : '<b>They do not meet</b> (D < 0)';
+      const rel = r.kind === 'two' ? T('eq.they-meet-at-two', '<b>They meet at two points</b> (D > 0)') : r.kind === 'double' ? T('eq.they-touch-at-one', '<b>They touch at one point</b> (D = 0) — the line is a tangent!') : T('eq.they-do-not-meet', '<b>They do not meet</b> (D < 0)');
       return {
         items,
         overlay: (g) => r.real.forEach((x) => {
@@ -320,12 +320,12 @@
         }),
         info: `
           <ol class="steps">
-            <li>Set the two expressions equal: ${m(`${poly([[a, 'x²'], [b, 'x'], [c, '']])} = ${poly([[mm, 'x'], [n, '']])}`)}</li>
-            <li>Move everything to one side: ${m(`${poly([[A, 'x²'], [B, 'x'], [Cc, '']])} = 0`)}</li>
-            <li>Discriminant ${m(`D = ${frac(r.D)}`)}</li>
+            ${T('eq.set-the-two-expressions', '<li>Set the two expressions equal: {0}</li>', m(`${poly([[a, 'x²'], [b, 'x'], [c, '']])} = ${poly([[mm, 'x'], [n, '']])}`))}
+            ${T('eq.move-everything-to-one', '<li>Move everything to one side: {0}</li>', m(`${poly([[A, 'x²'], [B, 'x'], [Cc, '']])} = 0`))}
+            ${T('eq.discriminant-2', '<li>Discriminant {0}</li>', m(`D = ${frac(r.D)}`))}
           </ol>
-          <div class="answer">${rel}${r.real.length ? `<br>x-coordinates of the intersections: ${m((r.each || r.text).join(', '))}` : ''}</div>
-          <p class="hint">Drag the n slider to move the line up and down: watch it go from two points → tangent → no intersection.</p>`,
+          <div class="answer">${rel}${r.real.length ? T('eq.x-coordinates-of-the', '<br>x-coordinates of the intersections: {0}', m((r.each || r.text).join(', '))) : ''}</div>
+          ${T('eq.drag-the-n-slider', '<p class="hint">Drag the n slider to move the line up and down: watch it go from two points → tangent → no intersection.</p>')}`,
       };
     },
   });
@@ -358,7 +358,7 @@
   }
   function rangeText(r, name) {
     const lt = (incl) => (incl ? '≤' : '<');
-    if (r.lo === -Infinity && r.hi === Infinity) return 'all real numbers';
+    if (r.lo === -Infinity && r.hi === Infinity) return T('eq.all-real-numbers', 'all real numbers');
     if (r.lo === r.hi) return `x = ${name(r.lo)}`;
     if (r.lo === -Infinity) return `x ${lt(r.hiIn)} ${name(r.hi)}`;
     if (r.hi === Infinity) return `x ${r.loIn ? '≥' : '>'} ${name(r.lo)}`;
@@ -366,7 +366,7 @@
   }
 
   scenes.push({
-    id: 'inequality', group: 'Inequalities', name: 'Inequalities (linear & quadratic)',
+    id: 'inequality', group: T('eq.inequalities', 'Inequalities'), name: T('eq.inequalities-linear-quadratic', 'Inequalities (linear & quadratic)'),
     params: [
       { id: 'a', label: 'a', min: -4, max: 4, value: 1 }, { id: 'b', label: 'b', min: -10, max: 10, value: -2 }, { id: 'c', label: 'c', min: -10, max: 10, value: -3 },
     ],
@@ -387,18 +387,18 @@
       const name = (v) => names.get(Math.round(v * 1e9) / 1e9) || frac(v);
       const ranges = solveIneq(fn, roots, sign);
       const allBut = ranges.length === 2 && ranges[0].lo === -Infinity && ranges[1].hi === Infinity && ranges[0].hi === ranges[1].lo;
-      const answer = !ranges.length ? 'no solution'
-        : allBut ? `all real x except x = ${name(ranges[0].hi)}`
-          : ranges.map((r) => rangeText(r, name)).join(' or ');
+      const answer = !ranges.length ? T('eq.no-solution', 'no solution')
+        : allBut ? T('eq.all-real-x-except', 'all real x except x = {0}', name(ranges[0].hi))
+          : ranges.map((r) => rangeText(r, name)).join(T('eq.or-2', ' or '));
       const pos = sign === '>' || sign === '≥';
       const steps = [];
       if (kind === 'quadratic') {
-        steps.push(`First find the roots of ${m(`${poly([[a, 'x²'], [b, 'x'], [c, '']])} = 0`)}: ${roots.length ? m(roots.map(name).join(', ')) : 'no real roots'}`);
-        steps.push(`Sketch the parabola: a ${a > 0 ? '> 0 → opens upward' : '< 0 → opens downward'}`);
-        steps.push(`Read off the x-values where the graph is <b>${pos ? 'above' : 'below'}</b> the x-axis${sign === '≥' || sign === '≤' ? ' (or on it)' : ''}`);
+        steps.push(T('eq.first-find-the-roots', 'First find the roots of {0}: {1}', m(`${poly([[a, 'x²'], [b, 'x'], [c, '']])} = 0`), roots.length ? m(roots.map(name).join(', ')) : T('eq.no-real-roots', 'no real roots')));
+        steps.push(T('eq.sketch-the-parabola-a', 'Sketch the parabola: a {0}', a > 0 ? T('eq.0-opens-upward', '> 0 → opens upward') : T('eq.0-opens-downward', '< 0 → opens downward')));
+        steps.push(T('eq.read-off-the-x', 'Read off the x-values where the graph is <b>{0}</b> the x-axis{1}', pos ? T('eq.above', 'above') : T('eq.below', 'below'), sign === '≥' || sign === '≤' ? T('eq.or-on-it', ' (or on it)') : ''));
       } else if (kind === 'linear') {
-        steps.push(`Move the constant across: ${m(`${poly([[b, 'x']])} ${sign} ${frac(-c)}`)}`);
-        steps.push(`Divide both sides by ${frac(b)}${b < 0 ? ' — <b>dividing by a negative flips the inequality!</b>' : ''}`);
+        steps.push(T('eq.move-the-constant-across', 'Move the constant across: {0}', m(`${poly([[b, 'x']])} ${sign} ${frac(-c)}`)));
+        steps.push(T('eq.divide-both-sides-by-2', 'Divide both sides by {0}{1}', frac(b), b < 0 ? T('eq.dividing-by-a-negative', ' — <b>dividing by a negative flips the inequality!</b>') : ''));
       }
       return {
         items: [{ color: C.blue, fn }],
@@ -411,15 +411,15 @@
         },
         info: `
           ${steps.length ? `<ol class="steps">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>` : ''}
-          <div class="answer">Solution: ${m(answer)}</div>
-          <p class="hint">${sw(C.green)}The green part is the solution. A filled dot (●) is included, a hollow dot (○) is not. Set a = 0 for a linear inequality.</p>`,
+          ${T('eq.solution-2', '<div class="answer">Solution: {0}</div>', m(answer))}
+          ${T('eq.the-green-part-is', '<p class="hint">{0}The green part is the solution. A filled dot (●) is included, a hollow dot (○) is not. Set a = 0 for a linear inequality.</p>', sw(C.green))}`,
       };
     },
   });
 
   // ---------------------------------------------------------------- 원과 직선
   scenes.push({
-    id: 'circle-line', group: 'Quadratic & intersections', name: 'Circle and line',
+    id: 'circle-line', group: T('eq.quadratic-intersections', 'Quadratic & intersections'), name: T('eq.circle-and-line', 'Circle and line'),
     params: [
       { id: 'p', label: 'a', min: -6, max: 6, value: 1 }, { id: 'q', label: 'b', min: -6, max: 6, value: 1 }, { id: 'r', label: 'r', min: 1, max: 6, value: 3 },
       { id: 'm', label: 'm', min: -4, max: 4, value: 1 }, { id: 'n', label: 'n', min: -10, max: 10, value: -2 },
@@ -431,21 +431,21 @@
       const A = 1 + mm * mm, B = 2 * (mm * (n - q) - p), Cc = p * p + (n - q) ** 2 - r * r;
       const rr = quadRoots(A, B, Cc);
       const foot = (() => { const t = (p + mm * (q - n)) / A; return [t, mm * t + n]; })();
-      const rel = Math.abs(d - r) < 1e-6 ? '<b>Tangent</b> (d = r)' : d < r ? '<b>They meet at two points</b> (d < r)' : '<b>They do not meet</b> (d > r)';
+      const rel = Math.abs(d - r) < 1e-6 ? T('eq.tangent-d-r', '<b>Tangent</b> (d = r)') : d < r ? T('eq.they-meet-at-two-2', '<b>They meet at two points</b> (d < r)') : T('eq.they-do-not-meet-2', '<b>They do not meet</b> (d > r)');
       return {
         items: [{ color: C.red, fn: (x) => mm * x + n }],
         overlay: (g) => {
           draw.circle(g, p, q, r, C.blue);
           draw.dashed(g, p, q, foot[0], foot[1], C.orange);
-          draw.point(g, p, q, C.blue, `center (${frac(p)}, ${frac(q)})`);
+          draw.point(g, p, q, C.blue, T('eq.center', 'center ({0}, {1})', frac(p), frac(q)));
           draw.point(g, foot[0], foot[1], C.orange, `d ≈ ${approx(d)}`);
           rr.real.forEach((x) => draw.point(g, x, mm * x + n, C.purple, `(${approx(x)}, ${approx(mm * x + n)})`));
         },
         info: `
-          <p><b>Method 1. Compare distances</b><br>Distance from the center to the line ${m('d = |ma − b + n| / √(m² + 1)')} = ${m(`|(${frac(mm)})(${frac(p)}) − (${frac(q)}) + (${frac(n)})| / √${frac(mm * mm + 1)}`)}<br>${sw(C.orange)}${m(`d ≈ ${approx(d)}`)}, radius ${m(`r = ${frac(r)}`)}</p>
-          <p><b>Method 2. Substitute and use the discriminant</b><br>${m(`${poly([[A, 'x²'], [B, 'x'], [Cc, '']])} = 0`)}, ${m(`D = ${frac(rr.D)}`)}</p>
+          ${T('eq.method-1-compare-distances', '<p><b>Method 1. Compare distances</b><br>Distance from the center to the line {0} = {1}<br>{2}{3}, radius {4}</p>', m('d = |ma − b + n| / √(m² + 1)'), m(`|(${frac(mm)})(${frac(p)}) − (${frac(q)}) + (${frac(n)})| / √${frac(mm * mm + 1)}`), sw(C.orange), m(`d ≈ ${approx(d)}`), m(`r = ${frac(r)}`))}
+          ${T('eq.method-2-substitute-and', '<p><b>Method 2. Substitute and use the discriminant</b><br>{0}, {1}</p>', m(`${poly([[A, 'x²'], [B, 'x'], [Cc, '']])} = 0`), m(`D = ${frac(rr.D)}`))}
           <div class="answer">${rel}</div>
-          <p class="hint">Both methods always agree: d &lt; r ⇔ D &gt; 0, d = r ⇔ D = 0, d &gt; r ⇔ D &lt; 0</p>`,
+          ${T('eq.both-methods-always-agree', '<p class="hint">Both methods always agree: d &lt; r ⇔ D &gt; 0, d = r ⇔ D = 0, d &gt; r ⇔ D &lt; 0</p>')}`,
       };
     },
   });

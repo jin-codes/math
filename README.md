@@ -58,7 +58,7 @@ public/
     *-scenes.js       the scenes of each tab (data + draw + explanation)
     *-app.js          the controls of each tab (scene list, sliders, info panel)
     tabs.js           tab switching (remembers the tab in the URL hash)
-    ko/               Korean text: UI strings, glossary, and Korean copies of some scene files
+    ko/               Korean text (strings.js) and the Korean-only glossary tab
 ```
 
 Plain JavaScript loaded with `<script>` tags. Everything is drawn on `<canvas>`. Code comments are in Korean.
@@ -81,7 +81,9 @@ scenes.push({
 });
 ```
 
-Text goes through `T('key', 'English text')`. The English text is the fallback; add the same key to `public/js/ko/strings.js` for Korean. (The Algebra scenes are shared by both pages this way. Older tabs keep Korean copies of their scene files in `public/js/ko/`, so a logic fix there must be made in both copies.)
+Text goes through `T('key', 'English text')`. The English text is the fallback; add the same key to `public/js/ko/strings.js` for Korean. Every scene file is shared by both pages this way, so a logic fix only needs to be made once.
+
+Run `npm test` before and after a change: it runs every scene about 2,200 times per language and compares the output with `tests/snapshots/`. If a change in output is intended, update the snapshots with `node tests/check.mjs --update`.
 
 When you change a file, bump its `?v=N` in both app pages (`app/index.html`, `ko/app/index.html`) so browsers fetch the new version.
 

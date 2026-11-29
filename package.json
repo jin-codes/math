@@ -9,7 +9,8 @@
   },
   "scripts": {
     "dev": "python3 serve.py",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "test": "node tests/check.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.169.0"
