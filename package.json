@@ -2,11 +2,17 @@
   "name": "math",
   "private": true,
   "description": "Interactive visualizations of math concepts",
+  "homepage": "https://math.stories-lab.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jin-codes/math.git"
+  },
   "scripts": {
     "dev": "python3 serve.py",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4.169.0"
-  }
+  },
+  "license": "MIT"
 }

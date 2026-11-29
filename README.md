@@ -1,0 +1,99 @@
+# Math Visualizer
+
+**English** · [한국어](README.ko.md)
+
+Interactive pictures of math ideas: graphs you can drag, shapes you can reshape, equations you can solve on a balance scale. Change a number and watch the picture and the explanation update together.
+
+**Live site:** https://math.stories-lab.com · Korean version: https://math.stories-lab.com/ko/
+
+![Algebra tab: (x + 2)(x + 3) drawn as an area model of tiles](docs/screenshots/alg.png)
+
+## What's inside
+
+| Tab | Scenes |
+| --- | --- |
+| **Functions** | Type any `y = f(x)` (with sliders for letters like `a`, `k`), or start from linear, quadratic, cubic, absolute value, rational, square root, exponential, log and trig presets. Intercepts, extrema and a tangent line at the mouse. |
+| **Algebra** | Expanding and factoring with an area model · completing the square with tiles · solving equations on a balance scale · absolute value as distance · why the inequality sign flips · arithmetic and geometric sequences · sum of an arithmetic sequence |
+| **Geometry** | Drag the points: interior and exterior angles · triangle centers · Pythagorean theorem · trig ratios · inscribed and central angles · dividing a segment |
+| **Equations** | Linear equations and systems · quadratic equations · parabola and line · circle and line · linear and quadratic inequalities, each with a worked solution in exact form (fractions, simplified roots) |
+| **Calculus** | Limits · average rate → derivative · derivative and monotonicity · Riemann sums · fundamental theorem of calculus, with ▶ animations for h → 0 and n → ∞ |
+| **SAT Tricks** | A multi-line graphing calculator with worked SAT-style problems: solving by graphing, systems, max/min, finding a constant with a slider, systems of inequalities, circles, line of best fit |
+
+The Korean page (`/ko/`) replaces SAT Tricks with a glossary of English math terms that are easy to mix up (87 terms, with a quiz mode).
+
+<table>
+<tr>
+<td><img src="docs/screenshots/geo.png" alt="Geometry tab: triangle with draggable points and angle sum"></td>
+<td><img src="docs/screenshots/calc.png" alt="Calculus tab: limit of (x²−1)/(x−1) as x approaches 1"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/eq.png" alt="Equations tab: solving a linear equation with a graph"></td>
+<td><img src="docs/screenshots/sat.png" alt="SAT Tricks tab: graphing calculator with expressions"></td>
+</tr>
+</table>
+
+## Run it locally
+
+No build step and no dependencies to install. You only need Python 3.
+
+```bash
+python3 serve.py
+```
+
+Then open http://localhost:5178. `serve.py` serves the `public/` folder with caching turned off, so edits show up on reload. (`npm run dev` does the same thing.)
+
+## How the code is organized
+
+```
+public/
+  index.html          English page        ko/index.html   Korean page
+  style.css           all styles          favicon.svg
+  js/
+    strings.js        T(key, english) — UI text lookup; Korean text is in js/ko/strings.js
+    parser.js         expression parser (implicit multiplication, sin2x, x^(2/3), …)
+    graph.js          coordinate-plane canvas: pan, zoom, key points, tangent
+    geometry.js       canvas board with draggable points for the Geometry tab
+    *-scenes.js       the scenes of each tab (data + draw + explanation)
+    *-app.js          the controls of each tab (scene list, sliders, info panel)
+    tabs.js           tab switching (remembers the tab in the URL hash)
+    ko/               Korean text: UI strings, glossary, and Korean copies of some scene files
+```
+
+Plain JavaScript loaded with `<script>` tags. Everything is drawn on `<canvas>`. Code comments are in Korean.
+
+### Adding a scene
+
+Each tab keeps an array of scenes. An Algebra scene, for example, looks like this:
+
+```js
+scenes.push({
+  id: 'my-scene',
+  group: T('alg.g.poly', 'Polynomials'),          // heading it is listed under
+  name: T('alg.my.name', 'My scene'),
+  params: [{ id: 'a', label: 'a', min: -5, max: 5, value: 2 }],   // become sliders
+  equation: (v) => `y = ${v.a}x`,                  // shown above the sliders
+  draw(ctx, w, h, v) {                             // draw on the canvas …
+    // …
+    return `<p>explanation for a = ${v.a}</p>`;    // … and return the info panel HTML
+  },
+});
+```
+
+Text goes through `T('key', 'English text')`. The English text is the fallback; add the same key to `public/js/ko/strings.js` for Korean. (The Algebra scenes are shared by both pages this way. Older tabs keep Korean copies of their scene files in `public/js/ko/`, so a logic fix there must be made in both copies.)
+
+When you change a file, bump its `?v=N` in both `index.html` files so browsers fetch the new version.
+
+## Deploy
+
+The site is static, served by Cloudflare Workers static assets (`wrangler.jsonc` points at `public/`).
+
+```bash
+npm install
+npx wrangler deploy
+```
+
+`wrangler.jsonc` has a `routes` entry for this site's own domain. If you fork the project, change or remove it; without it, the site deploys to a `*.workers.dev` address. Any static host (GitHub Pages, Netlify, …) also works: just serve `public/`.
+
+## License
+
+[MIT](LICENSE)
