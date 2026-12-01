@@ -394,5 +394,128 @@
     },
   });
 
+  // ---------------------------------------------------------------- 삼각함수: 단위원 → 사인 곡선
+  // 화면 크기에 맞춘 배치: 왼쪽 단위원(반지름 R이 1을 뜻함), 오른쪽 θ축(라디안 1당 k)
+  function ucLayout(tlx, brx, top, bot) {
+    const W = brx - tlx, H = top - bot;
+    const R = Math.max(1.2, Math.min(2.4, H / 2 - 1, W / 8));
+    const O = P(tlx + 1.4 + R, (top + bot) / 2); // 왼쪽 여백: P 글자가 잘리지 않게
+    const gx0 = O.x + R + 1.4, k = (brx - 0.8 - gx0) / (2 * Math.PI);
+    return { R, O, gx0, k };
+  }
+  let ucL = ucLayout(-9.375, 9.375, 6.25, -6.25); // 처음(그리기 전) 기본값
+  let ucAng = rad(40);
+  const ucAt = (a) => add(ucL.O, P(ucL.R * Math.cos(a), ucL.R * Math.sin(a)));
+  // 특수각의 정확한 값: [sin, cos] (0° ~ 90°), 나머지는 기준각 + 부호
+  const EXACT = { 0: ['0', '1'], 30: ['1/2', '√3/2'], 45: ['√2/2', '√2/2'], 60: ['√3/2', '1/2'], 90: ['1', '0'] };
+  function exactTrig(d) {
+    if (!Number.isInteger(d) || (d % 30 && d % 45)) return null;
+    const ref = d <= 90 ? d : d <= 180 ? 180 - d : d <= 270 ? d - 180 : 360 - d;
+    const [s, c] = EXACT[ref];
+    const sgn = (v, neg) => (v === '0' || !neg ? v : `−${v}`);
+    return [sgn(s, d > 180), sgn(c, d > 90 && d < 270)];
+  }
+  // 각도 → π 꼴 (150° → 5π/6)
+  function piFrac(d) {
+    if (!Number.isInteger(d)) return `${(rad(d)).toFixed(2)}`;
+    if (d === 0) return '0';
+    const g = (a, b) => (b ? g(b, a % b) : a), q = g(d, 180), n = d / q, den = 180 / q;
+    return `${n === 1 ? '' : n}π${den === 1 ? '' : `/${den}`}`;
+  }
+
+  scenes.push({
+    id: 'unit-circle', group: T('geo.trig', 'Trig functions'), name: T('geo.uc.name', 'Unit circle → sine curve'),
+    init: () => { ucAng = rad(40); return { points: { P: ucAt(ucAng) }, drag: ['P'] }; },
+    controls: [
+      { type: 'check', id: 'snap', label: T('geo.uc.snap', 'Snap to special angles (multiples of 30° and 45°)'), value: true },
+      { type: 'check', id: 'cos', label: T('geo.uc.showCos', 'Also draw the cosine curve'), value: false },
+    ],
+    constrain(name, p, pts, o) {
+      let a = Math.atan2(p.y - ucL.O.y, p.x - ucL.O.x);
+      if (a < 0) a += 2 * Math.PI;
+      if (o.snap) {
+        const d = deg(a), near = [...Array(25).keys()].map((i) => i * 15).filter((s) => s % 30 === 0 || s % 45 === 0)
+          .find((s) => Math.abs(d - s) < 4);
+        if (near != null) a = rad(near % 360);
+      }
+      ucAng = a;
+      return ucAt(a);
+    },
+    draw(b, pts, o) {
+      const tl = b.world(0, 0), br = b.world(b.w, b.h);
+      ucL = ucLayout(tl.x, br.x, tl.y, br.y);
+      const { R, O, gx0, k } = ucL;
+      const Pt = ucAt(ucAng); pts.P = Pt; // 화면 크기가 바뀌어도 원 위에
+      const th = ucAng, d = Math.round(deg(th) * 10) / 10, s = Math.sin(th), c = Math.cos(th);
+      const ctx = b.ctx, gx = (t) => gx0 + t * k, gp = (t, v) => P(gx(t), O.y + R * v);
+      const axis = { color: '#4a5060', width: 1.5 };
+
+      // 왼쪽: 단위원
+      b.segment(P(O.x - R - 0.5, O.y), P(O.x + R + 0.5, O.y), axis);
+      b.segment(P(O.x, O.y - R - 0.5), P(O.x, O.y + R + 0.5), axis);
+      b.circle(O, R, { color: C.gray, width: 1.5, fill: 'rgba(0,0,0,0.02)' });
+      b.text(b.px(P(O.x + R + 0.18, O.y - 0.28)), '1', { color: C.gray, size: 11 });
+      b.text(b.px(P(O.x - 0.2, O.y + R + 0.22)), '1', { color: C.gray, size: 11 });
+      if (d > 0.05) b.angle(P(O.x + 1, O.y), O, Pt, { color: C.orange, label: `θ`, r: 24, big: d > 180, noRight: true });
+      const foot = P(Pt.x, O.y);
+      b.segment(O, foot, { color: C.blue, width: 3 });
+      b.segment(foot, Pt, { color: C.red, width: 3 });
+      b.segment(O, Pt, { color: C.gray, width: 1.5 });
+
+      // 오른쪽: θ를 가로축에 펼친 그래프
+      b.segment(P(gx0 - 0.3, O.y), P(gx(2 * Math.PI) + 0.4, O.y), axis);
+      b.segment(P(gx0, O.y - R - 0.4), P(gx0, O.y + R + 0.4), axis);
+      [[Math.PI / 2, 'π/2'], [Math.PI, 'π'], [1.5 * Math.PI, '3π/2'], [2 * Math.PI, '2π']].forEach(([t, l]) => {
+        b.segment(P(gx(t), O.y - 0.12), P(gx(t), O.y + 0.12), axis);
+        b.text(b.px(P(gx(t), O.y - 0.38)), l, { color: C.gray, size: 11 });
+      });
+      [1, -1].forEach((v) => {
+        b.segment(P(gx0 - 0.12, O.y + R * v), P(gx0 + 0.12, O.y + R * v), axis);
+        b.text(b.px(P(gx0 - 0.35, O.y + R * v)), String(v).replace('-', '−'), { color: C.gray, size: 11 });
+      });
+      const curve = (fn, t0, t1, st) => {
+        b._style(st); ctx.beginPath();
+        for (let i = 0; i <= 160; i++) {
+          const t = t0 + ((t1 - t0) * i) / 160, q = b.px(gp(t, fn(t)));
+          i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y);
+        }
+        ctx.stroke(); b._reset();
+      };
+      if (o.cos) {
+        curve(Math.cos, 0, 2 * Math.PI, { color: C.blue, width: 2, alpha: 0.55 });
+        b.point(gp(th, c), '', { color: C.blue, label: '' });
+      }
+      curve(Math.sin, th, 2 * Math.PI, { color: C.gray, width: 1.5, dash: true, alpha: 0.6 }); // 아직 안 그린 부분
+      if (th > 0) curve(Math.sin, 0, th, { color: C.red, width: 3 });                         // 지금까지 그린 부분
+      const G1 = gp(th, s);
+      b.segment(Pt, G1, { color: C.red, width: 1.2, dash: true, alpha: 0.7 });  // 같은 높이를 옮겨 오기
+      b.segment(P(G1.x, O.y), G1, { color: C.red, width: 3 });
+      b.text(b.px(P(G1.x, O.y + (s >= 0 ? -0.38 : 0.38))), 'θ', { color: C.orange, size: 13, weight: 700 });
+      b.point(G1, '', { color: C.red, label: '' });
+      b.point(Pt, 'P', { away: O });
+
+      // ---- 설명
+      const ex = exactTrig(Math.round(d) === d ? d : NaN);
+      const num = (v) => (Math.abs(v) < 5e-4 ? '0.000' : v.toFixed(3).replace('-', '−'));
+      const row = (name, col, v, e) => `<tr><td>${sw(col)}<b>${name} θ</b></td><td>= <b>${e || num(v)}</b></td><td>${e && e !== '0' && e !== '1' && e !== '−1' ? `≈ ${num(v)}` : ''}</td></tr>`;
+      const sign = (v) => (Math.abs(v) < 1e-9 ? '=' : v > 0 ? '>' : '<');
+      return `
+        <div class="big">θ = <b>${dg(d)}</b> = <b>${piFrac(d)}</b> rad</div>
+        <table>
+          ${row('sin', C.red, s, ex && ex[0])}
+          ${row('cos', C.blue, c, ex && ex[1])}
+        </table>
+        <ul>
+          <li>${T('geo.uc.idea', 'On a circle of radius 1, the point at angle θ is <b>P = (cos θ, sin θ)</b>: the {0}height is sin θ and the {1}horizontal distance is cos θ.', sw(C.red), sw(C.blue))}</li>
+          <li>${T('geo.uc.unroll', 'On the right, θ is laid out along the axis. Carry the height of P across (dashed) for every θ and you draw the sine curve.')}</li>
+          <li>${T('geo.uc.signs', 'Here sin θ {0} 0 and cos θ {1} 0. Past 90° the point is left of the center, so cos θ turns negative; past 180° it is below, so sin θ does too.', sign(s), sign(c))}</li>
+          <li>${T('geo.uc.period', 'After 360° (2π) P is back where it started, so the wave repeats: the period is 2π.')}</li>
+          ${o.cos ? `<li>${T('geo.uc.cos', 'The {0}cosine curve is the same wave shifted left by 90° (π/2): cos θ = sin(θ + 90°).', sw(C.blue))}</li>` : ''}
+          <li>sin²θ + cos²θ = ${(s * s + c * c).toFixed(3)} ${T('geo.uc.pyth', '(Pythagoras on the triangle in the circle)')}</li>
+        </ul>
+        <p class="hint">${T('geo.uc.drag', 'Drag P around the circle, or press Space and use the arrow keys.')}</p>`;
+    },
+  });
+
   window.GEO_SCENES = scenes;
 })();

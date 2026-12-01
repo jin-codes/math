@@ -34839,6 +34839,1238 @@
      "r": "\n        <div class=\"big\"><span class=\"swatch\" style=\"background:#e5484d\"></span><b>내분점</b> P (m : n = 2 : 1)</div>\n        <div>P = ( (m·x₂ + n·x₁)/(m+n), (m·y₂ + n·y₁)/(m+n) )</div>\n        <div>x = (2·1.755 + 1·(−2.609)) / 3 = <b>253608954016301/844424930131968 = 0.3</b></div>\n        <div>y = (2·4.6 + 1·(−1.805)) / 3 = <b>693835817591767/281474976710656 = 2.47</b></div>\n        \n        \n        <div class=\"big\" style=\"margin-top:10px\">AB = √((1.755 − (−2.609))² + (4.6 − (−1.805))²) = √60.06852099999999 ≈ <b>7.75</b></div>\n        <p class=\"hint\">A, B는 격자점에 맞춰 움직여요.</p>"
     }
    ]
+  },
+  "unit-circle": {
+   "meta": {
+    "id": "unit-circle",
+    "group": "삼각함수",
+    "name": "단위원 → 사인 곡선",
+    "controls": [
+     {
+      "type": "check",
+      "id": "snap",
+      "label": "특수각에 맞추기 (30°, 45°의 배수)",
+      "value": true
+     },
+     {
+      "type": "check",
+      "id": "cos",
+      "label": "코사인 곡선도 그리기",
+      "value": false
+     }
+    ]
+   },
+   "runs": [
+    {
+     "pts": {
+      "P": [
+       -3.836,
+       1.507
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>40°</b> = <b>2π/9</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.643</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.766</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -7.097,
+       1.829
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>128.7°</b> = <b>2.25</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.780</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.625</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.888,
+       2.223
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>71.5°</b> = <b>1.25</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.948</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.317</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -7.289,
+       -1.657
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>225°</b> = <b>5π/4</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−√2/2</b></td><td>≈ −0.707</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−√2/2</b></td><td>≈ −0.707</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.974,
+       1.657
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>45°</b> = <b>π/4</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>√2/2</b></td><td>≈ 0.707</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>√2/2</b></td><td>≈ 0.707</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.732,
+       1.373
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>35.9°</b> = <b>0.63</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.586</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.810</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -5.31,
+       2.322
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>82.1°</b> = <b>1.43</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.991</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.137</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.706,
+       1.337
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>34.8°</b> = <b>0.61</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.570</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.821</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -7.289,
+       -1.657
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>225°</b> = <b>5π/4</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−√2/2</b></td><td>≈ −0.707</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−√2/2</b></td><td>≈ −0.707</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.327,
+       -0.429
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>349.4°</b> = <b>6.10</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.183</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.983</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.358,
+       0.571
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>14.1°</b> = <b>0.25</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.244</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.970</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.371,
+       -0.619
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>344.7°</b> = <b>6.02</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.264</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.965</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -5.631,
+       2.344
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>90°</b> = <b>π/2</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>1</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ = 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -6.803,
+       -2.03
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>240°</b> = <b>4π/3</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−√3/2</b></td><td>≈ −0.866</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−1/2</b></td><td>≈ −0.500</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.4,
+       0.717
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>17.8°</b> = <b>0.31</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.306</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.952</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.3,
+       0.244
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>6°</b> = <b>π/30</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.104</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.995</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.743,
+       2.169
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>67.7°</b> = <b>1.18</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.925</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.379</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.828,
+       1.498
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>39.7°</b> = <b>0.69</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.639</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.769</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.287,
+       0
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>0°</b> = <b>0</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>1</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ = 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -7.569,
+       1.318
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>145.8°</b> = <b>2.54</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.562</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.827</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.974,
+       1.657
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>45°</b> = <b>π/4</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>√2/2</b></td><td>≈ 0.707</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>√2/2</b></td><td>≈ 0.707</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.846,
+       1.519
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>40.4°</b> = <b>0.71</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.648</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.762</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.305,
+       0.285
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>7°</b> = <b>7π/180</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.121</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.993</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.749,
+       1.397
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>36.6°</b> = <b>0.64</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.596</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.803</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -6.418,
+       2.208
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>109.6°</b> = <b>1.91</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.942</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.336</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -6.594,
+       2.137
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>114.2°</b> = <b>1.99</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.912</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.411</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.514,
+       -1.004
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>334.6°</b> = <b>5.84</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.428</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.904</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.295,
+       -0.189
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>355.4°</b> = <b>6.20</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.081</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.997</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.309,
+       -0.317
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>352.2°</b> = <b>6.15</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.135</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.991</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -5.122,
+       -2.288
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>282.5°</b> = <b>4.93</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.976</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.217</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.218,
+       -1.87
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>307.1°</b> = <b>5.36</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.798</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.603</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.836,
+       1.507
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>40°</b> = <b>2π/9</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.643</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.766</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -5.717,
+       2.342
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>92.1°</b> = <b>1.61</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.999</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.036</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.391,
+       -0.689
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>342.9°</b> = <b>5.98</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.294</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.956</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.358,
+       0.57
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>14.1°</b> = <b>0.25</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.243</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.970</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -6.311,
+       2.243
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>106.9°</b> = <b>1.87</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.957</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.290</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -7.472,
+       1.451
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>141.8°</b> = <b>2.47</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.619</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.785</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.317,
+       0.369
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>9.1°</b> = <b>0.16</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.157</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.988</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.485,
+       2.045
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>60.7°</b> = <b>1.06</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.872</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.489</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -6.169,
+       2.281
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>103.3°</b> = <b>1.80</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.973</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.229</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.004,
+       1.687
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>46°</b> = <b>23π/90</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.720</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.694</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.292,
+       1.923
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>55.2°</b> = <b>0.96</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.821</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.571</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.359,
+       0.573
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>14.1°</b> = <b>0.25</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.244</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.970</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.428,
+       -2.011
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>300.9°</b> = <b>5.25</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.858</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.513</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.732,
+       2.164
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>67.4°</b> = <b>1.18</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.924</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.384</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.691,
+       1.315
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>34.1°</b> = <b>0.60</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.561</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.828</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.804,
+       1.468
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>38.8°</b> = <b>0.68</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.626</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.779</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.756,
+       2.174
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>68.1°</b> = <b>1.19</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.928</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.373</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.034,
+       1.716
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>47.1°</b> = <b>0.82</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.732</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.681</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -5.231,
+       -2.309
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>279.8°</b> = <b>4.88</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.985</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.171</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.114,
+       1.786
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>49.6°</b> = <b>0.87</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.762</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.648</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -5.934,
+       2.324
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>97.4°</b> = <b>1.70</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.992</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.129</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -5.602,
+       2.344
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>89.3°</b> = <b>1.56</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>1.000</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.013</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.572,
+       1.12
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>28.5°</b> = <b>0.50</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.478</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.878</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.846,
+       1.519
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>40.4°</b> = <b>0.71</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.648</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.762</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -5.356,
+       2.328
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>83.3°</b> = <b>1.45</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.993</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.118</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -6.109,
+       2.294
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>101.8°</b> = <b>1.78</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.979</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.204</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -7.605,
+       -1.263
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>212.6°</b> = <b>3.71</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.539</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.842</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.586,
+       2.098
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>63.5°</b> = <b>1.11</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.895</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.446</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.068,
+       1.746
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>48.2°</b> = <b>0.84</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.745</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.667</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -7.094,
+       -1.831
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>231.4°</b> = <b>4.04</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.781</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.624</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.626,
+       1.213
+      ]
+     },
+     "opts": {
+      "snap": false,
+      "cos": false
+     },
+     "r": "\n        <div class=\"big\">θ = <b>31.2°</b> = <b>0.54</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.518</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.856</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          \n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.836,
+       1.507
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>40°</b> = <b>2π/9</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.643</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.766</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.287,
+       0
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>0°</b> = <b>0</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>1</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ = 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -6.159,
+       2.284
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>103°</b> = <b>103π/180</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.974</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.225</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.772,
+       1.426
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>37.5°</b> = <b>0.65</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.609</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.793</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.602,
+       1.172
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>30°</b> = <b>π/6</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>1/2</b></td><td>≈ 0.500</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>√3/2</b></td><td>≈ 0.866</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.974,
+       -1.657
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>315°</b> = <b>7π/4</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−√2/2</b></td><td>≈ −0.707</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>√2/2</b></td><td>≈ 0.707</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.34,
+       0.493
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>12.1°</b> = <b>0.21</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.210</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.978</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.974,
+       1.657
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>45°</b> = <b>π/4</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>√2/2</b></td><td>≈ 0.707</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>√2/2</b></td><td>≈ 0.707</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.974,
+       1.657
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>45°</b> = <b>π/4</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>√2/2</b></td><td>≈ 0.707</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>√2/2</b></td><td>≈ 0.707</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.459,
+       2.03
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>60°</b> = <b>π/3</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>√3/2</b></td><td>≈ 0.866</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>1/2</b></td><td>≈ 0.500</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -6.183,
+       -2.278
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>256.4°</b> = <b>4.48</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.972</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.235</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -5.356,
+       -2.328
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>276.7°</b> = <b>4.83</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.993</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.117</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.459,
+       2.03
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>60°</b> = <b>π/3</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>√3/2</b></td><td>≈ 0.866</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>1/2</b></td><td>≈ 0.500</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.974,
+       1.657
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>45°</b> = <b>π/4</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>√2/2</b></td><td>≈ 0.707</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>√2/2</b></td><td>≈ 0.707</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.974,
+       1.657
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>45°</b> = <b>π/4</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>√2/2</b></td><td>≈ 0.707</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>√2/2</b></td><td>≈ 0.707</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.287,
+       0
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>0°</b> = <b>0</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>1</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ = 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.287,
+       0
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>0°</b> = <b>0</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>1</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ = 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.848,
+       2.209
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>70.5°</b> = <b>1.23</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.942</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.334</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -6.071,
+       2.302
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>100.8°</b> = <b>1.76</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.982</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.187</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.602,
+       1.172
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>30°</b> = <b>π/6</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>1/2</b></td><td>≈ 0.500</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>√3/2</b></td><td>≈ 0.866</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.287,
+       0
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>0°</b> = <b>0</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>1</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ = 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.445,
+       -0.846
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>338.8°</b> = <b>5.91</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.361</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.933</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.917,
+       2.232
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>72.2°</b> = <b>1.26</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.952</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.305</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.417,
+       -0.767
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>340.9°</b> = <b>5.95</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.327</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.945</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -6.127,
+       2.291
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>102.2°</b> = <b>1.78</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.977</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.212</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -6.431,
+       2.203
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>109.9°</b> = <b>1.92</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.940</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>−0.341</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ < 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -4.459,
+       2.03
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>60°</b> = <b>π/3</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>√3/2</b></td><td>≈ 0.866</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>1/2</b></td><td>≈ 0.500</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.389,
+       -0.681
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>343.1°</b> = <b>5.99</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>−0.291</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.957</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ < 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -5.137,
+       2.291
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>77.8°</b> = <b>1.36</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>0.978</b></td><td></td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>0.211</b></td><td></td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.602,
+       1.172
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>30°</b> = <b>π/6</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>1/2</b></td><td>≈ 0.500</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>√3/2</b></td><td>≈ 0.866</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    },
+    {
+     "pts": {
+      "P": [
+       -3.602,
+       1.172
+      ]
+     },
+     "opts": {
+      "snap": true,
+      "cos": true
+     },
+     "r": "\n        <div class=\"big\">θ = <b>30°</b> = <b>π/6</b> rad</div>\n        <table>\n          <tr><td><span class=\"swatch\" style=\"background:#e5484d\"></span><b>sin θ</b></td><td>= <b>1/2</b></td><td>≈ 0.500</td></tr>\n          <tr><td><span class=\"swatch\" style=\"background:#3e63dd\"></span><b>cos θ</b></td><td>= <b>√3/2</b></td><td>≈ 0.866</td></tr>\n        </table>\n        <ul>\n          <li>반지름이 1인 원에서 각 θ에 있는 점은 <b>P = (cos θ, sin θ)</b>예요. <span class=\"swatch\" style=\"background:#e5484d\"></span>높이가 sin θ, <span class=\"swatch\" style=\"background:#3e63dd\"></span>가로 거리가 cos θ예요.</li>\n          <li>오른쪽은 θ를 가로축에 펼친 거예요. 모든 θ에 대해 P의 높이를 옆으로 옮겨(점선) 찍으면 사인 곡선이 그려져요.</li>\n          <li>지금 sin θ > 0, cos θ > 0. 90°를 넘으면 점이 중심보다 왼쪽이라 cos θ가 음수가 되고, 180°를 넘으면 아래쪽이라 sin θ도 음수가 돼요.</li>\n          <li>360°(2π)를 돌면 P가 제자리로 돌아오니까 물결이 되풀이돼요. 주기가 2π예요.</li>\n          <li><span class=\"swatch\" style=\"background:#3e63dd\"></span>코사인 곡선은 같은 물결을 왼쪽으로 90°(π/2) 옮긴 거예요: cos θ = sin(θ + 90°).</li>\n          <li>sin²θ + cos²θ = 1.000 (원 안의 직각삼각형에 피타고라스 정리)</li>\n        </ul>\n        <p class=\"hint\">원 위의 P를 끌어 보세요. 키보드로는 Space를 누른 뒤 화살표 키로 움직여요.</p>"
+    }
+   ]
   }
  },
  "eq": {
