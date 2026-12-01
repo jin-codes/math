@@ -6664,6 +6664,2340 @@
      }
     }
    ]
+  },
+  "inv-linear": {
+   "meta": {
+    "id": "inv-linear",
+    "group": "Inverse functions",
+    "name": "Linear ↔ linear",
+    "expr": "ax+b",
+    "extra": [
+     "t"
+    ],
+    "params": {
+     "a": [
+      -4,
+      4,
+      2
+     ],
+     "b": [
+      -5,
+      5,
+      1
+     ],
+     "t": [
+      -4,
+      4,
+      1
+     ]
+    }
+   },
+   "runs": [
+    {
+     "v": {
+      "a": 2,
+      "b": 1,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = 2x + 1 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 1) / 2",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = 2y + 1 → y = (x − 1) / 2",
+       "Swap the coordinates: the point (1, 3) on the original lands on (3, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: 2 and 0.5. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -4,
+      "b": -5,
+      "t": -4
+     },
+     "r": {
+      "formula": "y = −4x − 5 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x + 5) / (-4)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −4y − 5 → y = (x + 5) / (-4)",
+       "Swap the coordinates: the point (-4, 11) on the original lands on (11, -4). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -4 and -0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 4,
+      "b": 5,
+      "t": 4
+     },
+     "r": {
+      "formula": "y = 4x + 5 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 5) / 4",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = 4y + 5 → y = (x − 5) / 4",
+       "Swap the coordinates: the point (4, 21) on the original lands on (21, 4). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: 4 and 0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 2,
+      "b": 1,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = 2x + 1 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 1) / 2",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = 2y + 1 → y = (x − 1) / 2",
+       "Swap the coordinates: the point (1, 3) on the original lands on (3, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: 2 and 0.5. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -4,
+      "b": -1,
+      "t": -2
+     },
+     "r": {
+      "formula": "y = −4x − 1 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x + 1) / (-4)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −4y − 1 → y = (x + 1) / (-4)",
+       "Swap the coordinates: the point (-2, 7) on the original lands on (7, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -4 and -0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -4,
+      "b": 4,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = −4x + 4 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 4) / (-4)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −4y + 4 → y = (x − 4) / (-4)",
+       "Swap the coordinates: the point (-1, 8) on the original lands on (8, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -4 and -0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 0,
+      "b": 0,
+      "t": 0
+     },
+     "r": {
+      "formula": "y = 0",
+      "notes": [
+       "<b>a = 0</b>: every x gives the same y. Flipped over y = x this becomes a vertical line, which is not a function. A function needs one output per input <i>in both directions</i> to have an inverse."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -2,
+      "b": -3,
+      "t": 2
+     },
+     "r": {
+      "formula": "y = −2x − 3 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x + 3) / (-2)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −2y − 3 → y = (x + 3) / (-2)",
+       "Swap the coordinates: the point (2, -7) on the original lands on (-7, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -2 and -0.5. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -3,
+      "b": -1,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = −3x − 1 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x + 1) / (-3)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −3y − 1 → y = (x + 1) / (-3)",
+       "Swap the coordinates: the point (1, -4) on the original lands on (-4, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -3 and -0.33. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 3,
+      "b": -1,
+      "t": -4
+     },
+     "r": {
+      "formula": "y = 3x − 1 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x + 1) / 3",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = 3y − 1 → y = (x + 1) / 3",
+       "Swap the coordinates: the point (-4, -13) on the original lands on (-13, -4). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: 3 and 0.33. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -3,
+      "b": 3,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = −3x + 3 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 3) / (-3)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −3y + 3 → y = (x − 3) / (-3)",
+       "Swap the coordinates: the point (1, 0) on the original lands on (0, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -3 and -0.33. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 0,
+      "b": 0,
+      "t": -2
+     },
+     "r": {
+      "formula": "y = 0",
+      "notes": [
+       "<b>a = 0</b>: every x gives the same y. Flipped over y = x this becomes a vertical line, which is not a function. A function needs one output per input <i>in both directions</i> to have an inverse."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -2,
+      "b": 3,
+      "t": -4
+     },
+     "r": {
+      "formula": "y = −2x + 3 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 3) / (-2)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −2y + 3 → y = (x − 3) / (-2)",
+       "Swap the coordinates: the point (-4, 11) on the original lands on (11, -4). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -2 and -0.5. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -3,
+      "b": 1,
+      "t": 2
+     },
+     "r": {
+      "formula": "y = −3x + 1 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 1) / (-3)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −3y + 1 → y = (x − 1) / (-3)",
+       "Swap the coordinates: the point (2, -5) on the original lands on (-5, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -3 and -0.33. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -4,
+      "b": -1,
+      "t": 3
+     },
+     "r": {
+      "formula": "y = −4x − 1 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x + 1) / (-4)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −4y − 1 → y = (x + 1) / (-4)",
+       "Swap the coordinates: the point (3, -13) on the original lands on (-13, 3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -4 and -0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 0,
+      "b": -4,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = -4",
+      "notes": [
+       "<b>a = 0</b>: every x gives the same y. Flipped over y = x this becomes a vertical line, which is not a function. A function needs one output per input <i>in both directions</i> to have an inverse."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 4,
+      "b": -2,
+      "t": 4
+     },
+     "r": {
+      "formula": "y = 4x − 2 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x + 2) / 4",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = 4y − 2 → y = (x + 2) / 4",
+       "Swap the coordinates: the point (4, 14) on the original lands on (14, 4). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: 4 and 0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -4,
+      "b": 2,
+      "t": 3
+     },
+     "r": {
+      "formula": "y = −4x + 2 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 2) / (-4)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −4y + 2 → y = (x − 2) / (-4)",
+       "Swap the coordinates: the point (3, -10) on the original lands on (-10, 3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -4 and -0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 4,
+      "b": -2,
+      "t": -3
+     },
+     "r": {
+      "formula": "y = 4x − 2 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x + 2) / 4",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = 4y − 2 → y = (x + 2) / 4",
+       "Swap the coordinates: the point (-3, -14) on the original lands on (-14, -3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: 4 and 0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 3,
+      "b": 5,
+      "t": 2
+     },
+     "r": {
+      "formula": "y = 3x + 5 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 5) / 3",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = 3y + 5 → y = (x − 5) / 3",
+       "Swap the coordinates: the point (2, 11) on the original lands on (11, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: 3 and 0.33. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 4,
+      "b": 3,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = 4x + 3 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 3) / 4",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = 4y + 3 → y = (x − 3) / 4",
+       "Swap the coordinates: the point (-1, -1) on the original lands on (-1, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: 4 and 0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -2,
+      "b": 1,
+      "t": -4
+     },
+     "r": {
+      "formula": "y = −2x + 1 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 1) / (-2)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −2y + 1 → y = (x − 1) / (-2)",
+       "Swap the coordinates: the point (-4, 9) on the original lands on (9, -4). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -2 and -0.5. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 4,
+      "b": 4,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = 4x + 4 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 4) / 4",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = 4y + 4 → y = (x − 4) / 4",
+       "Swap the coordinates: the point (-1, 0) on the original lands on (0, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: 4 and 0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 3,
+      "b": -5,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = 3x − 5 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x + 5) / 3",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = 3y − 5 → y = (x + 5) / 3",
+       "Swap the coordinates: the point (1, -2) on the original lands on (-2, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: 3 and 0.33. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 4,
+      "b": 1,
+      "t": 2
+     },
+     "r": {
+      "formula": "y = 4x + 1 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 1) / 4",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = 4y + 1 → y = (x − 1) / 4",
+       "Swap the coordinates: the point (2, 9) on the original lands on (9, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: 4 and 0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 0,
+      "b": 4,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = 4",
+      "notes": [
+       "<b>a = 0</b>: every x gives the same y. Flipped over y = x this becomes a vertical line, which is not a function. A function needs one output per input <i>in both directions</i> to have an inverse."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 4,
+      "b": 5,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = 4x + 5 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x − 5) / 4",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = 4y + 5 → y = (x − 5) / 4",
+       "Swap the coordinates: the point (-1, 1) on the original lands on (1, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: 4 and 0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 3,
+      "b": 0,
+      "t": -2
+     },
+     "r": {
+      "formula": "y = 3x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = x / 3",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = 3y → y = x / 3",
+       "Swap the coordinates: the point (-2, -6) on the original lands on (-6, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: 3 and 0.33. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -4,
+      "b": -5,
+      "t": 3
+     },
+     "r": {
+      "formula": "y = −4x − 5 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x + 5) / (-4)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −4y − 5 → y = (x + 5) / (-4)",
+       "Swap the coordinates: the point (3, -17) on the original lands on (-17, 3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -4 and -0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -4,
+      "b": -2,
+      "t": 0
+     },
+     "r": {
+      "formula": "y = −4x − 2 &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = (x + 2) / (-4)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −4y − 2 → y = (x + 2) / (-4)",
+       "Swap the coordinates: the point (0, -2) on the original lands on (-2, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -4 and -0.25. Steep becomes shallow.",
+       ""
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": -1,
+      "b": 0,
+      "t": -4
+     },
+     "r": {
+      "formula": "y = −x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = x / (-1)",
+      "notes": [
+       "<b>How to find it</b>: swap x and y, then solve for y. x = −y → y = x / (-1)",
+       "Swap the coordinates: the point (-4, 4) on the original lands on (4, -4). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "The slopes are reciprocals: -1 and -1. Steep becomes shallow.",
+       "<b>Slope −1</b>: y = −x + b is its own inverse. The line is already perpendicular to y = x, so flipping it changes nothing."
+      ]
+     }
+    }
+   ]
+  },
+  "inv-square": {
+   "meta": {
+    "id": "inv-square",
+    "group": "Inverse functions",
+    "name": "x² ↔ √x (cut the domain)",
+    "expr": "x^2",
+    "extra": [
+     "t"
+    ],
+    "params": {
+     "t": [
+      -3,
+      3,
+      1.5
+     ]
+    }
+   },
+   "runs": [
+    {
+     "v": {
+      "t": 1.5
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (1.5, 2.25) on the original lands on (2.25, 1.5). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -3
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 3
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (3, 9) on the original lands on (9, 3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 1.5
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (1.5, 2.25) on the original lands on (2.25, 1.5). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -3
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -1
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -3
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 3
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (3, 9) on the original lands on (9, 3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -1
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -2
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -2
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 1
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (1, 1) on the original lands on (1, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -3
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -1
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 1
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (1, 1) on the original lands on (1, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 2
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (2, 4) on the original lands on (4, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -1
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -3
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -2
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 2
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (2, 4) on the original lands on (4, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 1
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (1, 1) on the original lands on (1, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -2
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -1
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 2
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Swap the coordinates: the point (2, 4) on the original lands on (4, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -3
+     },
+     "r": {
+      "formula": "y = x² &nbsp;(x ≥ 0) &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = √x",
+      "notes": [
+       "Flip the <b>whole</b> parabola and you get a sideways parabola (gray dashes + purple). It fails the vertical line test: x = 4 would give y = 2 and y = −2.",
+       "<b>Fix</b>: keep only x ≥ 0. That half flips to y = √x, a real function. The gray half (x < 0) would flip to y = −√x.",
+       "Your point has t < 0, so its mirror lands on the gray part that we threw away.",
+       "This is why √9 = 3, not ±3: the square root is defined as the inverse of the <i>right half</i> of x²."
+      ]
+     }
+    }
+   ]
+  },
+  "inv-cube": {
+   "meta": {
+    "id": "inv-cube",
+    "group": "Inverse functions",
+    "name": "x³ ↔ ∛x",
+    "expr": "x^3",
+    "extra": [
+     "t"
+    ],
+    "params": {
+     "t": [
+      -2,
+      2,
+      1.2
+     ]
+    }
+   },
+   "runs": [
+    {
+     "v": {
+      "t": 1.2
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (1.2, 1.73) on the original lands on (1.73, 1.2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -2
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-2, -8) on the original lands on (-8, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 2
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (2, 8) on the original lands on (8, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 1.2
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (1.2, 1.73) on the original lands on (1.73, 1.2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -2
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-2, -8) on the original lands on (-8, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -1
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-1, -1) on the original lands on (-1, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -2
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-2, -8) on the original lands on (-8, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 2
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (2, 8) on the original lands on (8, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -1
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-1, -1) on the original lands on (-1, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -1
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-1, -1) on the original lands on (-1, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 1
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (1, 1) on the original lands on (1, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -2
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-2, -8) on the original lands on (-8, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -1
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-1, -1) on the original lands on (-1, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 2
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (2, 8) on the original lands on (8, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -1
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-1, -1) on the original lands on (-1, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -2
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-2, -8) on the original lands on (-8, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -1
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-1, -1) on the original lands on (-1, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 1
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (1, 1) on the original lands on (1, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 0
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (0, 0) on the original lands on (0, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -1
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-1, -1) on the original lands on (-1, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -1
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-1, -1) on the original lands on (-1, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": 1
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (1, 1) on the original lands on (1, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    },
+    {
+     "v": {
+      "t": -2
+     },
+     "r": {
+      "formula": "y = x³ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = ∛x",
+      "notes": [
+       "Unlike x², the cube is always increasing, so no two inputs share an output. No cutting needed: the whole curve flips to y = ∛x.",
+       "Swap the coordinates: the point (-2, -8) on the original lands on (-8, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Negative numbers have cube roots: ∛(−8) = −2."
+      ]
+     }
+    }
+   ]
+  },
+  "inv-exp": {
+   "meta": {
+    "id": "inv-exp",
+    "group": "Inverse functions",
+    "name": "aˣ ↔ logₐ x",
+    "expr": "a^x",
+    "extra": [
+     "t"
+    ],
+    "params": {
+     "a": [
+      0.1,
+      5,
+      2
+     ],
+     "t": [
+      -3,
+      3,
+      1
+     ]
+    }
+   },
+   "runs": [
+    {
+     "v": {
+      "a": 2,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = 2ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>2</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>2</sub> 2 = 1 means 2<sup>1</sup> = 2.",
+       "Swap the coordinates: the point (1, 2) on the original lands on (2, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 0.1,
+      "t": -3
+     },
+     "r": {
+      "formula": "y = 0.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>0.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>0.1</sub> 1000 = -3 means 0.1<sup>-3</sup> = 1000.",
+       "Swap the coordinates: the point (-3, 1000) on the original lands on (1000, -3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 5,
+      "t": 3
+     },
+     "r": {
+      "formula": "y = 5ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>5</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>5</sub> 125 = 3 means 5<sup>3</sup> = 125.",
+       "Swap the coordinates: the point (3, 125) on the original lands on (125, 3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 2,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = 2ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>2</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>2</sub> 2 = 1 means 2<sup>1</sup> = 2.",
+       "Swap the coordinates: the point (1, 2) on the original lands on (2, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 0.1,
+      "t": 0
+     },
+     "r": {
+      "formula": "y = 0.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>0.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>0.1</sub> 1 = 0 means 0.1<sup>0</sup> = 1.",
+       "Swap the coordinates: the point (0, 1) on the original lands on (1, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 1.1,
+      "t": -3
+     },
+     "r": {
+      "formula": "y = 1.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>1.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>1.1</sub> 0.75 = -3 means 1.1<sup>-3</sup> = 0.75.",
+       "Swap the coordinates: the point (-3, 0.75) on the original lands on (0.75, -3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 5.1,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = 5.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>5.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>5.1</sub> 0.2 = -1 means 5.1<sup>-1</sup> = 0.2.",
+       "Swap the coordinates: the point (-1, 0.2) on the original lands on (0.2, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 3.1,
+      "t": 0
+     },
+     "r": {
+      "formula": "y = 3.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>3.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>3.1</sub> 1 = 0 means 3.1<sup>0</sup> = 1.",
+       "Swap the coordinates: the point (0, 1) on the original lands on (1, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 2.1,
+      "t": -2
+     },
+     "r": {
+      "formula": "y = 2.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>2.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>2.1</sub> 0.23 = -2 means 2.1<sup>-2</sup> = 0.23.",
+       "Swap the coordinates: the point (-2, 0.23) on the original lands on (0.23, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 1.1,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = 1.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>1.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>1.1</sub> 1.1 = 1 means 1.1<sup>1</sup> = 1.1.",
+       "Swap the coordinates: the point (1, 1.1) on the original lands on (1.1, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 0.1,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = 0.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>0.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>0.1</sub> 10 = -1 means 0.1<sup>-1</sup> = 10.",
+       "Swap the coordinates: the point (-1, 10) on the original lands on (10, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 3.1,
+      "t": 2
+     },
+     "r": {
+      "formula": "y = 3.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>3.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>3.1</sub> 9.61 = 2 means 3.1<sup>2</sup> = 9.61.",
+       "Swap the coordinates: the point (2, 9.61) on the original lands on (9.61, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 2.1,
+      "t": -3
+     },
+     "r": {
+      "formula": "y = 2.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>2.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>2.1</sub> 0.11 = -3 means 2.1<sup>-3</sup> = 0.11.",
+       "Swap the coordinates: the point (-3, 0.11) on the original lands on (0.11, -3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 1.1,
+      "t": 2
+     },
+     "r": {
+      "formula": "y = 1.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>1.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>1.1</sub> 1.21 = 2 means 1.1<sup>2</sup> = 1.21.",
+       "Swap the coordinates: the point (2, 1.21) on the original lands on (1.21, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 3.1,
+      "t": 0
+     },
+     "r": {
+      "formula": "y = 3.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>3.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>3.1</sub> 1 = 0 means 3.1<sup>0</sup> = 1.",
+       "Swap the coordinates: the point (0, 1) on the original lands on (1, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 2.1,
+      "t": -2
+     },
+     "r": {
+      "formula": "y = 2.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>2.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>2.1</sub> 0.23 = -2 means 2.1<sup>-2</sup> = 0.23.",
+       "Swap the coordinates: the point (-2, 0.23) on the original lands on (0.23, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 1.1,
+      "t": 2
+     },
+     "r": {
+      "formula": "y = 1.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>1.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>1.1</sub> 1.21 = 2 means 1.1<sup>2</sup> = 1.21.",
+       "Swap the coordinates: the point (2, 1.21) on the original lands on (1.21, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 0.1,
+      "t": -2
+     },
+     "r": {
+      "formula": "y = 0.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>0.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>0.1</sub> 100 = -2 means 0.1<sup>-2</sup> = 100.",
+       "Swap the coordinates: the point (-2, 100) on the original lands on (100, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 3.1,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = 3.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>3.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>3.1</sub> 3.1 = 1 means 3.1<sup>1</sup> = 3.1.",
+       "Swap the coordinates: the point (1, 3.1) on the original lands on (3.1, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 0.1,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = 0.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>0.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>0.1</sub> 10 = -1 means 0.1<sup>-1</sup> = 10.",
+       "Swap the coordinates: the point (-1, 10) on the original lands on (10, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 5.1,
+      "t": 0
+     },
+     "r": {
+      "formula": "y = 5.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>5.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>5.1</sub> 1 = 0 means 5.1<sup>0</sup> = 1.",
+       "Swap the coordinates: the point (0, 1) on the original lands on (1, 0). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 0.1,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = 0.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>0.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>0.1</sub> 0.1 = 1 means 0.1<sup>1</sup> = 0.1.",
+       "Swap the coordinates: the point (1, 0.1) on the original lands on (0.1, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 5.1,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = 5.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>5.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>5.1</sub> 0.2 = -1 means 5.1<sup>-1</sup> = 0.2.",
+       "Swap the coordinates: the point (-1, 0.2) on the original lands on (0.2, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 5.1,
+      "t": -3
+     },
+     "r": {
+      "formula": "y = 5.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>5.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>5.1</sub> 0.01 = -3 means 5.1<sup>-3</sup> = 0.01.",
+       "Swap the coordinates: the point (-3, 0.01) on the original lands on (0.01, -3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 4.1,
+      "t": 2
+     },
+     "r": {
+      "formula": "y = 4.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>4.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>4.1</sub> 16.81 = 2 means 4.1<sup>2</sup> = 16.81.",
+       "Swap the coordinates: the point (2, 16.81) on the original lands on (16.81, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 5.1,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = 5.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>5.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>5.1</sub> 0.2 = -1 means 5.1<sup>-1</sup> = 0.2.",
+       "Swap the coordinates: the point (-1, 0.2) on the original lands on (0.2, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 1.1,
+      "t": 2
+     },
+     "r": {
+      "formula": "y = 1.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>1.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>1.1</sub> 1.21 = 2 means 1.1<sup>2</sup> = 1.21.",
+       "Swap the coordinates: the point (2, 1.21) on the original lands on (1.21, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 5.1,
+      "t": 2
+     },
+     "r": {
+      "formula": "y = 5.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>5.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>5.1</sub> 26.01 = 2 means 5.1<sup>2</sup> = 26.01.",
+       "Swap the coordinates: the point (2, 26.01) on the original lands on (26.01, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 5.1,
+      "t": 2
+     },
+     "r": {
+      "formula": "y = 5.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>5.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>5.1</sub> 26.01 = 2 means 5.1<sup>2</sup> = 26.01.",
+       "Swap the coordinates: the point (2, 26.01) on the original lands on (26.01, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 2.1,
+      "t": -2
+     },
+     "r": {
+      "formula": "y = 2.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>2.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>2.1</sub> 0.23 = -2 means 2.1<sup>-2</sup> = 0.23.",
+       "Swap the coordinates: the point (-2, 0.23) on the original lands on (0.23, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    },
+    {
+     "v": {
+      "a": 3.1,
+      "t": -3
+     },
+     "r": {
+      "formula": "y = 3.1ˣ &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = log<sub>3.1</sub> x",
+      "notes": [
+       "The log undoes the power: log<sub>3.1</sub> 0.03 = -3 means 3.1<sup>-3</sup> = 0.03.",
+       "Swap the coordinates: the point (-3, 0.03) on the original lands on (0.03, -3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "(0, 1) on the exponential becomes (1, 0) on the log. The asymptote y = 0 becomes x = 0.",
+       "Domain and range swap: the exponential takes any x and gives y > 0, so the log takes only x > 0 and gives any y."
+      ]
+     }
+    }
+   ]
+  },
+  "inv-self": {
+   "meta": {
+    "id": "inv-self",
+    "group": "Inverse functions",
+    "name": "k/x (its own inverse)",
+    "expr": "k/x",
+    "extra": [
+     "t"
+    ],
+    "params": {
+     "k": [
+      -6,
+      6,
+      4
+     ],
+     "t": [
+      -5,
+      5,
+      1
+     ]
+    }
+   },
+   "runs": [
+    {
+     "v": {
+      "k": 4,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = 4/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 4/x",
+      "notes": [
+       "Swap x and y in xy = 4: you get yx = 4, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (1, 4) on the original lands on (4, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": -6,
+      "t": -5
+     },
+     "r": {
+      "formula": "y = -6/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = -6/x",
+      "notes": [
+       "Swap x and y in xy = -6: you get yx = -6, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (-5, 1.2) on the original lands on (1.2, -5). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 6,
+      "t": 5
+     },
+     "r": {
+      "formula": "y = 6/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 6/x",
+      "notes": [
+       "Swap x and y in xy = 6: you get yx = 6, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (5, 1.2) on the original lands on (1.2, 5). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 4,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = 4/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 4/x",
+      "notes": [
+       "Swap x and y in xy = 4: you get yx = 4, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (1, 4) on the original lands on (4, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": -6,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = -6/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = -6/x",
+      "notes": [
+       "Swap x and y in xy = -6: you get yx = -6, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (-1, 6) on the original lands on (6, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": -2,
+      "t": -5
+     },
+     "r": {
+      "formula": "y = -2/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = -2/x",
+      "notes": [
+       "Swap x and y in xy = -2: you get yx = -2, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (-5, 0.4) on the original lands on (0.4, -5). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 5,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = 5/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 5/x",
+      "notes": [
+       "Swap x and y in xy = 5: you get yx = 5, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (-1, -5) on the original lands on (-5, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 0,
+      "t": 0
+     },
+     "r": {
+      "formula": "y = 0",
+      "notes": [
+       "<b>k = 0</b>: y = 0 everywhere, so there is no inverse."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 0,
+      "t": -2
+     },
+     "r": {
+      "formula": "y = 0",
+      "notes": [
+       "<b>k = 0</b>: y = 0 everywhere, so there is no inverse."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": -4,
+      "t": 2
+     },
+     "r": {
+      "formula": "y = -4/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = -4/x",
+      "notes": [
+       "Swap x and y in xy = -4: you get yx = -4, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (2, -2) on the original lands on (-2, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": -5,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = -5/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = -5/x",
+      "notes": [
+       "Swap x and y in xy = -5: you get yx = -5, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (-1, 5) on the original lands on (5, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 1,
+      "t": 4
+     },
+     "r": {
+      "formula": "y = 1/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 1/x",
+      "notes": [
+       "Swap x and y in xy = 1: you get yx = 1, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (4, 0.25) on the original lands on (0.25, 4). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": -2,
+      "t": -5
+     },
+     "r": {
+      "formula": "y = -2/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = -2/x",
+      "notes": [
+       "Swap x and y in xy = -2: you get yx = -2, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (-5, 0.4) on the original lands on (0.4, -5). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": -4,
+      "t": 3
+     },
+     "r": {
+      "formula": "y = -4/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = -4/x",
+      "notes": [
+       "Swap x and y in xy = -4: you get yx = -4, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (3, -1.33) on the original lands on (-1.33, 3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 1,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = 1/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 1/x",
+      "notes": [
+       "Swap x and y in xy = 1: you get yx = 1, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (1, 1) on the original lands on (1, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 0,
+      "t": -3
+     },
+     "r": {
+      "formula": "y = 0",
+      "notes": [
+       "<b>k = 0</b>: y = 0 everywhere, so there is no inverse."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": -2,
+      "t": 3
+     },
+     "r": {
+      "formula": "y = -2/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = -2/x",
+      "notes": [
+       "Swap x and y in xy = -2: you get yx = -2, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (3, -0.67) on the original lands on (-0.67, 3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": -6,
+      "t": -3
+     },
+     "r": {
+      "formula": "y = -6/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = -6/x",
+      "notes": [
+       "Swap x and y in xy = -6: you get yx = -6, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (-3, 2) on the original lands on (2, -3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 1,
+      "t": 2
+     },
+     "r": {
+      "formula": "y = 1/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 1/x",
+      "notes": [
+       "Swap x and y in xy = 1: you get yx = 1, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (2, 0.5) on the original lands on (0.5, 2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": -6,
+      "t": -1
+     },
+     "r": {
+      "formula": "y = -6/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = -6/x",
+      "notes": [
+       "Swap x and y in xy = -6: you get yx = -6, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (-1, 6) on the original lands on (6, -1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 5,
+      "t": 0
+     },
+     "r": {
+      "formula": "y = 5/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 5/x",
+      "notes": [
+       "Swap x and y in xy = 5: you get yx = 5, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "x = 0 is not allowed (division by zero). Move t.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": -5,
+      "t": 1
+     },
+     "r": {
+      "formula": "y = -5/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = -5/x",
+      "notes": [
+       "Swap x and y in xy = -5: you get yx = -5, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (1, -5) on the original lands on (-5, 1). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 6,
+      "t": -2
+     },
+     "r": {
+      "formula": "y = 6/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 6/x",
+      "notes": [
+       "Swap x and y in xy = 6: you get yx = 6, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (-2, -3) on the original lands on (-3, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 5,
+      "t": -5
+     },
+     "r": {
+      "formula": "y = 5/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 5/x",
+      "notes": [
+       "Swap x and y in xy = 5: you get yx = 5, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (-5, -1) on the original lands on (-1, -5). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 3,
+      "t": 3
+     },
+     "r": {
+      "formula": "y = 3/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 3/x",
+      "notes": [
+       "Swap x and y in xy = 3: you get yx = 3, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (3, 1) on the original lands on (1, 3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 6,
+      "t": -2
+     },
+     "r": {
+      "formula": "y = 6/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 6/x",
+      "notes": [
+       "Swap x and y in xy = 6: you get yx = 6, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (-2, -3) on the original lands on (-3, -2). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": -4,
+      "t": 3
+     },
+     "r": {
+      "formula": "y = -4/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = -4/x",
+      "notes": [
+       "Swap x and y in xy = -4: you get yx = -4, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (3, -1.33) on the original lands on (-1.33, 3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 6,
+      "t": 3
+     },
+     "r": {
+      "formula": "y = 6/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 6/x",
+      "notes": [
+       "Swap x and y in xy = 6: you get yx = 6, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (3, 2) on the original lands on (2, 3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 6,
+      "t": 3
+     },
+     "r": {
+      "formula": "y = 6/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 6/x",
+      "notes": [
+       "Swap x and y in xy = 6: you get yx = 6, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (3, 2) on the original lands on (2, 3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": -1,
+      "t": -3
+     },
+     "r": {
+      "formula": "y = -1/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = -1/x",
+      "notes": [
+       "Swap x and y in xy = -1: you get yx = -1, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (-3, 0.33) on the original lands on (0.33, -3). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    },
+    {
+     "v": {
+      "k": 2,
+      "t": -5
+     },
+     "r": {
+      "formula": "y = 2/x &nbsp;↔&nbsp; <span class=\"swatch\" style=\"background:#8e4ec6\"></span>y = 2/x",
+      "notes": [
+       "Swap x and y in xy = 2: you get yx = 2, the same equation. The curve is already symmetric about y = x, so the purple curve lies exactly on top.",
+       "Swap the coordinates: the point (-5, -0.4) on the original lands on (-0.4, -5). The dotted segment crosses y = x at a right angle, and y = x cuts it in half.",
+       "Other functions that are their own inverse: y = x, and y = −x + c for any c."
+      ]
+     }
+    }
+   ]
   }
  },
  "alg": {

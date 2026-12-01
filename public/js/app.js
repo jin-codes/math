@@ -44,6 +44,12 @@
         fo.ranges[p] = pr ? [pr[0], pr[1]] : [-10, 10];
         fo.params[p] = p in old ? old[p] : pr ? pr[2] : 1;
       }
+      // 식에는 없지만 장면이 쓰는 값 (예: 역함수에서 건너가는 점 t)
+      for (const p of (preset && preset.extra) || []) {
+        const pr = preset.params[p];
+        fo.ranges[p] = [pr[0], pr[1]];
+        fo.params[p] = p in old ? old[p] : pr[2];
+      }
     } catch (err) {
       fo.error = err.message;
     }
@@ -62,6 +68,10 @@
       if (preset) { try { lines = preset.info(fo.params).lines || []; } catch (_) {} }
       return { color: fo.color, visible: fo.visible, fn: (x) => fo.compiled(x, fo.params), lines, label: fo.expr };
     });
+    // 프리셋이 덧그리는 것 (예: 역함수의 y = x 대칭)
+    const ovs = state.fns.filter((fo) => fo.visible && !fo.error && fo.compiled && presetOf(fo) && presetOf(fo).overlay)
+      .map((fo) => (g, ctx) => presetOf(fo).overlay(g, ctx, fo.params, fo.color, (x) => fo.compiled(x, fo.params)));
+    graph.overlay = ovs.length ? (g, ctx) => ovs.forEach((o) => o(g, ctx)) : null;
     graph.draw();
   }
 
