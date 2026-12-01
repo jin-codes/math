@@ -517,5 +517,107 @@
     },
   });
 
+  // ---------------------------------------------------------------- 라디안: 반지름 몇 개만큼의 호인가
+  function radLayout(tlx, brx, top, bot) {
+    const W = brx - tlx, H = top - bot;
+    const R = Math.max(1, Math.min(2.4, H / 2 - 1.4, (W - 3.8) / (2 + 2 * Math.PI)));
+    const O = P(tlx + 1.4 + R, (top + bot) / 2 + 0.3);
+    return { R, O, bx0: O.x + R + 1.4 };
+  }
+  let radL = radLayout(-9.375, 9.375, 6.25, -6.25);
+  let radAng = 1; // 라디안
+  const radAt = (a) => add(radL.O, P(radL.R * Math.cos(a), radL.R * Math.sin(a)));
+  const PIECE = ['#f76b15', '#8e4ec6']; // 반지름 하나 길이의 끈 조각: 번갈아 칠하기
+
+  scenes.push({
+    id: 'radian', group: T('geo.trig', 'Trig functions'), name: T('geo.rad.name', 'Radians (wrap the radius)'),
+    init: () => { radAng = 1; return { points: { P: radAt(radAng) }, drag: ['P'] }; },
+    controls: [
+      { type: 'check', id: 'snap', label: T('geo.rad.snap', 'Snap to 1, 2, 3 … rad and to special angles'), value: true },
+      { type: 'check', id: 'sector', label: T('geo.rad.showSector', 'Arc length & sector area'), value: false },
+    ],
+    constrain(name, p, pts, o) {
+      let a = Math.atan2(p.y - radL.O.y, p.x - radL.O.x);
+      if (a < 0) a += 2 * Math.PI;
+      if (o.snap) {
+        const cands = [...Array(7).keys()].slice(1).map((k) => k) // 1 ~ 6 rad
+          .concat([...Array(25).keys()].map((i) => i * 15).filter((s) => s % 30 === 0 || s % 45 === 0).map(rad));
+        const near = cands.find((c) => Math.abs(c - a) < rad(3));
+        if (near != null) a = near % (2 * Math.PI) || (a > Math.PI ? 2 * Math.PI : 0);
+      }
+      radAng = a;
+      return radAt(a);
+    },
+    draw(b, pts, o) {
+      const tl = b.world(0, 0), br = b.world(b.w, b.h);
+      radL = radLayout(tl.x, br.x, tl.y, br.y);
+      const { R, O, bx0 } = radL, th = radAng, ctx = b.ctx;
+      const Pt = radAt(th); pts.P = Pt;
+      const A = P(O.x + R, O.y);
+      const arc = (a0, a1, rr, st) => {
+        const c = b.px(O); b._style(st); ctx.beginPath();
+        ctx.arc(c.x, c.y, rr * b.scale, -a0, -a1, true); ctx.stroke(); b._reset();
+      };
+
+      // 부채꼴
+      if (o.sector && th > 0) {
+        const c = b.px(O); ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.arc(c.x, c.y, R * b.scale, 0, -th, true); ctx.closePath();
+        ctx.fillStyle = fill(C.orange, 0.12); ctx.fill();
+      }
+      b.circle(O, R, { color: C.gray, width: 1.2, alpha: 0.6 });
+      // 원둘레의 1 rad 눈금 (반지름 하나 길이마다)
+      for (let k = 1; k <= 6; k++) {
+        const u = P(Math.cos(k), Math.sin(k)), on = k <= th + 1e-9;
+        b.segment(add(O, mul(u, R - 0.12)), add(O, mul(u, R + 0.12)), { color: on ? '#1f2430' : C.gray, width: 1.5 });
+        b.text(b.px(add(O, mul(u, R + 0.42))), String(k), { color: on ? '#1f2430' : C.gray, size: 11, weight: 600 });
+      }
+      // 지나온 호: 반지름 길이 조각마다 색을 번갈아
+      for (let k = 0; k < th; k++) arc(k, Math.min(k + 1, th), R, { color: PIECE[k % 2], width: 5 });
+      b.segment(O, A, { color: C.blue, width: 3 });
+      b.segment(O, Pt, { color: '#1f2430', width: 1.5 });
+      b.lengthLabel(O, A, 'r', P(O.x + R / 2, O.y + 1), C.blue);
+      if (th > 0.05) b.angle(A, O, Pt, { color: '#1f2430', fill: 'rgba(0,0,0,0.05)', label: 'θ', r: 22, big: th > Math.PI, noRight: true });
+      b.point(O, 'O', { dir: P(-0.7, -0.7) });
+      b.point(Pt, 'P', { away: O });
+
+      // 오른쪽: 호를 곧게 편 끈 (단위: 반지름)
+      const by = O.y - 0.2, X = (L) => bx0 + L * R;
+      b.segment(P(bx0, by), P(X(2 * Math.PI) + 0.3, by), { color: '#4a5060', width: 1.5 });
+      for (let k = 0; k < th; k++) b.segment(P(X(k), by), P(X(Math.min(k + 1, th)), by), { color: PIECE[k % 2], width: 7 });
+      for (let k = 0; k <= 6; k++) {
+        b.segment(P(X(k), by - 0.15), P(X(k), by + 0.15), { color: '#4a5060', width: 1.5 });
+        b.text(b.px(P(X(k), by - 0.45)), k ? `${k}r` : '0', { color: '#4a5060', size: 11 });
+      }
+      [[Math.PI, 'π r'], [2 * Math.PI, '2π r']].forEach(([L, l]) => {
+        b.segment(P(X(L), by - 0.25), P(X(L), by + 0.6), { color: C.red, width: 1.5, dash: true });
+        b.text(b.px(P(X(L), by + 0.85)), l, { color: C.red, size: 12, weight: 700 });
+      });
+      // 반지름 막대 하나 (이 길이로 잰다)
+      b.segment(P(bx0, by + 1.6), P(X(1), by + 1.6), { color: C.blue, width: 4 });
+      b.text(b.px(P(X(1) + 0.25, by + 1.6)), T('geo.rad.stick', '= r (one radius)'), { color: C.blue, size: 12, align: 'left' });
+      b.text(b.px(P(X(th), by - 0.95)), `${th.toFixed(2)} r`, { color: '#1f2430', size: 12, weight: 700, bg: true });
+
+      // ---- 설명
+      const d = Math.round(deg(th) * 100) / 100, dInt = Math.abs(d - Math.round(d)) < 1e-6;
+      const isK = Math.abs(th - Math.round(th)) < 1e-9 && Math.round(th) > 0;
+      const head = dInt && (Math.round(d) % 15 === 0)
+        ? `${dg(Math.round(d))} = <b>${piFrac(Math.round(d))}</b> rad ≈ ${th.toFixed(2)} rad`
+        : `<b>${th.toFixed(2)} rad</b> ≈ ${dg(d)}`;
+      const mth = (s) => `<span class="m">${s}</span>`;
+      return `
+        <div class="big">θ = ${head}</div>
+        <ul>
+          <li>${T('geo.rad.idea', 'A radian measures an angle by the arc it cuts off, <b>counted in radii</b>: θ (rad) = arc length ÷ r.')}</li>
+          <li>${T('geo.rad.now', 'Here the arc is {0} radii long, so θ = {0} rad. Each colored piece is one radius of string bent onto the circle.', th.toFixed(2))}</li>
+          ${isK && Math.round(th) === 1 ? `<li>${T('geo.rad.one', '<b>1 rad</b>: the arc is exactly as long as the radius. That is about 57.3°, a little less than 60°, because the string has to bend.')}</li>` : ''}
+          <li>${T('geo.rad.full', 'All the way around takes 2π ≈ 6.28 radii (six pieces and a little bit). So 360° = 2π rad and 180° = π rad.')}</li>
+          <li>${T('geo.rad.conv', 'Degrees → radians: multiply by π/180. {0}', mth(`${dg(dInt ? Math.round(d) : d)} × π/180 ≈ ${th.toFixed(2)}`))}</li>
+          ${o.sector ? `<li>${T('geo.rad.sector', 'With θ in radians the formulas are clean: arc {0}, sector area {1}. For r = 1: arc ≈ {2}, area ≈ {3}.', mth('s = rθ'), mth('S = ½ r²θ'), th.toFixed(2), (th / 2).toFixed(2))}</li>` : ''}
+        </ul>
+        <p class="hint">${T('geo.rad.why', 'This is why the sine graph has π on its axis: the axis measures how far P has travelled around a circle of radius 1.')}</p>
+        <p class="hint">${T('geo.uc.drag', 'Drag P around the circle, or press Space and use the arrow keys.')}</p>`;
+    },
+  });
+
   window.GEO_SCENES = scenes;
 })();
