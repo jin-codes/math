@@ -39583,10 +39583,1140 @@
     }
    ]
   },
+  "circle-eq": {
+   "meta": {
+    "id": "circle-eq",
+    "group": "Circles",
+    "name": "Equation of a circle",
+    "select": {
+     "id": "mode",
+     "options": [
+      [
+       "why",
+       "Why (Pythagoras)"
+      ],
+      [
+       "gen",
+       "General → center & radius"
+      ]
+     ],
+     "value": "why"
+    },
+    "params": [
+     {
+      "id": "a",
+      "label": "a",
+      "min": -5,
+      "max": 5,
+      "value": 1
+     },
+     {
+      "id": "b",
+      "label": "b",
+      "min": -5,
+      "max": 5,
+      "value": -1
+     },
+     {
+      "id": "r",
+      "label": "r",
+      "min": 1,
+      "max": 6,
+      "value": 3
+     },
+     {
+      "id": "th",
+      "label": "θ",
+      "min": 0,
+      "max": 360,
+      "step": 5,
+      "value": 40,
+      "anim": "sweep"
+     },
+     {
+      "id": "D",
+      "label": "D",
+      "min": -10,
+      "max": 10,
+      "value": -4
+     },
+     {
+      "id": "E",
+      "label": "E",
+      "min": -10,
+      "max": 10,
+      "value": 6
+     },
+     {
+      "id": "F",
+      "label": "F",
+      "min": -30,
+      "max": 30,
+      "value": -3
+     }
+    ]
+   },
+   "runs": [
+    {
+     "v": {
+      "a": 1,
+      "b": -1,
+      "r": 3,
+      "th": 40,
+      "D": -4,
+      "E": 6,
+      "F": -3,
+      "mode": "why"
+     },
+     "eq": "(x − 1)² + (y + 1)² = 9",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 3</span> from the center (1, −1).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">2.3² + 1.93² ≈ 9 = 3²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x − 1)² + (y + 1)² = 9</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 2x + 2y − 7 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -5,
+      "b": -5,
+      "r": 1,
+      "th": 0,
+      "D": -10,
+      "E": -10,
+      "F": -30,
+      "mode": "why"
+     },
+     "eq": "(x + 5)² + (y + 5)² = 1",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 1</span> from the center (−5, −5).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">1² + 0² ≈ 1 = 1²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 5)² + (y + 5)² = 1</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 10x + 10y + 49 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 5,
+      "b": 5,
+      "r": 6,
+      "th": 360,
+      "D": 10,
+      "E": 10,
+      "F": 30,
+      "mode": "why"
+     },
+     "eq": "(x − 5)² + (y − 5)² = 36",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 6</span> from the center (5, 5).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">6² + 0² ≈ 36 = 6²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x − 5)² + (y − 5)² = 36</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 10x − 10y + 14 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 1,
+      "b": -1,
+      "r": 3,
+      "th": 40,
+      "D": -4,
+      "E": 6,
+      "F": -3,
+      "mode": "why"
+     },
+     "eq": "(x − 1)² + (y + 1)² = 9",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 3</span> from the center (1, −1).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">2.3² + 1.93² ≈ 9 = 3²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x − 1)² + (y + 1)² = 9</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 2x + 2y − 7 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -5,
+      "b": 2,
+      "r": 5,
+      "th": 350,
+      "D": 9,
+      "E": 7,
+      "F": 7,
+      "mode": "why"
+     },
+     "eq": "(x + 5)² + (y − 2)² = 25",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 5</span> from the center (−5, 2).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">4.92² + (−0.87)² ≈ 25 = 5²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 5)² + (y − 2)² = 25</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 10x − 4y + 4 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 4,
+      "b": 4,
+      "r": 1,
+      "th": 355,
+      "D": 5,
+      "E": 6,
+      "F": -3,
+      "mode": "why"
+     },
+     "eq": "(x − 4)² + (y − 4)² = 1",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 1</span> from the center (4, 4).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">1² + (−0.09)² ≈ 1 = 1²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x − 4)² + (y − 4)² = 1</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 8x − 8y + 31 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 2,
+      "b": 4,
+      "r": 5,
+      "th": 35,
+      "D": 10,
+      "E": 8,
+      "F": -4,
+      "mode": "why"
+     },
+     "eq": "(x − 2)² + (y − 4)² = 25",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 5</span> from the center (2, 4).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">4.1² + 2.87² ≈ 25 = 5²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x − 2)² + (y − 4)² = 25</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 4x − 8y − 5 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 5,
+      "b": 2,
+      "r": 1,
+      "th": 0,
+      "D": 7,
+      "E": -6,
+      "F": 0,
+      "mode": "why"
+     },
+     "eq": "(x − 5)² + (y − 2)² = 1",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 1</span> from the center (5, 2).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">1² + 0² ≈ 1 = 1²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x − 5)² + (y − 2)² = 1</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 10x − 4y + 28 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -1,
+      "b": -4,
+      "r": 6,
+      "th": 330,
+      "D": -2,
+      "E": 2,
+      "F": 4,
+      "mode": "why"
+     },
+     "eq": "(x + 1)² + (y + 4)² = 36",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 6</span> from the center (−1, −4).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">5.2² + (−3)² ≈ 36 = 6²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 1)² + (y + 4)² = 36</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 2x + 8y − 19 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -3,
+      "b": -3,
+      "r": 6,
+      "th": 320,
+      "D": 5,
+      "E": -6,
+      "F": 17,
+      "mode": "why"
+     },
+     "eq": "(x + 3)² + (y + 3)² = 36",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 6</span> from the center (−3, −3).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">4.6² + (−3.86)² ≈ 36 = 6²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 3)² + (y + 3)² = 36</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 6x + 6y − 18 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -1,
+      "b": 3,
+      "r": 3,
+      "th": 340,
+      "D": -6,
+      "E": 0,
+      "F": 3,
+      "mode": "why"
+     },
+     "eq": "(x + 1)² + (y − 3)² = 9",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 3</span> from the center (−1, 3).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">2.82² + (−1.03)² ≈ 9 = 3²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 1)² + (y − 3)² = 9</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 2x − 6y + 1 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 2,
+      "b": 5,
+      "r": 2,
+      "th": 30,
+      "D": 2,
+      "E": 4,
+      "F": -20,
+      "mode": "why"
+     },
+     "eq": "(x − 2)² + (y − 5)² = 4",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 2</span> from the center (2, 5).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">1.73² + 1² ≈ 4 = 2²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x − 2)² + (y − 5)² = 4</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 4x − 10y + 25 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -2,
+      "b": 2,
+      "r": 5,
+      "th": 285,
+      "D": 5,
+      "E": 1,
+      "F": 13,
+      "mode": "why"
+     },
+     "eq": "(x + 2)² + (y − 2)² = 25",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 5</span> from the center (−2, 2).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">1.29² + (−4.83)² ≈ 25 = 5²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 2)² + (y − 2)² = 25</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 4x − 4y − 17 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -4,
+      "b": 4,
+      "r": 3,
+      "th": 165,
+      "D": -7,
+      "E": -4,
+      "F": 28,
+      "mode": "why"
+     },
+     "eq": "(x + 4)² + (y − 4)² = 9",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 3</span> from the center (−4, 4).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">(−2.9)² + 0.78² ≈ 9 = 3²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 4)² + (y − 4)² = 9</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 8x − 8y + 23 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 0,
+      "b": 5,
+      "r": 4,
+      "th": 320,
+      "D": 8,
+      "E": -10,
+      "F": -16,
+      "mode": "why"
+     },
+     "eq": "x² + (y − 5)² = 16",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 4</span> from the center (0, 5).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">3.06² + (−2.57)² ≈ 16 = 4²</span></p>\n            <div class=\"answer\"><span class=\"m\">x² + (y − 5)² = 16</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 10y + 9 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 2,
+      "b": 4,
+      "r": 1,
+      "th": 275,
+      "D": 3,
+      "E": -6,
+      "F": 27,
+      "mode": "why"
+     },
+     "eq": "(x − 2)² + (y − 4)² = 1",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 1</span> from the center (2, 4).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">0.09² + (−1)² ≈ 1 = 1²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x − 2)² + (y − 4)² = 1</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 4x − 8y + 19 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -2,
+      "b": -3,
+      "r": 4,
+      "th": 155,
+      "D": 10,
+      "E": 1,
+      "F": -29,
+      "mode": "why"
+     },
+     "eq": "(x + 2)² + (y + 3)² = 16",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 4</span> from the center (−2, −3).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">(−3.63)² + 1.69² ≈ 16 = 4²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 2)² + (y + 3)² = 16</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 4x + 6y − 3 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 5,
+      "b": 1,
+      "r": 5,
+      "th": 245,
+      "D": 10,
+      "E": -3,
+      "F": 27,
+      "mode": "why"
+     },
+     "eq": "(x − 5)² + (y − 1)² = 25",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 5</span> from the center (5, 1).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">(−2.11)² + (−4.53)² ≈ 25 = 5²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x − 5)² + (y − 1)² = 25</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 10x − 2y + 1 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 0,
+      "b": -1,
+      "r": 6,
+      "th": 30,
+      "D": 5,
+      "E": -4,
+      "F": 30,
+      "mode": "why"
+     },
+     "eq": "x² + (y + 1)² = 36",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 6</span> from the center (0, −1).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">5.2² + 3² ≈ 36 = 6²</span></p>\n            <div class=\"answer\"><span class=\"m\">x² + (y + 1)² = 36</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 2y − 35 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -1,
+      "b": -1,
+      "r": 3,
+      "th": 345,
+      "D": 0,
+      "E": -2,
+      "F": 14,
+      "mode": "why"
+     },
+     "eq": "(x + 1)² + (y + 1)² = 9",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 3</span> from the center (−1, −1).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">2.9² + (−0.78)² ≈ 9 = 3²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 1)² + (y + 1)² = 9</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 2x + 2y − 7 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -3,
+      "b": 1,
+      "r": 1,
+      "th": 345,
+      "D": -9,
+      "E": 6,
+      "F": -13,
+      "mode": "why"
+     },
+     "eq": "(x + 3)² + (y − 1)² = 1",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 1</span> from the center (−3, 1).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">0.97² + (−0.26)² ≈ 1 = 1²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 3)² + (y − 1)² = 1</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 6x − 2y + 9 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 2,
+      "b": -3,
+      "r": 4,
+      "th": 10,
+      "D": -2,
+      "E": -3,
+      "F": -17,
+      "mode": "why"
+     },
+     "eq": "(x − 2)² + (y + 3)² = 16",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 4</span> from the center (2, −3).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">3.94² + 0.69² ≈ 16 = 4²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x − 2)² + (y + 3)² = 16</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 4x + 6y − 3 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -3,
+      "b": -4,
+      "r": 3,
+      "th": 45,
+      "D": 1,
+      "E": 0,
+      "F": 28,
+      "mode": "why"
+     },
+     "eq": "(x + 3)² + (y + 4)² = 9",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 3</span> from the center (−3, −4).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">2.12² + 2.12² ≈ 9 = 3²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 3)² + (y + 4)² = 9</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 6x + 8y + 16 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 4,
+      "b": -5,
+      "r": 1,
+      "th": 180,
+      "D": 9,
+      "E": 3,
+      "F": 30,
+      "mode": "why"
+     },
+     "eq": "(x − 4)² + (y + 5)² = 1",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 1</span> from the center (4, −5).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">(−1)² + 0² ≈ 1 = 1²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x − 4)² + (y + 5)² = 1</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 8x + 10y + 40 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 2,
+      "b": -1,
+      "r": 2,
+      "th": 335,
+      "D": 6,
+      "E": -4,
+      "F": 21,
+      "mode": "why"
+     },
+     "eq": "(x − 2)² + (y + 1)² = 4",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 2</span> from the center (2, −1).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">1.81² + (−0.85)² ≈ 4 = 2²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x − 2)² + (y + 1)² = 4</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 4x + 2y + 1 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -2,
+      "b": -2,
+      "r": 3,
+      "th": 10,
+      "D": 0,
+      "E": 3,
+      "F": 6,
+      "mode": "why"
+     },
+     "eq": "(x + 2)² + (y + 2)² = 9",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 3</span> from the center (−2, −2).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">2.95² + 0.52² ≈ 9 = 3²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 2)² + (y + 2)² = 9</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 4x + 4y − 1 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -4,
+      "b": -4,
+      "r": 4,
+      "th": 170,
+      "D": -9,
+      "E": -1,
+      "F": -17,
+      "mode": "why"
+     },
+     "eq": "(x + 4)² + (y + 4)² = 16",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 4</span> from the center (−4, −4).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">(−3.94)² + 0.69² ≈ 16 = 4²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 4)² + (y + 4)² = 16</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 8x + 8y + 16 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -3,
+      "b": -5,
+      "r": 4,
+      "th": 130,
+      "D": 5,
+      "E": 1,
+      "F": 21,
+      "mode": "why"
+     },
+     "eq": "(x + 3)² + (y + 5)² = 16",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 4</span> from the center (−3, −5).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">(−2.57)² + 3.06² ≈ 16 = 4²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 3)² + (y + 5)² = 16</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 6x + 10y + 18 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -2,
+      "b": -2,
+      "r": 5,
+      "th": 185,
+      "D": -6,
+      "E": -8,
+      "F": 26,
+      "mode": "why"
+     },
+     "eq": "(x + 2)² + (y + 2)² = 25",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 5</span> from the center (−2, −2).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">(−4.98)² + (−0.44)² ≈ 25 = 5²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x + 2)² + (y + 2)² = 25</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 4x + 4y − 17 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 3,
+      "b": -2,
+      "r": 5,
+      "th": 65,
+      "D": 9,
+      "E": 1,
+      "F": 23,
+      "mode": "why"
+     },
+     "eq": "(x − 3)² + (y + 2)² = 25",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 5</span> from the center (3, −2).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">2.11² + 4.53² ≈ 25 = 5²</span></p>\n            <div class=\"answer\"><span class=\"m\">(x − 3)² + (y + 2)² = 25</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² − 6x + 4y − 12 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 0,
+      "b": -4,
+      "r": 3,
+      "th": 290,
+      "D": 7,
+      "E": 7,
+      "F": -15,
+      "mode": "why"
+     },
+     "eq": "x² + (y + 4)² = 9",
+     "r": {
+      "items": [],
+      "info": "\n            <ol class=\"steps\">\n              <li>A circle is every point at distance <span class=\"m\">r = 3</span> from the center (0, −4).</li>\n              <li>Take any point P(x, y) on it and drop a right triangle: horizontal leg <span class=\"swatch\" style=\"background:#f76b15\"></span><span class=\"m\">x − a</span>, vertical leg <span class=\"swatch\" style=\"background:#30a46c\"></span><span class=\"m\">y − b</span>, hypotenuse <span class=\"swatch\" style=\"background:#8e4ec6\"></span><span class=\"m\">r</span>.</li>\n              <li>Pythagoras: <span class=\"m\">(x − a)² + (y − b)² = r²</span>. That is the whole equation.</li>\n            </ol>\n            <p><span class=\"m\">1.03² + (−2.82)² ≈ 9 = 3²</span></p>\n            <div class=\"answer\"><span class=\"m\">x² + (y + 4)² = 9</span></div>\n            <p>Expanded (general form): <span class=\"m\">x² + y² + 8y + 7 = 0</span></p>\n            <p class=\"hint\">Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 1,
+      "b": -1,
+      "r": 3,
+      "th": 40,
+      "D": -4,
+      "E": 6,
+      "F": -3,
+      "mode": "gen"
+     },
+     "eq": "x² + y² − 4x + 6y − 3 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² − 4x) + (y² + 6y) = 3</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">(−2)² = 4</span> and <span class=\"m\">3² = 9</span>.<br><span class=\"m\">(x² − 4x + 4) + (y² + 6y + 9) = 3 + 4 + 9</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x − 2)² + (y + 3)² = 16</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (2, −3), radius 4</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -5,
+      "b": -5,
+      "r": 1,
+      "th": 0,
+      "D": -10,
+      "E": -10,
+      "F": -30,
+      "mode": "gen"
+     },
+     "eq": "x² + y² − 10x − 10y − 30 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² − 10x) + (y² − 10y) = 30</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">(−5)² = 25</span> and <span class=\"m\">(−5)² = 25</span>.<br><span class=\"m\">(x² − 10x + 25) + (y² − 10y + 25) = 30 + 25 + 25</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x − 5)² + (y − 5)² = 80</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (5, 5), radius 4√5 ≈ 8.94</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 5,
+      "b": 5,
+      "r": 6,
+      "th": 360,
+      "D": 10,
+      "E": 10,
+      "F": 30,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 10x + 10y + 30 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 10x) + (y² + 10y) = −30</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">5² = 25</span> and <span class=\"m\">5² = 25</span>.<br><span class=\"m\">(x² + 10x + 25) + (y² + 10y + 25) = −30 + 25 + 25</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 5)² + (y + 5)² = 20</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (−5, −5), radius 2√5 ≈ 4.47</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 1,
+      "b": -1,
+      "r": 3,
+      "th": 40,
+      "D": -4,
+      "E": 6,
+      "F": -3,
+      "mode": "gen"
+     },
+     "eq": "x² + y² − 4x + 6y − 3 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² − 4x) + (y² + 6y) = 3</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">(−2)² = 4</span> and <span class=\"m\">3² = 9</span>.<br><span class=\"m\">(x² − 4x + 4) + (y² + 6y + 9) = 3 + 4 + 9</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x − 2)² + (y + 3)² = 16</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (2, −3), radius 4</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -5,
+      "b": 2,
+      "r": 5,
+      "th": 350,
+      "D": 9,
+      "E": 7,
+      "F": 7,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 9x + 7y + 7 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 9x) + (y² + 7y) = −7</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">9/2² = 81/4</span> and <span class=\"m\">7/2² = 49/4</span>.<br><span class=\"m\">(x² + 9x + 81/4) + (y² + 7y + 49/4) = −7 + 81/4 + 49/4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 9/2)² + (y + 7/2)² = 51/2</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (−9/2, −7/2), radius √102/2 ≈ 5.05</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 4,
+      "b": 4,
+      "r": 1,
+      "th": 355,
+      "D": 5,
+      "E": 6,
+      "F": -3,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 5x + 6y − 3 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 5x) + (y² + 6y) = 3</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">5/2² = 25/4</span> and <span class=\"m\">3² = 9</span>.<br><span class=\"m\">(x² + 5x + 25/4) + (y² + 6y + 9) = 3 + 25/4 + 9</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 5/2)² + (y + 3)² = 73/4</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (−5/2, −3), radius √73/2 ≈ 4.27</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 2,
+      "b": 4,
+      "r": 5,
+      "th": 35,
+      "D": 10,
+      "E": 8,
+      "F": -4,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 10x + 8y − 4 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 10x) + (y² + 8y) = 4</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">5² = 25</span> and <span class=\"m\">4² = 16</span>.<br><span class=\"m\">(x² + 10x + 25) + (y² + 8y + 16) = 4 + 25 + 16</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 5)² + (y + 4)² = 45</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (−5, −4), radius 3√5 ≈ 6.71</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 5,
+      "b": 2,
+      "r": 1,
+      "th": 0,
+      "D": 7,
+      "E": -6,
+      "F": 0,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 7x − 6y = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 7x) + (y² − 6y) = 0</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">7/2² = 49/4</span> and <span class=\"m\">(−3)² = 9</span>.<br><span class=\"m\">(x² + 7x + 49/4) + (y² − 6y + 9) = 0 + 49/4 + 9</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 7/2)² + (y − 3)² = 85/4</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (−7/2, 3), radius √85/2 ≈ 4.61</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -1,
+      "b": -4,
+      "r": 6,
+      "th": 330,
+      "D": -2,
+      "E": 2,
+      "F": 4,
+      "mode": "gen"
+     },
+     "eq": "x² + y² − 2x + 2y + 4 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² − 2x) + (y² + 2y) = −4</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">(−1)² = 1</span> and <span class=\"m\">1² = 1</span>.<br><span class=\"m\">(x² − 2x + 1) + (y² + 2y + 1) = −4 + 1 + 1</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x − 1)² + (y + 1)² = −2</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −2 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -3,
+      "b": -3,
+      "r": 6,
+      "th": 320,
+      "D": 5,
+      "E": -6,
+      "F": 17,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 5x − 6y + 17 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 5x) + (y² − 6y) = −17</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">5/2² = 25/4</span> and <span class=\"m\">(−3)² = 9</span>.<br><span class=\"m\">(x² + 5x + 25/4) + (y² − 6y + 9) = −17 + 25/4 + 9</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 5/2)² + (y − 3)² = −7/4</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −7/4 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -1,
+      "b": 3,
+      "r": 3,
+      "th": 340,
+      "D": -6,
+      "E": 0,
+      "F": 3,
+      "mode": "gen"
+     },
+     "eq": "x² + y² − 6x + 3 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² − 6x) + y² = −3</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">(−3)² = 9</span> and <span class=\"m\">0² = 0</span>.<br><span class=\"m\">(x² − 6x + 9) + y² = −3 + 9 + 0</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x − 3)² + y² = 6</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (3, 0), radius √6 ≈ 2.45</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 2,
+      "b": 5,
+      "r": 2,
+      "th": 30,
+      "D": 2,
+      "E": 4,
+      "F": -20,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 2x + 4y − 20 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 2x) + (y² + 4y) = 20</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">1² = 1</span> and <span class=\"m\">2² = 4</span>.<br><span class=\"m\">(x² + 2x + 1) + (y² + 4y + 4) = 20 + 1 + 4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 1)² + (y + 2)² = 25</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (−1, −2), radius 5</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -2,
+      "b": 2,
+      "r": 5,
+      "th": 285,
+      "D": 5,
+      "E": 1,
+      "F": 13,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 5x + y + 13 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 5x) + (y² + y) = −13</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">5/2² = 25/4</span> and <span class=\"m\">1/2² = 1/4</span>.<br><span class=\"m\">(x² + 5x + 25/4) + (y² + y + 1/4) = −13 + 25/4 + 1/4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 5/2)² + (y + 1/2)² = −13/2</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −13/2 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -4,
+      "b": 4,
+      "r": 3,
+      "th": 165,
+      "D": -7,
+      "E": -4,
+      "F": 28,
+      "mode": "gen"
+     },
+     "eq": "x² + y² − 7x − 4y + 28 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² − 7x) + (y² − 4y) = −28</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">(−7/2)² = 49/4</span> and <span class=\"m\">(−2)² = 4</span>.<br><span class=\"m\">(x² − 7x + 49/4) + (y² − 4y + 4) = −28 + 49/4 + 4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x − 7/2)² + (y − 2)² = −47/4</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −47/4 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 0,
+      "b": 5,
+      "r": 4,
+      "th": 320,
+      "D": 8,
+      "E": -10,
+      "F": -16,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 8x − 10y − 16 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 8x) + (y² − 10y) = 16</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">4² = 16</span> and <span class=\"m\">(−5)² = 25</span>.<br><span class=\"m\">(x² + 8x + 16) + (y² − 10y + 25) = 16 + 16 + 25</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 4)² + (y − 5)² = 57</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (−4, 5), radius √57 ≈ 7.55</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 2,
+      "b": 4,
+      "r": 1,
+      "th": 275,
+      "D": 3,
+      "E": -6,
+      "F": 27,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 3x − 6y + 27 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 3x) + (y² − 6y) = −27</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">3/2² = 9/4</span> and <span class=\"m\">(−3)² = 9</span>.<br><span class=\"m\">(x² + 3x + 9/4) + (y² − 6y + 9) = −27 + 9/4 + 9</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 3/2)² + (y − 3)² = −63/4</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −63/4 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -2,
+      "b": -3,
+      "r": 4,
+      "th": 155,
+      "D": 10,
+      "E": 1,
+      "F": -29,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 10x + y − 29 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 10x) + (y² + y) = 29</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">5² = 25</span> and <span class=\"m\">1/2² = 1/4</span>.<br><span class=\"m\">(x² + 10x + 25) + (y² + y + 1/4) = 29 + 25 + 1/4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 5)² + (y + 1/2)² = 217/4</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (−5, −1/2), radius √217/2 ≈ 7.37</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 5,
+      "b": 1,
+      "r": 5,
+      "th": 245,
+      "D": 10,
+      "E": -3,
+      "F": 27,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 10x − 3y + 27 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 10x) + (y² − 3y) = −27</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">5² = 25</span> and <span class=\"m\">(−3/2)² = 9/4</span>.<br><span class=\"m\">(x² + 10x + 25) + (y² − 3y + 9/4) = −27 + 25 + 9/4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 5)² + (y − 3/2)² = 1/4</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (−5, 3/2), radius 1/2</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 0,
+      "b": -1,
+      "r": 6,
+      "th": 30,
+      "D": 5,
+      "E": -4,
+      "F": 30,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 5x − 4y + 30 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 5x) + (y² − 4y) = −30</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">5/2² = 25/4</span> and <span class=\"m\">(−2)² = 4</span>.<br><span class=\"m\">(x² + 5x + 25/4) + (y² − 4y + 4) = −30 + 25/4 + 4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 5/2)² + (y − 2)² = −79/4</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −79/4 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -1,
+      "b": -1,
+      "r": 3,
+      "th": 345,
+      "D": 0,
+      "E": -2,
+      "F": 14,
+      "mode": "gen"
+     },
+     "eq": "x² + y² − 2y + 14 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">x² + (y² − 2y) = −14</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">0² = 0</span> and <span class=\"m\">(−1)² = 1</span>.<br><span class=\"m\">x² + (y² − 2y + 1) = −14 + 0 + 1</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">x² + (y − 1)² = −13</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −13 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -3,
+      "b": 1,
+      "r": 1,
+      "th": 345,
+      "D": -9,
+      "E": 6,
+      "F": -13,
+      "mode": "gen"
+     },
+     "eq": "x² + y² − 9x + 6y − 13 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² − 9x) + (y² + 6y) = 13</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">(−9/2)² = 81/4</span> and <span class=\"m\">3² = 9</span>.<br><span class=\"m\">(x² − 9x + 81/4) + (y² + 6y + 9) = 13 + 81/4 + 9</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x − 9/2)² + (y + 3)² = 169/4</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (9/2, −3), radius 13/2</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 2,
+      "b": -3,
+      "r": 4,
+      "th": 10,
+      "D": -2,
+      "E": -3,
+      "F": -17,
+      "mode": "gen"
+     },
+     "eq": "x² + y² − 2x − 3y − 17 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² − 2x) + (y² − 3y) = 17</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">(−1)² = 1</span> and <span class=\"m\">(−3/2)² = 9/4</span>.<br><span class=\"m\">(x² − 2x + 1) + (y² − 3y + 9/4) = 17 + 1 + 9/4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x − 1)² + (y − 3/2)² = 81/4</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (1, 3/2), radius 9/2</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -3,
+      "b": -4,
+      "r": 3,
+      "th": 45,
+      "D": 1,
+      "E": 0,
+      "F": 28,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + x + 28 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + x) + y² = −28</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">1/2² = 1/4</span> and <span class=\"m\">0² = 0</span>.<br><span class=\"m\">(x² + x + 1/4) + y² = −28 + 1/4 + 0</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 1/2)² + y² = −111/4</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −111/4 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 4,
+      "b": -5,
+      "r": 1,
+      "th": 180,
+      "D": 9,
+      "E": 3,
+      "F": 30,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 9x + 3y + 30 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 9x) + (y² + 3y) = −30</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">9/2² = 81/4</span> and <span class=\"m\">3/2² = 9/4</span>.<br><span class=\"m\">(x² + 9x + 81/4) + (y² + 3y + 9/4) = −30 + 81/4 + 9/4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 9/2)² + (y + 3/2)² = −15/2</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −15/2 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 2,
+      "b": -1,
+      "r": 2,
+      "th": 335,
+      "D": 6,
+      "E": -4,
+      "F": 21,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 6x − 4y + 21 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 6x) + (y² − 4y) = −21</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">3² = 9</span> and <span class=\"m\">(−2)² = 4</span>.<br><span class=\"m\">(x² + 6x + 9) + (y² − 4y + 4) = −21 + 9 + 4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 3)² + (y − 2)² = −8</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −8 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -2,
+      "b": -2,
+      "r": 3,
+      "th": 10,
+      "D": 0,
+      "E": 3,
+      "F": 6,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 3y + 6 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">x² + (y² + 3y) = −6</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">0² = 0</span> and <span class=\"m\">3/2² = 9/4</span>.<br><span class=\"m\">x² + (y² + 3y + 9/4) = −6 + 0 + 9/4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">x² + (y + 3/2)² = −15/4</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −15/4 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -4,
+      "b": -4,
+      "r": 4,
+      "th": 170,
+      "D": -9,
+      "E": -1,
+      "F": -17,
+      "mode": "gen"
+     },
+     "eq": "x² + y² − 9x − y − 17 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² − 9x) + (y² − y) = 17</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">(−9/2)² = 81/4</span> and <span class=\"m\">(−1/2)² = 1/4</span>.<br><span class=\"m\">(x² − 9x + 81/4) + (y² − y + 1/4) = 17 + 81/4 + 1/4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x − 9/2)² + (y − 1/2)² = 75/2</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (9/2, 1/2), radius 5√6/2 ≈ 6.12</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -3,
+      "b": -5,
+      "r": 4,
+      "th": 130,
+      "D": 5,
+      "E": 1,
+      "F": 21,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 5x + y + 21 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 5x) + (y² + y) = −21</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">5/2² = 25/4</span> and <span class=\"m\">1/2² = 1/4</span>.<br><span class=\"m\">(x² + 5x + 25/4) + (y² + y + 1/4) = −21 + 25/4 + 1/4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 5/2)² + (y + 1/2)² = −29/2</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −29/2 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": -2,
+      "b": -2,
+      "r": 5,
+      "th": 185,
+      "D": -6,
+      "E": -8,
+      "F": 26,
+      "mode": "gen"
+     },
+     "eq": "x² + y² − 6x − 8y + 26 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² − 6x) + (y² − 8y) = −26</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">(−3)² = 9</span> and <span class=\"m\">(−4)² = 16</span>.<br><span class=\"m\">(x² − 6x + 9) + (y² − 8y + 16) = −26 + 9 + 16</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x − 3)² + (y − 4)² = −1</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −1 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 3,
+      "b": -2,
+      "r": 5,
+      "th": 65,
+      "D": 9,
+      "E": 1,
+      "F": 23,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 9x + y + 23 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 9x) + (y² + y) = −23</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">9/2² = 81/4</span> and <span class=\"m\">1/2² = 1/4</span>.<br><span class=\"m\">(x² + 9x + 81/4) + (y² + y + 1/4) = −23 + 81/4 + 1/4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 9/2)² + (y + 1/2)² = −5/2</span></li>\n          </ol>\n          <div class=\"answer\"><b>No graph at all</b>: r² = −5/2 < 0, but a sum of two squares can never be negative.</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    },
+    {
+     "v": {
+      "a": 0,
+      "b": -4,
+      "r": 3,
+      "th": 290,
+      "D": 7,
+      "E": 7,
+      "F": -15,
+      "mode": "gen"
+     },
+     "eq": "x² + y² + 7x + 7y − 15 = 0",
+     "r": {
+      "items": [],
+      "info": "\n          <ol class=\"steps\">\n            <li>Group x with x and y with y, and move the constant over:<br><span class=\"m\">(x² + 7x) + (y² + 7y) = 15</span></li>\n            <li>Complete each square: add (half the coefficient)² to <b>both</b> sides: <span class=\"m\">7/2² = 49/4</span> and <span class=\"m\">7/2² = 49/4</span>.<br><span class=\"m\">(x² + 7x + 49/4) + (y² + 7y + 49/4) = 15 + 49/4 + 49/4</span></li>\n            <li>Each bracket is now a perfect square:<br><span class=\"m\">(x + 7/2)² + (y + 7/2)² = 79/2</span></li>\n          </ol>\n          <div class=\"answer\"><b>A circle</b>: center (−7/2, −7/2), radius √158/2 ≈ 6.28</div>\n          <p class=\"hint\">Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.</p>\n          <p class=\"hint\">Completing the square, step by step with tiles, is in the Algebra tab.</p>"
+     }
+    }
+   ]
+  },
   "circle-line": {
    "meta": {
     "id": "circle-line",
-    "group": "Quadratic & intersections",
+    "group": "Circles",
     "name": "Circle and line",
     "params": [
      {

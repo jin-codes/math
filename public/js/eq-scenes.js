@@ -419,7 +419,7 @@
 
   // ---------------------------------------------------------------- 원과 직선
   scenes.push({
-    id: 'circle-line', group: T('eq.quadratic-intersections', 'Quadratic & intersections'), name: T('eq.circle-and-line', 'Circle and line'),
+    id: 'circle-line', group: T('eq.circles', 'Circles'), name: T('eq.circle-and-line', 'Circle and line'),
     params: [
       { id: 'p', label: 'a', min: -6, max: 6, value: 1 }, { id: 'q', label: 'b', min: -6, max: 6, value: 1 }, { id: 'r', label: 'r', min: 1, max: 6, value: 3 },
       { id: 'm', label: 'm', min: -4, max: 4, value: 1 }, { id: 'n', label: 'n', min: -10, max: 10, value: -2 },
@@ -450,9 +450,127 @@
     },
   });
 
+  // ---------------------------------------------------------------- 원의 방정식: 피타고라스 + 완전제곱식
+  // √N / 2 꼴을 간단히: N = 4r² (정수)
+  function radius(r2) {
+    if (r2 <= EPS) return '0';
+    const N = Math.round(r2 * 4);
+    if (Math.abs(N - r2 * 4) > 1e-6) return approx(Math.sqrt(r2));
+    let k = 1, mm = N;
+    for (let f = 2; f * f <= mm; f++) while (mm % (f * f) === 0) { mm /= f * f; k *= f; }
+    let den = 2;
+    if (k % 2 === 0) { k /= 2; den = 1; }
+    const body = mm === 1 ? String(k) : `${k === 1 ? '' : k}√${mm}`;
+    return den === 1 ? body : mm === 1 ? `${k}/2` : `${body}/2`;
+  }
+  const isSq = (r2) => isInt(Math.sqrt(r2 * 4));
+
+  scenes.push({
+    id: 'circle-eq', group: T('eq.circles', 'Circles'), name: T('eq.circ.name', 'Equation of a circle'),
+    select: { id: 'mode', options: [['why', T('eq.circ.why', 'Why (Pythagoras)')], ['gen', T('eq.circ.gen', 'General → center & radius')]], value: 'why' },
+    params: [
+      { id: 'a', label: 'a', min: -5, max: 5, value: 1, show: (v) => v.mode === 'why' },
+      { id: 'b', label: 'b', min: -5, max: 5, value: -1, show: (v) => v.mode === 'why' },
+      { id: 'r', label: 'r', min: 1, max: 6, value: 3, show: (v) => v.mode === 'why' },
+      { id: 'th', label: 'θ', min: 0, max: 360, step: 5, value: 40, anim: 'sweep', show: (v) => v.mode === 'why' },
+      { id: 'D', label: 'D', min: -10, max: 10, value: -4, show: (v) => v.mode === 'gen' },
+      { id: 'E', label: 'E', min: -10, max: 10, value: 6, show: (v) => v.mode === 'gen' },
+      { id: 'F', label: 'F', min: -30, max: 30, value: -3, show: (v) => v.mode === 'gen' },
+    ],
+    equation: (v) => (v.mode === 'why'
+      ? `${sqv('x', v.a)} + ${sqv('y', v.b)} = ${frac(v.r * v.r)}`
+      : `${poly([[1, 'x²'], [1, 'y²'], [v.D, 'x'], [v.E, 'y'], [v.F, '']])} = 0`),
+    solve(v) {
+      if (v.mode === 'why') {
+        const { a, b, r } = v, t = (v.th * Math.PI) / 180;
+        const x = a + r * Math.cos(t), y = b + r * Math.sin(t), dx = x - a, dy = y - b;
+        const F0 = a * a + b * b - r * r;
+        const pa = (u) => (approx(u).startsWith('−') ? `(${approx(u)})` : approx(u)); // (−1.2)²
+        return {
+          items: [],
+          overlay: (g) => {
+            draw.circle(g, a, b, r, C.blue);
+            const ctx = g.ctx, seg = (x1, y1, x2, y2, col, w, dash) => {
+              const [p1, q1] = g.toPx(x1, y1), [p2, q2] = g.toPx(x2, y2);
+              ctx.save(); ctx.setLineDash(dash || []); ctx.strokeStyle = col; ctx.lineWidth = w;
+              ctx.beginPath(); ctx.moveTo(p1, q1); ctx.lineTo(p2, q2); ctx.stroke(); ctx.restore();
+            };
+            const tag = (x1, y1, text, col, ox, oy) => {
+              const [px, py] = g.toPx(x1, y1);
+              ctx.font = '600 13px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              const w = ctx.measureText(text).width + 8;
+              ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(px + ox - w / 2, py + oy - 9, w, 18);
+              ctx.fillStyle = col; ctx.fillText(text, px + ox, py + oy);
+            };
+            // 직각삼각형: 가로 x − a, 세로 y − b, 빗변 r
+            seg(a, b, x, b, C.orange, 2.5); seg(x, b, x, y, C.green, 2.5); seg(a, b, x, y, C.purple, 2.5);
+            const s = 10 / g.view.scale, sx = Math.sign(-dx) || 1, sy = Math.sign(dy) || 1; // 직각 표시
+            if (Math.abs(dx) > 2 * s && Math.abs(dy) > 2 * s) {
+              seg(x + sx * s, b, x + sx * s, b + sy * s, C.gray, 1.2); seg(x + sx * s, b + sy * s, x, b + sy * s, C.gray, 1.2);
+            }
+            if (Math.abs(dx) > 0.3) tag((a + x) / 2, b, `|x − a| = ${approx(Math.abs(dx))}`, C.orange, 0, dy >= 0 ? 16 : -16);
+            if (Math.abs(dy) > 0.3) tag(x, (b + y) / 2, `|y − b| = ${approx(Math.abs(dy))}`, C.green, dx >= 0 ? 62 : -62, 0);
+            tag((a + x) / 2, (b + y) / 2, `r = ${frac(r)}`, C.purple, dx * dy >= 0 ? -26 : 26, dx * dy >= 0 ? -14 : -14);
+            draw.point(g, a, b, C.blue); // 중심 글자는 삼각형 반대쪽에
+            const cl = T('eq.center', 'center ({0}, {1})', frac(a), frac(b));
+            ctx.font = '600 13px ui-sans-serif, system-ui, sans-serif';
+            const cw = ctx.measureText(cl).width / 2 + 14;
+            tag(a, b, cl, C.blue, dx >= 0 ? -cw : cw, dy >= 0 ? 14 : -14);
+            draw.point(g, x, y, C.purple, `P(${approx(x)}, ${approx(y)})`);
+          },
+          info: `
+            <ol class="steps">
+              <li>${T('eq.circ.w1', 'A circle is every point at distance {0} from the center ({1}, {2}).', m(`r = ${frac(r)}`), frac(a), frac(b))}</li>
+              <li>${T('eq.circ.w2', 'Take any point P(x, y) on it and drop a right triangle: horizontal leg {0}, vertical leg {1}, hypotenuse {2}.', `${sw(C.orange)}${m('x − a')}`, `${sw(C.green)}${m('y − b')}`, `${sw(C.purple)}${m('r')}`)}</li>
+              <li>${T('eq.circ.w3', 'Pythagoras: {0}. That is the whole equation.', m('(x − a)² + (y − b)² = r²'))}</li>
+            </ol>
+            <p>${m(`${pa(dx)}² + ${pa(dy)}² ≈ ${approx(dx * dx + dy * dy)} = ${frac(r)}²`)}</p>
+            <div class="answer">${m(`${sqv('x', a)} + ${sqv('y', b)} = ${frac(r * r)}`)}</div>
+            <p>${T('eq.circ.expand', 'Expanded (general form): {0}', m(`${poly([[1, 'x²'], [1, 'y²'], [-2 * a, 'x'], [-2 * b, 'y'], [F0, '']])} = 0`))}</p>
+            <p class="hint">${T('eq.circ.anim', 'Press ▶ next to θ: P goes around, the legs change, but the sum of their squares stays r².')}</p>`,
+        };
+      }
+      // 일반형 → 표준형
+      const { D, E, F } = v, a = -D / 2, b = -E / 2, hx = (D / 2) ** 2, hy = (E / 2) ** 2, r2 = hx + hy - F;
+      const half = (c) => (c < 0 ? `(${frac(c)})` : frac(c));
+      const grp = (c, w) => (c === 0 ? `${w}²` : `(${poly([[1, `${w}²`], [c, w]])})`);
+      const grpSq = (c, w) => (c === 0 ? `${w}²` : `(${poly([[1, `${w}²`], [c, w]])} + ${frac((c / 2) ** 2)})`);
+      const rs = radius(r2);
+      const verdict = r2 > EPS
+        ? T('eq.circ.ok', '<b>A circle</b>: center ({0}, {1}), radius {2}', frac(a), frac(b), isSq(r2) ? rs : `${rs} ≈ ${approx(Math.sqrt(r2))}`)
+        : Math.abs(r2) < EPS
+          ? T('eq.circ.point', '<b>Just one point</b> ({0}, {1}): r² = 0, so only the center itself works.', frac(a), frac(b))
+          : T('eq.circ.none', '<b>No graph at all</b>: r² = {0} < 0, but a sum of two squares can never be negative.', frac(r2));
+      return {
+        items: [],
+        overlay: (g) => {
+          if (r2 > EPS) {
+            const r = Math.sqrt(r2);
+            draw.circle(g, a, b, r, C.blue);
+            draw.dashed(g, a, b, a + r, b, C.purple);
+            draw.point(g, a + r, b, C.purple, `r = ${rs}`);
+          }
+          if (r2 > -EPS) draw.point(g, a, b, r2 > EPS ? C.blue : C.red, T('eq.center', 'center ({0}, {1})', frac(a), frac(b)));
+        },
+        info: `
+          <ol class="steps">
+            <li>${T('eq.circ.g1', 'Group x with x and y with y, and move the constant over:')}<br>${m(`${grp(D, 'x')} + ${grp(E, 'y')} = ${frac(-F)}`)}</li>
+            <li>${T('eq.circ.g2', 'Complete each square: add (half the coefficient)² to <b>both</b> sides: {0} and {1}.', m(`${half(D / 2)}² = ${frac(hx)}`), m(`${half(E / 2)}² = ${frac(hy)}`))}<br>${m(`${grpSq(D, 'x')} + ${grpSq(E, 'y')} = ${frac(-F)} + ${frac(hx)} + ${frac(hy)}`)}</li>
+            <li>${T('eq.circ.g3', 'Each bracket is now a perfect square:')}<br>${m(`${sqv('x', a)} + ${sqv('y', b)} = ${frac(r2)}`)}</li>
+          </ol>
+          <div class="answer">${verdict}</div>
+          <p class="hint">${T('eq.circ.shortcut', 'Shortcut: center = (−D/2, −E/2), and r² = (D/2)² + (E/2)² − F. Try making F bigger until the circle shrinks to a point and disappears.')}</p>
+          <p class="hint">${T('eq.circ.algLink', 'Completing the square, step by step with tiles, is in the Algebra tab.')}</p>`,
+      };
+    },
+  });
+
   // 부등식을 연립방정식 다음으로 (일차 → 부등식 → 이차 순서)
   const ineq = scenes.findIndex((s) => s.id === 'inequality');
   scenes.splice(2, 0, scenes.splice(ineq, 1)[0]);
+  // 원: 원의 방정식 → 원과 직선
+  const ce = scenes.findIndex((s) => s.id === 'circle-eq');
+  scenes.splice(scenes.findIndex((s) => s.id === 'circle-line'), 0, scenes.splice(ce, 1)[0]);
   window.EQ_SCENES = scenes;
   window.EqUtil = { frac, poly, quadRoots, solveIneq, draw };
 })();

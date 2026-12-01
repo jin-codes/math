@@ -12,6 +12,7 @@
     'parabola-line': 'y = ax² + bx + c,  y = mx + n',
     inequality: T('form.ineq', 'ax² + bx + c (sign) 0'),
     'circle-line': '(x − a)² + (y − b)² = r²,  y = mx + n',
+    'circle-eq': '(x − a)² + (y − b)² = r²  ⇔  x² + y² + Dx + Ey + F = 0',
   };
   let scene = null, vals = {};
 
