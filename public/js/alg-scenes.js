@@ -796,5 +796,174 @@
     },
   });
 
+  // ---------------------------------------------------------------- 지수 법칙: 같은 수를 몇 번 곱했는지 세기
+  const SUPD = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
+  const sup = (e) => String(e).split('').map((c) => SUPD[c]).join('');
+  const pw = (a, e) => `${a}${sup(e)}`; // 2³
+  const pval = (a, e) => (e >= 0 ? num(Math.pow(a, e)) : `1/${num(Math.pow(a, -e))}`); // 8, 1/8
+
+  // 인수 상자 한 줄: a × a × … (상자 하나 = 곱하는 a 하나)
+  function factorRow(ctx, x, y, count, k, col, a, o = {}) {
+    for (let i = 0; i < count; i++) {
+      const bx = x + i * (k + 4);
+      tileRect(ctx, bx, y, k, k, col, String(a), { alpha: o.faded ? 0.08 : 0.24, dash: o.faded ? [3, 3] : null });
+      if (o.faded) { // 약분: 빗금 하나
+        ctx.strokeStyle = '#8a90a0'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(bx + 4, y + k - 4); ctx.lineTo(bx + k - 4, y + 4); ctx.stroke();
+      }
+    }
+    return count * (k + 4) - 4;
+  }
+  // 가로 괄호: 아래(dir 1) 또는 위(dir −1)에 글자
+  function bracket(ctx, x1, x2, y, dir, text, col) {
+    ctx.strokeStyle = col; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x1, y - 6 * dir); ctx.lineTo(x1, y); ctx.lineTo(x2, y); ctx.lineTo(x2, y - 6 * dir); ctx.stroke();
+    ctx.fillStyle = col; ctx.font = '600 13px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.textBaseline = dir > 0 ? 'top' : 'bottom';
+    ctx.fillText(text, (x1 + x2) / 2, y + 6 * dir);
+  }
+  function bigText(ctx, s, x, y, align = 'center') {
+    ctx.fillStyle = C.ink; ctx.font = '600 22px ui-sans-serif, system-ui, sans-serif';
+    ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+  }
+
+  scenes.push({
+    id: 'exp-laws', group: T('alg.g.explog', 'Exponents & logs'), name: T('alg.exp.name', 'Exponent laws (count the factors)'),
+    select: { id: 'law', options: [
+      ['mul', T('alg.exp.mul', 'Multiply')], ['div', T('alg.exp.div', 'Divide')],
+      ['pow', T('alg.exp.pow', 'Power')], ['zero', T('alg.exp.zero', '0 & negative')],
+    ], value: 'mul' },
+    params: [
+      { id: 'a', label: 'a', min: 2, max: 5, value: 2 },
+      { id: 'm', label: 'm', min: 1, max: 6, value: 3, show: (v) => v.law === 'mul' },
+      { id: 'n', label: 'n', min: 1, max: 6, value: 2, show: (v) => v.law === 'mul' },
+      { id: 'p', label: 'm', min: 0, max: 6, value: 5, show: (v) => v.law === 'div' },
+      { id: 'q', label: 'n', min: 0, max: 6, value: 2, show: (v) => v.law === 'div' },
+      { id: 'r', label: 'm', min: 1, max: 4, value: 3, show: (v) => v.law === 'pow' },
+      { id: 's', label: 'n', min: 1, max: 4, value: 2, show: (v) => v.law === 'pow' },
+      { id: 'k', label: 'k', min: -3, max: 3, value: 0, show: (v) => v.law === 'zero' },
+    ],
+    equation: (v) => ({ mul: 'a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>', div: 'a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>', pow: '(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>', zero: 'a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>' }[v.law]),
+    draw(ctx, w, h, v) {
+      const a = v.a;
+      if (v.law === 'mul') {
+        const { m: M, n: N } = v, tot = M + N;
+        const k = Math.min(58, (w - 80 - 24) / tot - 4);
+        const W = tot * (k + 4) - 4 + 24, x0 = (w - W) / 2, y = h / 2 - k / 2;
+        const w1 = factorRow(ctx, x0, y, M, k, C.x2, a);
+        const x2 = x0 + w1 + 4 + 24;
+        bigText(ctx, '·', x0 + w1 + 14, y + k / 2);
+        const w2 = factorRow(ctx, x2, y, N, k, C.x, a);
+        bracket(ctx, x0, x0 + w1, y + k + 12, 1, T('alg.exp.nf', '{0} factors', M) + ` = ${pw(a, M)}`, C.x2);
+        bracket(ctx, x2, x2 + w2, y + k + 12, 1, T('alg.exp.nf', '{0} factors', N) + ` = ${pw(a, N)}`, C.x);
+        bracket(ctx, x0, x2 + w2, y - 14, -1, T('alg.exp.nf', '{0} factors', `${M} + ${N} = ${tot}`), C.ink);
+        return `
+          <div class="big">${m(`${pw(a, M)} · ${pw(a, N)} = ${pw(a, tot)}`)}</div>
+          <ul>
+            <li>${T('alg.exp.mulIdea', '{0} means {1} multiplied together. Each box on the canvas is one factor {2}.', m(pw(a, M)), T('alg.exp.copies', '{0} copies of {1}', M, a), m(a))}</li>
+            <li>${T('alg.exp.mulJoin', 'Multiplying just puts the two rows side by side, so the factors add up: {0} + {1} = {2}.', M, N, tot)}</li>
+          </ul>
+          <div class="answer">${m(`${pw(a, M)} · ${pw(a, N)} = ${pval(a, M)} × ${pval(a, N)} = ${pval(a, tot)} = ${pw(a, tot)}`)}</div>
+          <p class="hint">${T('alg.exp.mulWarn', 'The exponents add only when the base is the same. {0} cannot be combined this way.', m('2³ · 3²'))}</p>`;
+      }
+      if (v.law === 'div') {
+        const { p: M, q: N } = v, c = Math.min(M, N), e = M - N, cols = Math.max(M, N, 1);
+        const k = Math.min(58, (w * 0.62 - 40) / cols - 4);
+        const W = cols * (k + 4) - 4, x0 = Math.max(30, w * 0.36 - W / 2), mid = h / 2;
+        const yTop = mid - 14 - k, yBot = mid + 14;
+        // 분자·분모: 위아래로 짝지은 a는 약분
+        const row = (count, y) => {
+          if (!count) { bigText(ctx, '1', x0 + W / 2, y + k / 2); return; }
+          factorRow(ctx, x0, y, c, k, C.gray, a, { faded: true });
+          factorRow(ctx, x0 + c * (k + 4), y, count - c, k, count === M ? C.x2 : C.x, a);
+        };
+        row(M, yTop); row(N, yBot);
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0 - 10, mid); ctx.lineTo(x0 + W + 10, mid); ctx.stroke();
+        const res = e > 0 ? `= ${pw(a, e)}` : e === 0 ? '= 1' : `= 1/${pw(a, -e)}`;
+        bigText(ctx, res, x0 + W + 30, mid, 'left');
+        if (c) bracket(ctx, x0, x0 + c * (k + 4) - 4, yTop - 12, -1, T('alg.exp.cancel', '{0} pairs cancel', c), C.gray);
+        const why = e > 0
+          ? T('alg.exp.divLeftTop', '{0} factors are left on top, so the answer is {1}.', e, m(pw(a, e)))
+          : e === 0
+            ? T('alg.exp.divAll', 'Everything cancels and 1 is left. The rule gives {0}, so {1} must mean 1.', m(`${pw(a, M)} ÷ ${pw(a, N)} = ${a}${sup(0)}`), m(`${a}⁰`))
+            : T('alg.exp.divLeftBot', '{0} factors are left on the bottom: {1}. The rule gives {2}, so a negative exponent means "1 over".', -e, m(`1/${pw(a, -e)}`), m(pw(a, e)));
+        return `
+          <div class="big">${m(`${pw(a, M)} ÷ ${pw(a, N)} = ${pw(a, e)}`)}</div>
+          <ul>
+            <li>${T('alg.exp.divIdea', 'Write the division as a fraction: {0} factors on top, {1} on the bottom.', M, N)}</li>
+            <li>${T('alg.exp.divCancel', 'Each a on top cancels one a on the bottom ({0} ÷ {0} = 1). {1} pairs disappear, so the exponents subtract.', a, c)}</li>
+            <li>${why}</li>
+          </ul>
+          <div class="answer">${m(`${pval(a, M)} ÷ ${pval(a, N)} = ${pval(a, e)}`)}</div>`;
+      }
+      if (v.law === 'pow') {
+        const { r: M, s: N } = v;
+        const k = Math.min(52, (w - 220) / M - 4, (h - 140) / N - 8);
+        const W = M * (k + 4) - 4, x0 = (w - W) / 2 + 20, H = N * (k + 8) - 8, y0 = (h - H) / 2;
+        for (let i = 0; i < N; i++) {
+          const y = y0 + i * (k + 8), col = i % 2 ? C.x : C.x2;
+          factorRow(ctx, x0, y, M, k, col, a);
+          ctx.fillStyle = col; ctx.font = '600 15px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+          ctx.fillText(`(${pw(a, M)})`, x0 - 12, y + k / 2);
+        }
+        // 오른쪽 세로 괄호: n묶음
+        const bx = x0 + W + 12;
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(bx - 6, y0); ctx.lineTo(bx, y0); ctx.lineTo(bx, y0 + H); ctx.lineTo(bx - 6, y0 + H); ctx.stroke();
+        ctx.fillStyle = C.ink; ctx.font = '600 13px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(T('alg.exp.groups', '{0} groups', N), bx + 8, y0 + H / 2);
+        bracket(ctx, x0, x0 + W, y0 + H + 12, 1, T('alg.exp.nf', '{0} factors', `${N} × ${M} = ${N * M}`), C.ink);
+        return `
+          <div class="big">${m(`(${pw(a, M)})${sup(N)} = ${pw(a, M * N)}`)}</div>
+          <ul>
+            <li>${T('alg.exp.powIdea', '{0} means {1} multiplied together {2} times. Each row on the canvas is one {1}.', m(`(${pw(a, M)})${sup(N)}`), m(pw(a, M)), N)}</li>
+            <li>${T('alg.exp.powGrid', 'The boxes form a {0} × {1} rectangle, so there are {2} factors: the exponents multiply.', N, M, N * M)}</li>
+          </ul>
+          <div class="answer">${m(`(${pw(a, M)})${sup(N)} = ${pval(a, M)}${sup(N)} = ${pval(a, M * N)} = ${pw(a, M * N)}`)}</div>
+          <p class="hint">${T('alg.exp.powWarn', 'Compare: {0} adds exponents (one row after another), {1} multiplies them (rows stacked n times).', m('aᵐ · aⁿ'), m('(aᵐ)ⁿ'))}</p>`;
+      }
+      // zero: 오른쪽에서 왼쪽으로 한 칸 갈 때마다 ÷a
+      const E = [-3, -2, -1, 0, 1, 2, 3], top = Math.pow(a, 3);
+      const pad = { l: 40, r: 40, t: 90, b: 70 };
+      const slot = (w - pad.l - pad.r) / E.length, bw = Math.min(slot * 0.55, 54);
+      const base = h - pad.b, H = base - pad.t;
+      const Xc = (i) => pad.l + slot * (i + 0.5);
+      ctx.strokeStyle = '#4b5263'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(pad.l - 10, base); ctx.lineTo(w - pad.r + 10, base); ctx.stroke();
+      E.forEach((e, i) => {
+        const val = Math.pow(a, e), bh = Math.max(2, (val / top) * H), on = e === v.k;
+        const col = e > 0 ? C.x2 : e === 0 ? C.one : C.x;
+        ctx.fillStyle = col; ctx.globalAlpha = on ? 0.45 : 0.22; ctx.fillRect(Xc(i) - bw / 2, base - bh, bw, bh); ctx.globalAlpha = 1;
+        ctx.strokeStyle = on ? C.ink : col; ctx.lineWidth = on ? 2.5 : 1.5; ctx.strokeRect(Xc(i) - bw / 2, base - bh, bw, bh);
+        ctx.fillStyle = col; ctx.font = `600 ${on ? 15 : 13}px ui-sans-serif, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.fillText(pval(a, e), Xc(i), base - bh - 6);
+        ctx.fillStyle = on ? C.ink : '#6b7180'; ctx.textBaseline = 'top';
+        ctx.fillText(pw(a, e), Xc(i), base + 8);
+      });
+      ctx.font = '600 11px ui-sans-serif, system-ui, sans-serif'; ctx.fillStyle = '#8e4ec6'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (let i = 0; i + 1 < E.length; i++) ctx.fillText(`← ÷${a}`, (Xc(i) + Xc(i + 1)) / 2, pad.t - 40);
+      const k = v.k;
+      const now = k > 0
+        ? T('alg.exp.zPos', '{0}: {1} factors of {2}.', m(`${pw(a, k)} = ${pval(a, k)}`), k, a)
+        : k === 0
+          ? T('alg.exp.zZero', '{0}: one step left of {1}, so {2}. No factors at all leaves 1, not 0.', m(`${a}⁰ = 1`), m(`${a}¹ = ${a}`), m(`${a} ÷ ${a} = 1`))
+          : T('alg.exp.zNeg', '{0}: keep dividing by {1} past 1, and you get fractions.', m(`${pw(a, k)} = ${pval(a, k)}`), a);
+      return `
+        <div class="big">${m(`${pw(a, k)} = ${pval(a, k)}`)}</div>
+        <ul>
+          <li>${T('alg.exp.zIdea', 'Read the bars from right to left: lowering the exponent by 1 always divides by {0}.', a)}</li>
+          <li>${now}</li>
+          <li>${T('alg.exp.zRule', 'Keep the pattern going and the definitions are forced: {0} and {1}. That is also why {2} works when n > m.', m('a⁰ = 1'), m('a⁻ⁿ = 1/aⁿ'), m('aᵐ ÷ aⁿ = aᵐ⁻ⁿ'))}</li>
+        </ul>
+        <p class="hint">${T('alg.exp.zDrag', 'Change the exponent slider to highlight a bar.')}</p>`;
+    },
+  });
+
+  // 설명 칸에서는 ⁻³ 같은 위첨자 글자가 띄엄띄엄 보여서 <sup>로 바꿔요 (캔버스는 그대로)
+  {
+    const SUPR = Object.fromEntries(Object.entries(SUPD).map(([d, s]) => [s, d === '-' ? '−' : d]));
+    const ex = scenes[scenes.length - 1], raw = ex.draw;
+    ex.draw = (...args) => raw.apply(ex, args).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (r) => `<sup>${[...r].map((c) => SUPR[c]).join('')}</sup>`);
+  }
+
   window.ALG_SCENES = scenes;
 })();

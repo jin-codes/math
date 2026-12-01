@@ -14405,6 +14405,1955 @@
      "r": "\n        <ol class=\"steps\"><li>Stack each term as a column of unit squares. The blue stairs are the sum we want: <span class=\"m\">S = 4 + 6</span>.</li><li>Put the same stairs on top, upside down (orange). Every column now has the same height <span class=\"m\">a₁ + aₙ = 10</span>, so together they make a rectangle.\n          <br><span class=\"m\">S = 4 + 6</span><br><span class=\"m\">S = 6 + 4</span><br><span class=\"m\">2S = 10 + 10 = 2 × 10</span></li><li class=\"now\">The rectangle is two copies of the sum, so take half.</li></ol>\n        <div class=\"answer\"><span class=\"m\">S = n(a₁ + aₙ) / 2 = 2 × 10 / 2 = 10</span></div>\n        <p class=\"hint\">The same trick gives 1 + 2 + … + 100 = 100 × 101 / 2 = 5050.</p>"
     }
    ]
+  },
+  "exp-laws": {
+   "meta": {
+    "id": "exp-laws",
+    "group": "Exponents & logs",
+    "name": "Exponent laws (count the factors)",
+    "select": {
+     "id": "law",
+     "options": [
+      [
+       "mul",
+       "Multiply"
+      ],
+      [
+       "div",
+       "Divide"
+      ],
+      [
+       "pow",
+       "Power"
+      ],
+      [
+       "zero",
+       "0 & negative"
+      ]
+     ],
+     "value": "mul"
+    },
+    "params": [
+     {
+      "id": "a",
+      "label": "a",
+      "min": 2,
+      "max": 5,
+      "value": 2
+     },
+     {
+      "id": "m",
+      "label": "m",
+      "min": 1,
+      "max": 6,
+      "value": 3
+     },
+     {
+      "id": "n",
+      "label": "n",
+      "min": 1,
+      "max": 6,
+      "value": 2
+     },
+     {
+      "id": "p",
+      "label": "m",
+      "min": 0,
+      "max": 6,
+      "value": 5
+     },
+     {
+      "id": "q",
+      "label": "n",
+      "min": 0,
+      "max": 6,
+      "value": 2
+     },
+     {
+      "id": "r",
+      "label": "m",
+      "min": 1,
+      "max": 4,
+      "value": 3
+     },
+     {
+      "id": "s",
+      "label": "n",
+      "min": 1,
+      "max": 4,
+      "value": 2
+     },
+     {
+      "id": "k",
+      "label": "k",
+      "min": -3,
+      "max": 3,
+      "value": 0
+     }
+    ]
+   },
+   "runs": [
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>3</sup> · 2<sup>2</sup> = 2<sup>5</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>3</sup></span> means 3 copies of 2 multiplied together. Each box on the canvas is one factor <span class=\"m\">2</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 3 + 2 = 5.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>3</sup> · 2<sup>2</sup> = 8 × 4 = 32 = 2<sup>5</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>5</sup> ÷ 2<sup>2</sup> = 2<sup>3</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 5 factors on top, 2 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (2 ÷ 2 = 1). 2 pairs disappear, so the exponents subtract.</li>\n            <li>3 factors are left on top, so the answer is <span class=\"m\">2<sup>3</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">32 ÷ 4 = 8</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>3</sup>)<sup>2</sup> = 2<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>3</sup>)<sup>2</sup></span> means <span class=\"m\">2<sup>3</sup></span> multiplied together 2 times. Each row on the canvas is one <span class=\"m\">2<sup>3</sup></span>.</li>\n            <li>The boxes form a 2 × 3 rectangle, so there are 6 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>3</sup>)<sup>2</sup> = 8<sup>2</sup> = 64 = 2<sup>6</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 2.</li>\n          <li><span class=\"m\">2<sup>0</sup> = 1</span>: one step left of <span class=\"m\">2<sup>1</sup> = 2</span>, so <span class=\"m\">2 ÷ 2 = 1</span>. No factors at all leaves 1, not 0.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 0,
+      "r": 1,
+      "s": 1,
+      "k": -3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>1</sup> · 2<sup>1</sup> = 2<sup>2</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>1</sup></span> means 1 copies of 2 multiplied together. Each box on the canvas is one factor <span class=\"m\">2</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 1 + 1 = 2.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>1</sup> · 2<sup>1</sup> = 2 × 2 = 4 = 2<sup>2</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 0,
+      "r": 1,
+      "s": 1,
+      "k": -3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>0</sup> ÷ 2<sup>0</sup> = 2<sup>0</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 0 factors on top, 0 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (2 ÷ 2 = 1). 0 pairs disappear, so the exponents subtract.</li>\n            <li>Everything cancels and 1 is left. The rule gives <span class=\"m\">2<sup>0</sup> ÷ 2<sup>0</sup> = 2<sup>0</sup></span>, so <span class=\"m\">2<sup>0</sup></span> must mean 1.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 ÷ 1 = 1</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 0,
+      "r": 1,
+      "s": 1,
+      "k": -3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>1</sup>)<sup>1</sup> = 2<sup>1</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>1</sup>)<sup>1</sup></span> means <span class=\"m\">2<sup>1</sup></span> multiplied together 1 times. Each row on the canvas is one <span class=\"m\">2<sup>1</sup></span>.</li>\n            <li>The boxes form a 1 × 1 rectangle, so there are 1 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>1</sup>)<sup>1</sup> = 2<sup>1</sup> = 2 = 2<sup>1</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 0,
+      "r": 1,
+      "s": 1,
+      "k": -3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>−3</sup> = 1/8</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 2.</li>\n          <li><span class=\"m\">2<sup>−3</sup> = 1/8</span>: keep dividing by 2 past 1, and you get fractions.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 6,
+      "p": 6,
+      "q": 6,
+      "r": 4,
+      "s": 4,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>6</sup> · 5<sup>6</sup> = 5<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>6</sup></span> means 6 copies of 5 multiplied together. Each box on the canvas is one factor <span class=\"m\">5</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 6 + 6 = 12.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>6</sup> · 5<sup>6</sup> = 15625 × 15625 = 2.44e+8 = 5<sup>12</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 6,
+      "p": 6,
+      "q": 6,
+      "r": 4,
+      "s": 4,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>6</sup> ÷ 5<sup>6</sup> = 5<sup>0</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 6 factors on top, 6 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (5 ÷ 5 = 1). 6 pairs disappear, so the exponents subtract.</li>\n            <li>Everything cancels and 1 is left. The rule gives <span class=\"m\">5<sup>6</sup> ÷ 5<sup>6</sup> = 5<sup>0</sup></span>, so <span class=\"m\">5<sup>0</sup></span> must mean 1.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">15625 ÷ 15625 = 1</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 6,
+      "p": 6,
+      "q": 6,
+      "r": 4,
+      "s": 4,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>4</sup>)<sup>4</sup> = 5<sup>16</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>4</sup>)<sup>4</sup></span> means <span class=\"m\">5<sup>4</sup></span> multiplied together 4 times. Each row on the canvas is one <span class=\"m\">5<sup>4</sup></span>.</li>\n            <li>The boxes form a 4 × 4 rectangle, so there are 16 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>4</sup>)<sup>4</sup> = 625<sup>4</sup> = 1.53e+11 = 5<sup>16</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 6,
+      "p": 6,
+      "q": 6,
+      "r": 4,
+      "s": 4,
+      "k": 3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>3</sup> = 125</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 5.</li>\n          <li><span class=\"m\">5<sup>3</sup> = 125</span>: 3 factors of 5.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>3</sup> · 2<sup>2</sup> = 2<sup>5</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>3</sup></span> means 3 copies of 2 multiplied together. Each box on the canvas is one factor <span class=\"m\">2</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 3 + 2 = 5.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>3</sup> · 2<sup>2</sup> = 8 × 4 = 32 = 2<sup>5</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>5</sup> ÷ 2<sup>2</sup> = 2<sup>3</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 5 factors on top, 2 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (2 ÷ 2 = 1). 2 pairs disappear, so the exponents subtract.</li>\n            <li>3 factors are left on top, so the answer is <span class=\"m\">2<sup>3</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">32 ÷ 4 = 8</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>3</sup>)<sup>2</sup> = 2<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>3</sup>)<sup>2</sup></span> means <span class=\"m\">2<sup>3</sup></span> multiplied together 2 times. Each row on the canvas is one <span class=\"m\">2<sup>3</sup></span>.</li>\n            <li>The boxes form a 2 × 3 rectangle, so there are 6 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>3</sup>)<sup>2</sup> = 8<sup>2</sup> = 64 = 2<sup>6</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 2.</li>\n          <li><span class=\"m\">2<sup>0</sup> = 1</span>: one step left of <span class=\"m\">2<sup>1</sup> = 2</span>, so <span class=\"m\">2 ÷ 2 = 1</span>. No factors at all leaves 1, not 0.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 3,
+      "p": 3,
+      "q": 1,
+      "r": 1,
+      "s": 1,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>1</sup> · 2<sup>3</sup> = 2<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>1</sup></span> means 1 copies of 2 multiplied together. Each box on the canvas is one factor <span class=\"m\">2</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 1 + 3 = 4.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>1</sup> · 2<sup>3</sup> = 2 × 8 = 16 = 2<sup>4</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 3,
+      "p": 3,
+      "q": 1,
+      "r": 1,
+      "s": 1,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>3</sup> ÷ 2<sup>1</sup> = 2<sup>2</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 3 factors on top, 1 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (2 ÷ 2 = 1). 1 pairs disappear, so the exponents subtract.</li>\n            <li>2 factors are left on top, so the answer is <span class=\"m\">2<sup>2</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">8 ÷ 2 = 4</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 3,
+      "p": 3,
+      "q": 1,
+      "r": 1,
+      "s": 1,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>1</sup>)<sup>1</sup> = 2<sup>1</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>1</sup>)<sup>1</sup></span> means <span class=\"m\">2<sup>1</sup></span> multiplied together 1 times. Each row on the canvas is one <span class=\"m\">2<sup>1</sup></span>.</li>\n            <li>The boxes form a 1 × 1 rectangle, so there are 1 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>1</sup>)<sup>1</sup> = 2<sup>1</sup> = 2 = 2<sup>1</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 3,
+      "p": 3,
+      "q": 1,
+      "r": 1,
+      "s": 1,
+      "k": 1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>1</sup> = 2</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 2.</li>\n          <li><span class=\"m\">2<sup>1</sup> = 2</span>: 1 factors of 2.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 5,
+      "p": 6,
+      "q": 0,
+      "r": 4,
+      "s": 1,
+      "k": -2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>3</sup> · 4<sup>5</sup> = 4<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">4<sup>3</sup></span> means 3 copies of 4 multiplied together. Each box on the canvas is one factor <span class=\"m\">4</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 3 + 5 = 8.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4<sup>3</sup> · 4<sup>5</sup> = 64 × 1024 = 65536 = 4<sup>8</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 5,
+      "p": 6,
+      "q": 0,
+      "r": 4,
+      "s": 1,
+      "k": -2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>6</sup> ÷ 4<sup>0</sup> = 4<sup>6</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 6 factors on top, 0 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (4 ÷ 4 = 1). 0 pairs disappear, so the exponents subtract.</li>\n            <li>6 factors are left on top, so the answer is <span class=\"m\">4<sup>6</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4096 ÷ 1 = 4096</span></div>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 5,
+      "p": 6,
+      "q": 0,
+      "r": 4,
+      "s": 1,
+      "k": -2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(4<sup>4</sup>)<sup>1</sup> = 4<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(4<sup>4</sup>)<sup>1</sup></span> means <span class=\"m\">4<sup>4</sup></span> multiplied together 1 times. Each row on the canvas is one <span class=\"m\">4<sup>4</sup></span>.</li>\n            <li>The boxes form a 1 × 4 rectangle, so there are 4 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(4<sup>4</sup>)<sup>1</sup> = 256<sup>1</sup> = 256 = 4<sup>4</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 5,
+      "p": 6,
+      "q": 0,
+      "r": 4,
+      "s": 1,
+      "k": -2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">4<sup>−2</sup> = 1/16</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 4.</li>\n          <li><span class=\"m\">4<sup>−2</sup> = 1/16</span>: keep dividing by 4 past 1, and you get fractions.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 2,
+      "n": 5,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 3,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>2</sup> · 3<sup>5</sup> = 3<sup>7</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>2</sup></span> means 2 copies of 3 multiplied together. Each box on the canvas is one factor <span class=\"m\">3</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 2 + 5 = 7.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>2</sup> · 3<sup>5</sup> = 9 × 243 = 2187 = 3<sup>7</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 2,
+      "n": 5,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 3,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>3</sup> ÷ 3<sup>4</sup> = 3<sup>−1</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 3 factors on top, 4 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (3 ÷ 3 = 1). 3 pairs disappear, so the exponents subtract.</li>\n            <li>1 factors are left on the bottom: <span class=\"m\">1/3<sup>1</sup></span>. The rule gives <span class=\"m\">3<sup>−1</sup></span>, so a negative exponent means \"1 over\".</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">27 ÷ 81 = 1/3</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 2,
+      "n": 5,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 3,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>4</sup>)<sup>3</sup> = 3<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>4</sup>)<sup>3</sup></span> means <span class=\"m\">3<sup>4</sup></span> multiplied together 3 times. Each row on the canvas is one <span class=\"m\">3<sup>4</sup></span>.</li>\n            <li>The boxes form a 3 × 4 rectangle, so there are 12 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>4</sup>)<sup>3</sup> = 81<sup>3</sup> = 5.31e+5 = 3<sup>12</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 2,
+      "n": 5,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 3,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>−1</sup> = 1/3</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 3.</li>\n          <li><span class=\"m\">3<sup>−1</sup> = 1/3</span>: keep dividing by 3 past 1, and you get fractions.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 3,
+      "r": 1,
+      "s": 4,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>1</sup> · 3<sup>1</sup> = 3<sup>2</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>1</sup></span> means 1 copies of 3 multiplied together. Each box on the canvas is one factor <span class=\"m\">3</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 1 + 1 = 2.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>1</sup> · 3<sup>1</sup> = 3 × 3 = 9 = 3<sup>2</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 3,
+      "r": 1,
+      "s": 4,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>0</sup> ÷ 3<sup>3</sup> = 3<sup>−3</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 0 factors on top, 3 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (3 ÷ 3 = 1). 0 pairs disappear, so the exponents subtract.</li>\n            <li>3 factors are left on the bottom: <span class=\"m\">1/3<sup>3</sup></span>. The rule gives <span class=\"m\">3<sup>−3</sup></span>, so a negative exponent means \"1 over\".</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 ÷ 27 = 1/27</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 3,
+      "r": 1,
+      "s": 4,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>1</sup>)<sup>4</sup> = 3<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>1</sup>)<sup>4</sup></span> means <span class=\"m\">3<sup>1</sup></span> multiplied together 4 times. Each row on the canvas is one <span class=\"m\">3<sup>1</sup></span>.</li>\n            <li>The boxes form a 4 × 1 rectangle, so there are 4 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>1</sup>)<sup>4</sup> = 3<sup>4</sup> = 81 = 3<sup>4</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 3,
+      "r": 1,
+      "s": 4,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 3.</li>\n          <li><span class=\"m\">3<sup>0</sup> = 1</span>: one step left of <span class=\"m\">3<sup>1</sup> = 3</span>, so <span class=\"m\">3 ÷ 3 = 1</span>. No factors at all leaves 1, not 0.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 6,
+      "p": 3,
+      "q": 3,
+      "r": 2,
+      "s": 4,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>1</sup> · 2<sup>6</sup> = 2<sup>7</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>1</sup></span> means 1 copies of 2 multiplied together. Each box on the canvas is one factor <span class=\"m\">2</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 1 + 6 = 7.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>1</sup> · 2<sup>6</sup> = 2 × 64 = 128 = 2<sup>7</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 6,
+      "p": 3,
+      "q": 3,
+      "r": 2,
+      "s": 4,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>3</sup> ÷ 2<sup>3</sup> = 2<sup>0</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 3 factors on top, 3 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (2 ÷ 2 = 1). 3 pairs disappear, so the exponents subtract.</li>\n            <li>Everything cancels and 1 is left. The rule gives <span class=\"m\">2<sup>3</sup> ÷ 2<sup>3</sup> = 2<sup>0</sup></span>, so <span class=\"m\">2<sup>0</sup></span> must mean 1.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">8 ÷ 8 = 1</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 6,
+      "p": 3,
+      "q": 3,
+      "r": 2,
+      "s": 4,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>2</sup>)<sup>4</sup> = 2<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>2</sup>)<sup>4</sup></span> means <span class=\"m\">2<sup>2</sup></span> multiplied together 4 times. Each row on the canvas is one <span class=\"m\">2<sup>2</sup></span>.</li>\n            <li>The boxes form a 4 × 2 rectangle, so there are 8 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>2</sup>)<sup>4</sup> = 4<sup>4</sup> = 256 = 2<sup>8</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 6,
+      "p": 3,
+      "q": 3,
+      "r": 2,
+      "s": 4,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>−1</sup> = 1/2</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 2.</li>\n          <li><span class=\"m\">2<sup>−1</sup> = 1/2</span>: keep dividing by 2 past 1, and you get fractions.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 4,
+      "n": 4,
+      "p": 2,
+      "q": 6,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>4</sup> · 4<sup>4</sup> = 4<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">4<sup>4</sup></span> means 4 copies of 4 multiplied together. Each box on the canvas is one factor <span class=\"m\">4</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 4 + 4 = 8.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4<sup>4</sup> · 4<sup>4</sup> = 256 × 256 = 65536 = 4<sup>8</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 4,
+      "n": 4,
+      "p": 2,
+      "q": 6,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>2</sup> ÷ 4<sup>6</sup> = 4<sup>−4</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 2 factors on top, 6 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (4 ÷ 4 = 1). 2 pairs disappear, so the exponents subtract.</li>\n            <li>4 factors are left on the bottom: <span class=\"m\">1/4<sup>4</sup></span>. The rule gives <span class=\"m\">4<sup>−4</sup></span>, so a negative exponent means \"1 over\".</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">16 ÷ 4096 = 1/256</span></div>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 4,
+      "n": 4,
+      "p": 2,
+      "q": 6,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(4<sup>3</sup>)<sup>3</sup> = 4<sup>9</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(4<sup>3</sup>)<sup>3</sup></span> means <span class=\"m\">4<sup>3</sup></span> multiplied together 3 times. Each row on the canvas is one <span class=\"m\">4<sup>3</sup></span>.</li>\n            <li>The boxes form a 3 × 3 rectangle, so there are 9 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(4<sup>3</sup>)<sup>3</sup> = 64<sup>3</sup> = 2.62e+5 = 4<sup>9</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 4,
+      "n": 4,
+      "p": 2,
+      "q": 6,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">4<sup>−1</sup> = 1/4</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 4.</li>\n          <li><span class=\"m\">4<sup>−1</sup> = 1/4</span>: keep dividing by 4 past 1, and you get fractions.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 4,
+      "p": 6,
+      "q": 3,
+      "r": 2,
+      "s": 2,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>1</sup> · 3<sup>4</sup> = 3<sup>5</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>1</sup></span> means 1 copies of 3 multiplied together. Each box on the canvas is one factor <span class=\"m\">3</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 1 + 4 = 5.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>1</sup> · 3<sup>4</sup> = 3 × 81 = 243 = 3<sup>5</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 4,
+      "p": 6,
+      "q": 3,
+      "r": 2,
+      "s": 2,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>6</sup> ÷ 3<sup>3</sup> = 3<sup>3</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 6 factors on top, 3 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (3 ÷ 3 = 1). 3 pairs disappear, so the exponents subtract.</li>\n            <li>3 factors are left on top, so the answer is <span class=\"m\">3<sup>3</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">729 ÷ 27 = 27</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 4,
+      "p": 6,
+      "q": 3,
+      "r": 2,
+      "s": 2,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>2</sup>)<sup>2</sup> = 3<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>2</sup>)<sup>2</sup></span> means <span class=\"m\">3<sup>2</sup></span> multiplied together 2 times. Each row on the canvas is one <span class=\"m\">3<sup>2</sup></span>.</li>\n            <li>The boxes form a 2 × 2 rectangle, so there are 4 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>2</sup>)<sup>2</sup> = 9<sup>2</sup> = 81 = 3<sup>4</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 4,
+      "p": 6,
+      "q": 3,
+      "r": 2,
+      "s": 2,
+      "k": 2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>2</sup> = 9</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 3.</li>\n          <li><span class=\"m\">3<sup>2</sup> = 9</span>: 2 factors of 3.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 4,
+      "n": 6,
+      "p": 2,
+      "q": 5,
+      "r": 3,
+      "s": 4,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>4</sup> · 2<sup>6</sup> = 2<sup>10</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>4</sup></span> means 4 copies of 2 multiplied together. Each box on the canvas is one factor <span class=\"m\">2</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 4 + 6 = 10.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>4</sup> · 2<sup>6</sup> = 16 × 64 = 1024 = 2<sup>10</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 4,
+      "n": 6,
+      "p": 2,
+      "q": 5,
+      "r": 3,
+      "s": 4,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>2</sup> ÷ 2<sup>5</sup> = 2<sup>−3</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 2 factors on top, 5 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (2 ÷ 2 = 1). 2 pairs disappear, so the exponents subtract.</li>\n            <li>3 factors are left on the bottom: <span class=\"m\">1/2<sup>3</sup></span>. The rule gives <span class=\"m\">2<sup>−3</sup></span>, so a negative exponent means \"1 over\".</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4 ÷ 32 = 1/8</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 4,
+      "n": 6,
+      "p": 2,
+      "q": 5,
+      "r": 3,
+      "s": 4,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>3</sup>)<sup>4</sup> = 2<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>3</sup>)<sup>4</sup></span> means <span class=\"m\">2<sup>3</sup></span> multiplied together 4 times. Each row on the canvas is one <span class=\"m\">2<sup>3</sup></span>.</li>\n            <li>The boxes form a 4 × 3 rectangle, so there are 12 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>3</sup>)<sup>4</sup> = 8<sup>4</sup> = 4096 = 2<sup>12</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 4,
+      "n": 6,
+      "p": 2,
+      "q": 5,
+      "r": 3,
+      "s": 4,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>−1</sup> = 1/2</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 2.</li>\n          <li><span class=\"m\">2<sup>−1</sup> = 1/2</span>: keep dividing by 2 past 1, and you get fractions.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 1,
+      "p": 0,
+      "q": 5,
+      "r": 3,
+      "s": 3,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>3</sup> · 4<sup>1</sup> = 4<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">4<sup>3</sup></span> means 3 copies of 4 multiplied together. Each box on the canvas is one factor <span class=\"m\">4</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 3 + 1 = 4.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4<sup>3</sup> · 4<sup>1</sup> = 64 × 4 = 256 = 4<sup>4</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 1,
+      "p": 0,
+      "q": 5,
+      "r": 3,
+      "s": 3,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>0</sup> ÷ 4<sup>5</sup> = 4<sup>−5</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 0 factors on top, 5 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (4 ÷ 4 = 1). 0 pairs disappear, so the exponents subtract.</li>\n            <li>5 factors are left on the bottom: <span class=\"m\">1/4<sup>5</sup></span>. The rule gives <span class=\"m\">4<sup>−5</sup></span>, so a negative exponent means \"1 over\".</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 ÷ 1024 = 1/1024</span></div>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 1,
+      "p": 0,
+      "q": 5,
+      "r": 3,
+      "s": 3,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(4<sup>3</sup>)<sup>3</sup> = 4<sup>9</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(4<sup>3</sup>)<sup>3</sup></span> means <span class=\"m\">4<sup>3</sup></span> multiplied together 3 times. Each row on the canvas is one <span class=\"m\">4<sup>3</sup></span>.</li>\n            <li>The boxes form a 3 × 3 rectangle, so there are 9 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(4<sup>3</sup>)<sup>3</sup> = 64<sup>3</sup> = 2.62e+5 = 4<sup>9</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 1,
+      "p": 0,
+      "q": 5,
+      "r": 3,
+      "s": 3,
+      "k": 2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">4<sup>2</sup> = 16</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 4.</li>\n          <li><span class=\"m\">4<sup>2</sup> = 16</span>: 2 factors of 4.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 2,
+      "p": 4,
+      "q": 4,
+      "r": 1,
+      "s": 3,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>1</sup> · 3<sup>2</sup> = 3<sup>3</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>1</sup></span> means 1 copies of 3 multiplied together. Each box on the canvas is one factor <span class=\"m\">3</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 1 + 2 = 3.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>1</sup> · 3<sup>2</sup> = 3 × 9 = 27 = 3<sup>3</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 2,
+      "p": 4,
+      "q": 4,
+      "r": 1,
+      "s": 3,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>4</sup> ÷ 3<sup>4</sup> = 3<sup>0</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 4 factors on top, 4 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (3 ÷ 3 = 1). 4 pairs disappear, so the exponents subtract.</li>\n            <li>Everything cancels and 1 is left. The rule gives <span class=\"m\">3<sup>4</sup> ÷ 3<sup>4</sup> = 3<sup>0</sup></span>, so <span class=\"m\">3<sup>0</sup></span> must mean 1.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">81 ÷ 81 = 1</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 2,
+      "p": 4,
+      "q": 4,
+      "r": 1,
+      "s": 3,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>1</sup>)<sup>3</sup> = 3<sup>3</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>1</sup>)<sup>3</sup></span> means <span class=\"m\">3<sup>1</sup></span> multiplied together 3 times. Each row on the canvas is one <span class=\"m\">3<sup>1</sup></span>.</li>\n            <li>The boxes form a 3 × 1 rectangle, so there are 3 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>1</sup>)<sup>3</sup> = 3<sup>3</sup> = 27 = 3<sup>3</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 2,
+      "p": 4,
+      "q": 4,
+      "r": 1,
+      "s": 3,
+      "k": 2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>2</sup> = 9</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 3.</li>\n          <li><span class=\"m\">3<sup>2</sup> = 9</span>: 2 factors of 3.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 6,
+      "n": 3,
+      "p": 5,
+      "q": 6,
+      "r": 2,
+      "s": 4,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>6</sup> · 2<sup>3</sup> = 2<sup>9</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>6</sup></span> means 6 copies of 2 multiplied together. Each box on the canvas is one factor <span class=\"m\">2</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 6 + 3 = 9.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>6</sup> · 2<sup>3</sup> = 64 × 8 = 512 = 2<sup>9</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 6,
+      "n": 3,
+      "p": 5,
+      "q": 6,
+      "r": 2,
+      "s": 4,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>5</sup> ÷ 2<sup>6</sup> = 2<sup>−1</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 5 factors on top, 6 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (2 ÷ 2 = 1). 5 pairs disappear, so the exponents subtract.</li>\n            <li>1 factors are left on the bottom: <span class=\"m\">1/2<sup>1</sup></span>. The rule gives <span class=\"m\">2<sup>−1</sup></span>, so a negative exponent means \"1 over\".</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">32 ÷ 64 = 1/2</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 6,
+      "n": 3,
+      "p": 5,
+      "q": 6,
+      "r": 2,
+      "s": 4,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>2</sup>)<sup>4</sup> = 2<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>2</sup>)<sup>4</sup></span> means <span class=\"m\">2<sup>2</sup></span> multiplied together 4 times. Each row on the canvas is one <span class=\"m\">2<sup>2</sup></span>.</li>\n            <li>The boxes form a 4 × 2 rectangle, so there are 8 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>2</sup>)<sup>4</sup> = 4<sup>4</sup> = 256 = 2<sup>8</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 6,
+      "n": 3,
+      "p": 5,
+      "q": 6,
+      "r": 2,
+      "s": 4,
+      "k": 1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>1</sup> = 2</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 2.</li>\n          <li><span class=\"m\">2<sup>1</sup> = 2</span>: 1 factors of 2.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 0,
+      "q": 0,
+      "r": 4,
+      "s": 3,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>3</sup> · 5<sup>3</sup> = 5<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>3</sup></span> means 3 copies of 5 multiplied together. Each box on the canvas is one factor <span class=\"m\">5</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 3 + 3 = 6.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>3</sup> · 5<sup>3</sup> = 125 × 125 = 15625 = 5<sup>6</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 0,
+      "q": 0,
+      "r": 4,
+      "s": 3,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>0</sup> ÷ 5<sup>0</sup> = 5<sup>0</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 0 factors on top, 0 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (5 ÷ 5 = 1). 0 pairs disappear, so the exponents subtract.</li>\n            <li>Everything cancels and 1 is left. The rule gives <span class=\"m\">5<sup>0</sup> ÷ 5<sup>0</sup> = 5<sup>0</sup></span>, so <span class=\"m\">5<sup>0</sup></span> must mean 1.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 ÷ 1 = 1</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 0,
+      "q": 0,
+      "r": 4,
+      "s": 3,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>4</sup>)<sup>3</sup> = 5<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>4</sup>)<sup>3</sup></span> means <span class=\"m\">5<sup>4</sup></span> multiplied together 3 times. Each row on the canvas is one <span class=\"m\">5<sup>4</sup></span>.</li>\n            <li>The boxes form a 3 × 4 rectangle, so there are 12 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>4</sup>)<sup>3</sup> = 625<sup>3</sup> = 2.44e+8 = 5<sup>12</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 0,
+      "q": 0,
+      "r": 4,
+      "s": 3,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 5.</li>\n          <li><span class=\"m\">5<sup>0</sup> = 1</span>: one step left of <span class=\"m\">5<sup>1</sup> = 5</span>, so <span class=\"m\">5 ÷ 5 = 1</span>. No factors at all leaves 1, not 0.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 2,
+      "p": 3,
+      "q": 2,
+      "r": 4,
+      "s": 3,
+      "k": -3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>3</sup> · 3<sup>2</sup> = 3<sup>5</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>3</sup></span> means 3 copies of 3 multiplied together. Each box on the canvas is one factor <span class=\"m\">3</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 3 + 2 = 5.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>3</sup> · 3<sup>2</sup> = 27 × 9 = 243 = 3<sup>5</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 2,
+      "p": 3,
+      "q": 2,
+      "r": 4,
+      "s": 3,
+      "k": -3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>3</sup> ÷ 3<sup>2</sup> = 3<sup>1</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 3 factors on top, 2 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (3 ÷ 3 = 1). 2 pairs disappear, so the exponents subtract.</li>\n            <li>1 factors are left on top, so the answer is <span class=\"m\">3<sup>1</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">27 ÷ 9 = 3</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 2,
+      "p": 3,
+      "q": 2,
+      "r": 4,
+      "s": 3,
+      "k": -3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>4</sup>)<sup>3</sup> = 3<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>4</sup>)<sup>3</sup></span> means <span class=\"m\">3<sup>4</sup></span> multiplied together 3 times. Each row on the canvas is one <span class=\"m\">3<sup>4</sup></span>.</li>\n            <li>The boxes form a 3 × 4 rectangle, so there are 12 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>4</sup>)<sup>3</sup> = 81<sup>3</sup> = 5.31e+5 = 3<sup>12</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 2,
+      "p": 3,
+      "q": 2,
+      "r": 4,
+      "s": 3,
+      "k": -3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>−3</sup> = 1/27</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 3.</li>\n          <li><span class=\"m\">3<sup>−3</sup> = 1/27</span>: keep dividing by 3 past 1, and you get fractions.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 1,
+      "n": 3,
+      "p": 5,
+      "q": 2,
+      "r": 2,
+      "s": 4,
+      "k": -2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>1</sup> · 4<sup>3</sup> = 4<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">4<sup>1</sup></span> means 1 copies of 4 multiplied together. Each box on the canvas is one factor <span class=\"m\">4</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 1 + 3 = 4.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4<sup>1</sup> · 4<sup>3</sup> = 4 × 64 = 256 = 4<sup>4</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 1,
+      "n": 3,
+      "p": 5,
+      "q": 2,
+      "r": 2,
+      "s": 4,
+      "k": -2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>5</sup> ÷ 4<sup>2</sup> = 4<sup>3</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 5 factors on top, 2 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (4 ÷ 4 = 1). 2 pairs disappear, so the exponents subtract.</li>\n            <li>3 factors are left on top, so the answer is <span class=\"m\">4<sup>3</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1024 ÷ 16 = 64</span></div>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 1,
+      "n": 3,
+      "p": 5,
+      "q": 2,
+      "r": 2,
+      "s": 4,
+      "k": -2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(4<sup>2</sup>)<sup>4</sup> = 4<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(4<sup>2</sup>)<sup>4</sup></span> means <span class=\"m\">4<sup>2</sup></span> multiplied together 4 times. Each row on the canvas is one <span class=\"m\">4<sup>2</sup></span>.</li>\n            <li>The boxes form a 4 × 2 rectangle, so there are 8 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(4<sup>2</sup>)<sup>4</sup> = 16<sup>4</sup> = 65536 = 4<sup>8</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 1,
+      "n": 3,
+      "p": 5,
+      "q": 2,
+      "r": 2,
+      "s": 4,
+      "k": -2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">4<sup>−2</sup> = 1/16</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 4.</li>\n          <li><span class=\"m\">4<sup>−2</sup> = 1/16</span>: keep dividing by 4 past 1, and you get fractions.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 2,
+      "q": 4,
+      "r": 4,
+      "s": 2,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>3</sup> · 5<sup>3</sup> = 5<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>3</sup></span> means 3 copies of 5 multiplied together. Each box on the canvas is one factor <span class=\"m\">5</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 3 + 3 = 6.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>3</sup> · 5<sup>3</sup> = 125 × 125 = 15625 = 5<sup>6</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 2,
+      "q": 4,
+      "r": 4,
+      "s": 2,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>2</sup> ÷ 5<sup>4</sup> = 5<sup>−2</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 2 factors on top, 4 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (5 ÷ 5 = 1). 2 pairs disappear, so the exponents subtract.</li>\n            <li>2 factors are left on the bottom: <span class=\"m\">1/5<sup>2</sup></span>. The rule gives <span class=\"m\">5<sup>−2</sup></span>, so a negative exponent means \"1 over\".</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">25 ÷ 625 = 1/25</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 2,
+      "q": 4,
+      "r": 4,
+      "s": 2,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>4</sup>)<sup>2</sup> = 5<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>4</sup>)<sup>2</sup></span> means <span class=\"m\">5<sup>4</sup></span> multiplied together 2 times. Each row on the canvas is one <span class=\"m\">5<sup>4</sup></span>.</li>\n            <li>The boxes form a 2 × 4 rectangle, so there are 8 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>4</sup>)<sup>2</sup> = 625<sup>2</sup> = 3.91e+5 = 5<sup>8</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 2,
+      "q": 4,
+      "r": 4,
+      "s": 2,
+      "k": 3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>3</sup> = 125</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 5.</li>\n          <li><span class=\"m\">5<sup>3</sup> = 125</span>: 3 factors of 5.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 1,
+      "p": 3,
+      "q": 4,
+      "r": 2,
+      "s": 3,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>2</sup> · 2<sup>1</sup> = 2<sup>3</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>2</sup></span> means 2 copies of 2 multiplied together. Each box on the canvas is one factor <span class=\"m\">2</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 2 + 1 = 3.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>2</sup> · 2<sup>1</sup> = 4 × 2 = 8 = 2<sup>3</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 1,
+      "p": 3,
+      "q": 4,
+      "r": 2,
+      "s": 3,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>3</sup> ÷ 2<sup>4</sup> = 2<sup>−1</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 3 factors on top, 4 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (2 ÷ 2 = 1). 3 pairs disappear, so the exponents subtract.</li>\n            <li>1 factors are left on the bottom: <span class=\"m\">1/2<sup>1</sup></span>. The rule gives <span class=\"m\">2<sup>−1</sup></span>, so a negative exponent means \"1 over\".</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">8 ÷ 16 = 1/2</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 1,
+      "p": 3,
+      "q": 4,
+      "r": 2,
+      "s": 3,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>2</sup>)<sup>3</sup> = 2<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>2</sup>)<sup>3</sup></span> means <span class=\"m\">2<sup>2</sup></span> multiplied together 3 times. Each row on the canvas is one <span class=\"m\">2<sup>2</sup></span>.</li>\n            <li>The boxes form a 3 × 2 rectangle, so there are 6 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>2</sup>)<sup>3</sup> = 4<sup>3</sup> = 64 = 2<sup>6</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 1,
+      "p": 3,
+      "q": 4,
+      "r": 2,
+      "s": 3,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 2.</li>\n          <li><span class=\"m\">2<sup>0</sup> = 1</span>: one step left of <span class=\"m\">2<sup>1</sup> = 2</span>, so <span class=\"m\">2 ÷ 2 = 1</span>. No factors at all leaves 1, not 0.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 3,
+      "p": 6,
+      "q": 3,
+      "r": 3,
+      "s": 4,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>2</sup> · 2<sup>3</sup> = 2<sup>5</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>2</sup></span> means 2 copies of 2 multiplied together. Each box on the canvas is one factor <span class=\"m\">2</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 2 + 3 = 5.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>2</sup> · 2<sup>3</sup> = 4 × 8 = 32 = 2<sup>5</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 3,
+      "p": 6,
+      "q": 3,
+      "r": 3,
+      "s": 4,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>6</sup> ÷ 2<sup>3</sup> = 2<sup>3</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 6 factors on top, 3 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (2 ÷ 2 = 1). 3 pairs disappear, so the exponents subtract.</li>\n            <li>3 factors are left on top, so the answer is <span class=\"m\">2<sup>3</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">64 ÷ 8 = 8</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 3,
+      "p": 6,
+      "q": 3,
+      "r": 3,
+      "s": 4,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>3</sup>)<sup>4</sup> = 2<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>3</sup>)<sup>4</sup></span> means <span class=\"m\">2<sup>3</sup></span> multiplied together 4 times. Each row on the canvas is one <span class=\"m\">2<sup>3</sup></span>.</li>\n            <li>The boxes form a 4 × 3 rectangle, so there are 12 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>3</sup>)<sup>4</sup> = 8<sup>4</sup> = 4096 = 2<sup>12</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 3,
+      "p": 6,
+      "q": 3,
+      "r": 3,
+      "s": 4,
+      "k": 3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>3</sup> = 8</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 2.</li>\n          <li><span class=\"m\">2<sup>3</sup> = 8</span>: 3 factors of 2.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 4,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 4,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>3</sup> · 3<sup>4</sup> = 3<sup>7</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>3</sup></span> means 3 copies of 3 multiplied together. Each box on the canvas is one factor <span class=\"m\">3</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 3 + 4 = 7.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>3</sup> · 3<sup>4</sup> = 27 × 81 = 2187 = 3<sup>7</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 4,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 4,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>3</sup> ÷ 3<sup>4</sup> = 3<sup>−1</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 3 factors on top, 4 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (3 ÷ 3 = 1). 3 pairs disappear, so the exponents subtract.</li>\n            <li>1 factors are left on the bottom: <span class=\"m\">1/3<sup>1</sup></span>. The rule gives <span class=\"m\">3<sup>−1</sup></span>, so a negative exponent means \"1 over\".</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">27 ÷ 81 = 1/3</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 4,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 4,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>4</sup>)<sup>4</sup> = 3<sup>16</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>4</sup>)<sup>4</sup></span> means <span class=\"m\">3<sup>4</sup></span> multiplied together 4 times. Each row on the canvas is one <span class=\"m\">3<sup>4</sup></span>.</li>\n            <li>The boxes form a 4 × 4 rectangle, so there are 16 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>4</sup>)<sup>4</sup> = 81<sup>4</sup> = 4.30e+7 = 3<sup>16</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 4,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 4,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>−1</sup> = 1/3</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 3.</li>\n          <li><span class=\"m\">3<sup>−1</sup> = 1/3</span>: keep dividing by 3 past 1, and you get fractions.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 2,
+      "p": 6,
+      "q": 5,
+      "r": 1,
+      "s": 3,
+      "k": -3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>3</sup> · 4<sup>2</sup> = 4<sup>5</sup></span></div>\n          <ul>\n            <li><span class=\"m\">4<sup>3</sup></span> means 3 copies of 4 multiplied together. Each box on the canvas is one factor <span class=\"m\">4</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 3 + 2 = 5.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4<sup>3</sup> · 4<sup>2</sup> = 64 × 16 = 1024 = 4<sup>5</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 2,
+      "p": 6,
+      "q": 5,
+      "r": 1,
+      "s": 3,
+      "k": -3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>6</sup> ÷ 4<sup>5</sup> = 4<sup>1</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 6 factors on top, 5 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (4 ÷ 4 = 1). 5 pairs disappear, so the exponents subtract.</li>\n            <li>1 factors are left on top, so the answer is <span class=\"m\">4<sup>1</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4096 ÷ 1024 = 4</span></div>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 2,
+      "p": 6,
+      "q": 5,
+      "r": 1,
+      "s": 3,
+      "k": -3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(4<sup>1</sup>)<sup>3</sup> = 4<sup>3</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(4<sup>1</sup>)<sup>3</sup></span> means <span class=\"m\">4<sup>1</sup></span> multiplied together 3 times. Each row on the canvas is one <span class=\"m\">4<sup>1</sup></span>.</li>\n            <li>The boxes form a 3 × 1 rectangle, so there are 3 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(4<sup>1</sup>)<sup>3</sup> = 4<sup>3</sup> = 64 = 4<sup>3</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 2,
+      "p": 6,
+      "q": 5,
+      "r": 1,
+      "s": 3,
+      "k": -3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">4<sup>−3</sup> = 1/64</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 4.</li>\n          <li><span class=\"m\">4<sup>−3</sup> = 1/64</span>: keep dividing by 4 past 1, and you get fractions.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 4,
+      "n": 3,
+      "p": 3,
+      "q": 6,
+      "r": 4,
+      "s": 2,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>4</sup> · 5<sup>3</sup> = 5<sup>7</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>4</sup></span> means 4 copies of 5 multiplied together. Each box on the canvas is one factor <span class=\"m\">5</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 4 + 3 = 7.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>4</sup> · 5<sup>3</sup> = 625 × 125 = 78125 = 5<sup>7</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 4,
+      "n": 3,
+      "p": 3,
+      "q": 6,
+      "r": 4,
+      "s": 2,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>3</sup> ÷ 5<sup>6</sup> = 5<sup>−3</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 3 factors on top, 6 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (5 ÷ 5 = 1). 3 pairs disappear, so the exponents subtract.</li>\n            <li>3 factors are left on the bottom: <span class=\"m\">1/5<sup>3</sup></span>. The rule gives <span class=\"m\">5<sup>−3</sup></span>, so a negative exponent means \"1 over\".</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">125 ÷ 15625 = 1/125</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 4,
+      "n": 3,
+      "p": 3,
+      "q": 6,
+      "r": 4,
+      "s": 2,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>4</sup>)<sup>2</sup> = 5<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>4</sup>)<sup>2</sup></span> means <span class=\"m\">5<sup>4</sup></span> multiplied together 2 times. Each row on the canvas is one <span class=\"m\">5<sup>4</sup></span>.</li>\n            <li>The boxes form a 2 × 4 rectangle, so there are 8 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>4</sup>)<sup>2</sup> = 625<sup>2</sup> = 3.91e+5 = 5<sup>8</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 4,
+      "n": 3,
+      "p": 3,
+      "q": 6,
+      "r": 4,
+      "s": 2,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 5.</li>\n          <li><span class=\"m\">5<sup>0</sup> = 1</span>: one step left of <span class=\"m\">5<sup>1</sup> = 5</span>, so <span class=\"m\">5 ÷ 5 = 1</span>. No factors at all leaves 1, not 0.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 6,
+      "n": 6,
+      "p": 4,
+      "q": 4,
+      "r": 3,
+      "s": 4,
+      "k": -2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>6</sup> · 4<sup>6</sup> = 4<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">4<sup>6</sup></span> means 6 copies of 4 multiplied together. Each box on the canvas is one factor <span class=\"m\">4</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 6 + 6 = 12.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4<sup>6</sup> · 4<sup>6</sup> = 4096 × 4096 = 1.68e+7 = 4<sup>12</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 6,
+      "n": 6,
+      "p": 4,
+      "q": 4,
+      "r": 3,
+      "s": 4,
+      "k": -2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>4</sup> ÷ 4<sup>4</sup> = 4<sup>0</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 4 factors on top, 4 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (4 ÷ 4 = 1). 4 pairs disappear, so the exponents subtract.</li>\n            <li>Everything cancels and 1 is left. The rule gives <span class=\"m\">4<sup>4</sup> ÷ 4<sup>4</sup> = 4<sup>0</sup></span>, so <span class=\"m\">4<sup>0</sup></span> must mean 1.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">256 ÷ 256 = 1</span></div>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 6,
+      "n": 6,
+      "p": 4,
+      "q": 4,
+      "r": 3,
+      "s": 4,
+      "k": -2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(4<sup>3</sup>)<sup>4</sup> = 4<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(4<sup>3</sup>)<sup>4</sup></span> means <span class=\"m\">4<sup>3</sup></span> multiplied together 4 times. Each row on the canvas is one <span class=\"m\">4<sup>3</sup></span>.</li>\n            <li>The boxes form a 4 × 3 rectangle, so there are 12 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(4<sup>3</sup>)<sup>4</sup> = 64<sup>4</sup> = 1.68e+7 = 4<sup>12</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 6,
+      "n": 6,
+      "p": 4,
+      "q": 4,
+      "r": 3,
+      "s": 4,
+      "k": -2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">4<sup>−2</sup> = 1/16</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 4.</li>\n          <li><span class=\"m\">4<sup>−2</sup> = 1/16</span>: keep dividing by 4 past 1, and you get fractions.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 1,
+      "p": 2,
+      "q": 0,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>3</sup> · 5<sup>1</sup> = 5<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>3</sup></span> means 3 copies of 5 multiplied together. Each box on the canvas is one factor <span class=\"m\">5</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 3 + 1 = 4.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>3</sup> · 5<sup>1</sup> = 125 × 5 = 625 = 5<sup>4</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 1,
+      "p": 2,
+      "q": 0,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>2</sup> ÷ 5<sup>0</sup> = 5<sup>2</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 2 factors on top, 0 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (5 ÷ 5 = 1). 0 pairs disappear, so the exponents subtract.</li>\n            <li>2 factors are left on top, so the answer is <span class=\"m\">5<sup>2</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">25 ÷ 1 = 25</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 1,
+      "p": 2,
+      "q": 0,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>3</sup>)<sup>3</sup> = 5<sup>9</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>3</sup>)<sup>3</sup></span> means <span class=\"m\">5<sup>3</sup></span> multiplied together 3 times. Each row on the canvas is one <span class=\"m\">5<sup>3</sup></span>.</li>\n            <li>The boxes form a 3 × 3 rectangle, so there are 9 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>3</sup>)<sup>3</sup> = 125<sup>3</sup> = 1.95e+6 = 5<sup>9</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 1,
+      "p": 2,
+      "q": 0,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>−1</sup> = 1/5</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 5.</li>\n          <li><span class=\"m\">5<sup>−1</sup> = 1/5</span>: keep dividing by 5 past 1, and you get fractions.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 1,
+      "p": 3,
+      "q": 0,
+      "r": 2,
+      "s": 3,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>1</sup> · 5<sup>1</sup> = 5<sup>2</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>1</sup></span> means 1 copies of 5 multiplied together. Each box on the canvas is one factor <span class=\"m\">5</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 1 + 1 = 2.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>1</sup> · 5<sup>1</sup> = 5 × 5 = 25 = 5<sup>2</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 1,
+      "p": 3,
+      "q": 0,
+      "r": 2,
+      "s": 3,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>3</sup> ÷ 5<sup>0</sup> = 5<sup>3</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 3 factors on top, 0 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (5 ÷ 5 = 1). 0 pairs disappear, so the exponents subtract.</li>\n            <li>3 factors are left on top, so the answer is <span class=\"m\">5<sup>3</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">125 ÷ 1 = 125</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 1,
+      "p": 3,
+      "q": 0,
+      "r": 2,
+      "s": 3,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>2</sup>)<sup>3</sup> = 5<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>2</sup>)<sup>3</sup></span> means <span class=\"m\">5<sup>2</sup></span> multiplied together 3 times. Each row on the canvas is one <span class=\"m\">5<sup>2</sup></span>.</li>\n            <li>The boxes form a 3 × 2 rectangle, so there are 6 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>2</sup>)<sup>3</sup> = 25<sup>3</sup> = 15625 = 5<sup>6</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 1,
+      "p": 3,
+      "q": 0,
+      "r": 2,
+      "s": 3,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>−1</sup> = 1/5</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 5.</li>\n          <li><span class=\"m\">5<sup>−1</sup> = 1/5</span>: keep dividing by 5 past 1, and you get fractions.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 4,
+      "p": 6,
+      "q": 5,
+      "r": 4,
+      "s": 4,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>6</sup> · 5<sup>4</sup> = 5<sup>10</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>6</sup></span> means 6 copies of 5 multiplied together. Each box on the canvas is one factor <span class=\"m\">5</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 6 + 4 = 10.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>6</sup> · 5<sup>4</sup> = 15625 × 625 = 9.77e+6 = 5<sup>10</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 4,
+      "p": 6,
+      "q": 5,
+      "r": 4,
+      "s": 4,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>6</sup> ÷ 5<sup>5</sup> = 5<sup>1</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 6 factors on top, 5 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (5 ÷ 5 = 1). 5 pairs disappear, so the exponents subtract.</li>\n            <li>1 factors are left on top, so the answer is <span class=\"m\">5<sup>1</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">15625 ÷ 3125 = 5</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 4,
+      "p": 6,
+      "q": 5,
+      "r": 4,
+      "s": 4,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>4</sup>)<sup>4</sup> = 5<sup>16</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>4</sup>)<sup>4</sup></span> means <span class=\"m\">5<sup>4</sup></span> multiplied together 4 times. Each row on the canvas is one <span class=\"m\">5<sup>4</sup></span>.</li>\n            <li>The boxes form a 4 × 4 rectangle, so there are 16 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>4</sup>)<sup>4</sup> = 625<sup>4</sup> = 1.53e+11 = 5<sup>16</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 4,
+      "p": 6,
+      "q": 5,
+      "r": 4,
+      "s": 4,
+      "k": 1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>1</sup> = 5</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 5.</li>\n          <li><span class=\"m\">5<sup>1</sup> = 5</span>: 1 factors of 5.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 5,
+      "n": 3,
+      "p": 4,
+      "q": 6,
+      "r": 3,
+      "s": 1,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>5</sup> · 5<sup>3</sup> = 5<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>5</sup></span> means 5 copies of 5 multiplied together. Each box on the canvas is one factor <span class=\"m\">5</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 5 + 3 = 8.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>5</sup> · 5<sup>3</sup> = 3125 × 125 = 3.91e+5 = 5<sup>8</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 5,
+      "n": 3,
+      "p": 4,
+      "q": 6,
+      "r": 3,
+      "s": 1,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>4</sup> ÷ 5<sup>6</sup> = 5<sup>−2</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 4 factors on top, 6 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (5 ÷ 5 = 1). 4 pairs disappear, so the exponents subtract.</li>\n            <li>2 factors are left on the bottom: <span class=\"m\">1/5<sup>2</sup></span>. The rule gives <span class=\"m\">5<sup>−2</sup></span>, so a negative exponent means \"1 over\".</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">625 ÷ 15625 = 1/25</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 5,
+      "n": 3,
+      "p": 4,
+      "q": 6,
+      "r": 3,
+      "s": 1,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>3</sup>)<sup>1</sup> = 5<sup>3</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>3</sup>)<sup>1</sup></span> means <span class=\"m\">5<sup>3</sup></span> multiplied together 1 times. Each row on the canvas is one <span class=\"m\">5<sup>3</sup></span>.</li>\n            <li>The boxes form a 1 × 3 rectangle, so there are 3 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>3</sup>)<sup>1</sup> = 125<sup>1</sup> = 125 = 5<sup>3</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 5,
+      "n": 3,
+      "p": 4,
+      "q": 6,
+      "r": 3,
+      "s": 1,
+      "k": 3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>3</sup> = 125</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 5.</li>\n          <li><span class=\"m\">5<sup>3</sup> = 125</span>: 3 factors of 5.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 5,
+      "p": 6,
+      "q": 4,
+      "r": 3,
+      "s": 2,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>1</sup> · 5<sup>5</sup> = 5<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>1</sup></span> means 1 copies of 5 multiplied together. Each box on the canvas is one factor <span class=\"m\">5</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 1 + 5 = 6.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>1</sup> · 5<sup>5</sup> = 5 × 3125 = 15625 = 5<sup>6</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 5,
+      "p": 6,
+      "q": 4,
+      "r": 3,
+      "s": 2,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>6</sup> ÷ 5<sup>4</sup> = 5<sup>2</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 6 factors on top, 4 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (5 ÷ 5 = 1). 4 pairs disappear, so the exponents subtract.</li>\n            <li>2 factors are left on top, so the answer is <span class=\"m\">5<sup>2</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">15625 ÷ 625 = 25</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 5,
+      "p": 6,
+      "q": 4,
+      "r": 3,
+      "s": 2,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>3</sup>)<sup>2</sup> = 5<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>3</sup>)<sup>2</sup></span> means <span class=\"m\">5<sup>3</sup></span> multiplied together 2 times. Each row on the canvas is one <span class=\"m\">5<sup>3</sup></span>.</li>\n            <li>The boxes form a 2 × 3 rectangle, so there are 6 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>3</sup>)<sup>2</sup> = 125<sup>2</sup> = 15625 = 5<sup>6</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 5,
+      "p": 6,
+      "q": 4,
+      "r": 3,
+      "s": 2,
+      "k": 2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>2</sup> = 25</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 5.</li>\n          <li><span class=\"m\">5<sup>2</sup> = 25</span>: 2 factors of 5.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 4,
+      "n": 2,
+      "p": 1,
+      "q": 0,
+      "r": 4,
+      "s": 4,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>4</sup> · 3<sup>2</sup> = 3<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>4</sup></span> means 4 copies of 3 multiplied together. Each box on the canvas is one factor <span class=\"m\">3</span>.</li>\n            <li>Multiplying just puts the two rows side by side, so the factors add up: 4 + 2 = 6.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>4</sup> · 3<sup>2</sup> = 81 × 9 = 729 = 3<sup>6</sup></span></div>\n          <p class=\"hint\">The exponents add only when the base is the same. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span> cannot be combined this way.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 4,
+      "n": 2,
+      "p": 1,
+      "q": 0,
+      "r": 4,
+      "s": 4,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>1</sup> ÷ 3<sup>0</sup> = 3<sup>1</sup></span></div>\n          <ul>\n            <li>Write the division as a fraction: 1 factors on top, 0 on the bottom.</li>\n            <li>Each a on top cancels one a on the bottom (3 ÷ 3 = 1). 0 pairs disappear, so the exponents subtract.</li>\n            <li>1 factors are left on top, so the answer is <span class=\"m\">3<sup>1</sup></span>.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3 ÷ 1 = 3</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 4,
+      "n": 2,
+      "p": 1,
+      "q": 0,
+      "r": 4,
+      "s": 4,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>4</sup>)<sup>4</sup> = 3<sup>16</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>4</sup>)<sup>4</sup></span> means <span class=\"m\">3<sup>4</sup></span> multiplied together 4 times. Each row on the canvas is one <span class=\"m\">3<sup>4</sup></span>.</li>\n            <li>The boxes form a 4 × 4 rectangle, so there are 16 factors: the exponents multiply.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>4</sup>)<sup>4</sup> = 81<sup>4</sup> = 4.30e+7 = 3<sup>16</sup></span></div>\n          <p class=\"hint\">Compare: <span class=\"m\">aᵐ · aⁿ</span> adds exponents (one row after another), <span class=\"m\">(aᵐ)ⁿ</span> multiplies them (rows stacked n times).</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 4,
+      "n": 2,
+      "p": 1,
+      "q": 0,
+      "r": 4,
+      "s": 4,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 3.</li>\n          <li><span class=\"m\">3<sup>0</sup> = 1</span>: one step left of <span class=\"m\">3<sup>1</sup> = 3</span>, so <span class=\"m\">3 ÷ 3 = 1</span>. No factors at all leaves 1, not 0.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
+    }
+   ]
   }
  },
  "geo": {

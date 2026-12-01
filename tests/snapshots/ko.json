@@ -14405,6 +14405,1955 @@
      "r": "\n        <ol class=\"steps\"><li>각 항을 1×1 칸으로 쌓아요. 파란 계단이 구하려는 합이에요: <span class=\"m\">S = 4 + 6</span></li><li>같은 계단을 거꾸로 뒤집어 위에 얹어요(주황). 이제 모든 기둥의 높이가 똑같아요(<span class=\"m\">a₁ + aₙ = 10</span>). 그래서 직사각형이 돼요.\n          <br><span class=\"m\">S = 4 + 6</span><br><span class=\"m\">S = 6 + 4</span><br><span class=\"m\">2S = 10 + 10 = 2 × 10</span></li><li class=\"now\">직사각형은 합 두 개를 붙인 것이니 반으로 나눠요.</li></ol>\n        <div class=\"answer\"><span class=\"m\">S = n(a₁ + aₙ) / 2 = 2 × 10 / 2 = 10</span></div>\n        <p class=\"hint\">같은 방법으로 1 + 2 + … + 100 = 100 × 101 / 2 = 5050이에요.</p>"
     }
    ]
+  },
+  "exp-laws": {
+   "meta": {
+    "id": "exp-laws",
+    "group": "지수와 로그",
+    "name": "지수 법칙 (곱한 개수 세기)",
+    "select": {
+     "id": "law",
+     "options": [
+      [
+       "mul",
+       "곱하기"
+      ],
+      [
+       "div",
+       "나누기"
+      ],
+      [
+       "pow",
+       "거듭제곱"
+      ],
+      [
+       "zero",
+       "0·음수 지수"
+      ]
+     ],
+     "value": "mul"
+    },
+    "params": [
+     {
+      "id": "a",
+      "label": "a",
+      "min": 2,
+      "max": 5,
+      "value": 2
+     },
+     {
+      "id": "m",
+      "label": "m",
+      "min": 1,
+      "max": 6,
+      "value": 3
+     },
+     {
+      "id": "n",
+      "label": "n",
+      "min": 1,
+      "max": 6,
+      "value": 2
+     },
+     {
+      "id": "p",
+      "label": "m",
+      "min": 0,
+      "max": 6,
+      "value": 5
+     },
+     {
+      "id": "q",
+      "label": "n",
+      "min": 0,
+      "max": 6,
+      "value": 2
+     },
+     {
+      "id": "r",
+      "label": "m",
+      "min": 1,
+      "max": 4,
+      "value": 3
+     },
+     {
+      "id": "s",
+      "label": "n",
+      "min": 1,
+      "max": 4,
+      "value": 2
+     },
+     {
+      "id": "k",
+      "label": "k",
+      "min": -3,
+      "max": 3,
+      "value": 0
+     }
+    ]
+   },
+   "runs": [
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>3</sup> · 2<sup>2</sup> = 2<sup>5</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>3</sup></span>은 같은 수 2 여러 개(개수: 3)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">2</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 3 + 2 = 5</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>3</sup> · 2<sup>2</sup> = 8 × 4 = 32 = 2<sup>5</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>5</sup> ÷ 2<sup>2</sup> = 2<sup>3</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 5, 아래(분모)에 2.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(2 ÷ 2 = 1). 사라지는 쌍의 수: 2. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 3. 그래서 답은 <span class=\"m\">2<sup>3</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">32 ÷ 4 = 8</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>3</sup>)<sup>2</sup> = 2<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>3</sup>)<sup>2</sup></span>은 <span class=\"m\">2<sup>3</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 2). 그림의 한 줄이 <span class=\"m\">2<sup>3</sup></span> 하나예요.</li>\n            <li>상자가 2 × 3 직사각형을 이루니까 전체 개수는 6. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>3</sup>)<sup>2</sup> = 8<sup>2</sup> = 64 = 2<sup>6</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷2.</li>\n          <li><span class=\"m\">2<sup>0</sup> = 1</span>: <span class=\"m\">2<sup>1</sup> = 2</span>에서 왼쪽으로 한 칸 가면 <span class=\"m\">2 ÷ 2 = 1</span>이에요. 하나도 안 곱하면 0이 아니라 1이 남아요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 0,
+      "r": 1,
+      "s": 1,
+      "k": -3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>1</sup> · 2<sup>1</sup> = 2<sup>2</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>1</sup></span>은 같은 수 2 여러 개(개수: 1)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">2</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 1 + 1 = 2</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>1</sup> · 2<sup>1</sup> = 2 × 2 = 4 = 2<sup>2</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 0,
+      "r": 1,
+      "s": 1,
+      "k": -3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>0</sup> ÷ 2<sup>0</sup> = 2<sup>0</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 0, 아래(분모)에 0.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(2 ÷ 2 = 1). 사라지는 쌍의 수: 0. 그래서 지수끼리 빼요.</li>\n            <li>모두 약분되고 1만 남아요. 법칙대로 하면 <span class=\"m\">2<sup>0</sup> ÷ 2<sup>0</sup> = 2<sup>0</sup></span>이니까, <span class=\"m\">2<sup>0</sup></span>은 1이어야 해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 ÷ 1 = 1</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 0,
+      "r": 1,
+      "s": 1,
+      "k": -3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>1</sup>)<sup>1</sup> = 2<sup>1</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>1</sup>)<sup>1</sup></span>은 <span class=\"m\">2<sup>1</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 1). 그림의 한 줄이 <span class=\"m\">2<sup>1</sup></span> 하나예요.</li>\n            <li>상자가 1 × 1 직사각형을 이루니까 전체 개수는 1. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>1</sup>)<sup>1</sup> = 2<sup>1</sup> = 2 = 2<sup>1</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 0,
+      "r": 1,
+      "s": 1,
+      "k": -3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>−3</sup> = 1/8</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷2.</li>\n          <li><span class=\"m\">2<sup>−3</sup> = 1/8</span>: 1보다 작아져도 계속 ÷2 하면 분수가 돼요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 6,
+      "p": 6,
+      "q": 6,
+      "r": 4,
+      "s": 4,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>6</sup> · 5<sup>6</sup> = 5<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>6</sup></span>은 같은 수 5 여러 개(개수: 6)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">5</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 6 + 6 = 12</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>6</sup> · 5<sup>6</sup> = 15625 × 15625 = 2.44e+8 = 5<sup>12</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 6,
+      "p": 6,
+      "q": 6,
+      "r": 4,
+      "s": 4,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>6</sup> ÷ 5<sup>6</sup> = 5<sup>0</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 6, 아래(분모)에 6.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(5 ÷ 5 = 1). 사라지는 쌍의 수: 6. 그래서 지수끼리 빼요.</li>\n            <li>모두 약분되고 1만 남아요. 법칙대로 하면 <span class=\"m\">5<sup>6</sup> ÷ 5<sup>6</sup> = 5<sup>0</sup></span>이니까, <span class=\"m\">5<sup>0</sup></span>은 1이어야 해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">15625 ÷ 15625 = 1</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 6,
+      "p": 6,
+      "q": 6,
+      "r": 4,
+      "s": 4,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>4</sup>)<sup>4</sup> = 5<sup>16</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>4</sup>)<sup>4</sup></span>은 <span class=\"m\">5<sup>4</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 4). 그림의 한 줄이 <span class=\"m\">5<sup>4</sup></span> 하나예요.</li>\n            <li>상자가 4 × 4 직사각형을 이루니까 전체 개수는 16. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>4</sup>)<sup>4</sup> = 625<sup>4</sup> = 1.53e+11 = 5<sup>16</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 6,
+      "p": 6,
+      "q": 6,
+      "r": 4,
+      "s": 4,
+      "k": 3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>3</sup> = 125</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷5.</li>\n          <li><span class=\"m\">5<sup>3</sup> = 125</span>: 곱하는 수 5, 개수 3.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>3</sup> · 2<sup>2</sup> = 2<sup>5</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>3</sup></span>은 같은 수 2 여러 개(개수: 3)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">2</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 3 + 2 = 5</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>3</sup> · 2<sup>2</sup> = 8 × 4 = 32 = 2<sup>5</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>5</sup> ÷ 2<sup>2</sup> = 2<sup>3</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 5, 아래(분모)에 2.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(2 ÷ 2 = 1). 사라지는 쌍의 수: 2. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 3. 그래서 답은 <span class=\"m\">2<sup>3</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">32 ÷ 4 = 8</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>3</sup>)<sup>2</sup> = 2<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>3</sup>)<sup>2</sup></span>은 <span class=\"m\">2<sup>3</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 2). 그림의 한 줄이 <span class=\"m\">2<sup>3</sup></span> 하나예요.</li>\n            <li>상자가 2 × 3 직사각형을 이루니까 전체 개수는 6. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>3</sup>)<sup>2</sup> = 8<sup>2</sup> = 64 = 2<sup>6</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 3,
+      "n": 2,
+      "p": 5,
+      "q": 2,
+      "r": 3,
+      "s": 2,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷2.</li>\n          <li><span class=\"m\">2<sup>0</sup> = 1</span>: <span class=\"m\">2<sup>1</sup> = 2</span>에서 왼쪽으로 한 칸 가면 <span class=\"m\">2 ÷ 2 = 1</span>이에요. 하나도 안 곱하면 0이 아니라 1이 남아요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 3,
+      "p": 3,
+      "q": 1,
+      "r": 1,
+      "s": 1,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>1</sup> · 2<sup>3</sup> = 2<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>1</sup></span>은 같은 수 2 여러 개(개수: 1)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">2</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 1 + 3 = 4</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>1</sup> · 2<sup>3</sup> = 2 × 8 = 16 = 2<sup>4</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 3,
+      "p": 3,
+      "q": 1,
+      "r": 1,
+      "s": 1,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>3</sup> ÷ 2<sup>1</sup> = 2<sup>2</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 3, 아래(분모)에 1.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(2 ÷ 2 = 1). 사라지는 쌍의 수: 1. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 2. 그래서 답은 <span class=\"m\">2<sup>2</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">8 ÷ 2 = 4</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 3,
+      "p": 3,
+      "q": 1,
+      "r": 1,
+      "s": 1,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>1</sup>)<sup>1</sup> = 2<sup>1</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>1</sup>)<sup>1</sup></span>은 <span class=\"m\">2<sup>1</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 1). 그림의 한 줄이 <span class=\"m\">2<sup>1</sup></span> 하나예요.</li>\n            <li>상자가 1 × 1 직사각형을 이루니까 전체 개수는 1. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>1</sup>)<sup>1</sup> = 2<sup>1</sup> = 2 = 2<sup>1</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 3,
+      "p": 3,
+      "q": 1,
+      "r": 1,
+      "s": 1,
+      "k": 1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>1</sup> = 2</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷2.</li>\n          <li><span class=\"m\">2<sup>1</sup> = 2</span>: 곱하는 수 2, 개수 1.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 5,
+      "p": 6,
+      "q": 0,
+      "r": 4,
+      "s": 1,
+      "k": -2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>3</sup> · 4<sup>5</sup> = 4<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">4<sup>3</sup></span>은 같은 수 4 여러 개(개수: 3)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">4</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 3 + 5 = 8</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4<sup>3</sup> · 4<sup>5</sup> = 64 × 1024 = 65536 = 4<sup>8</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 5,
+      "p": 6,
+      "q": 0,
+      "r": 4,
+      "s": 1,
+      "k": -2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>6</sup> ÷ 4<sup>0</sup> = 4<sup>6</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 6, 아래(분모)에 0.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(4 ÷ 4 = 1). 사라지는 쌍의 수: 0. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 6. 그래서 답은 <span class=\"m\">4<sup>6</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4096 ÷ 1 = 4096</span></div>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 5,
+      "p": 6,
+      "q": 0,
+      "r": 4,
+      "s": 1,
+      "k": -2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(4<sup>4</sup>)<sup>1</sup> = 4<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(4<sup>4</sup>)<sup>1</sup></span>은 <span class=\"m\">4<sup>4</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 1). 그림의 한 줄이 <span class=\"m\">4<sup>4</sup></span> 하나예요.</li>\n            <li>상자가 1 × 4 직사각형을 이루니까 전체 개수는 4. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(4<sup>4</sup>)<sup>1</sup> = 256<sup>1</sup> = 256 = 4<sup>4</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 5,
+      "p": 6,
+      "q": 0,
+      "r": 4,
+      "s": 1,
+      "k": -2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">4<sup>−2</sup> = 1/16</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷4.</li>\n          <li><span class=\"m\">4<sup>−2</sup> = 1/16</span>: 1보다 작아져도 계속 ÷4 하면 분수가 돼요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 2,
+      "n": 5,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 3,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>2</sup> · 3<sup>5</sup> = 3<sup>7</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>2</sup></span>은 같은 수 3 여러 개(개수: 2)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">3</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 2 + 5 = 7</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>2</sup> · 3<sup>5</sup> = 9 × 243 = 2187 = 3<sup>7</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 2,
+      "n": 5,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 3,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>3</sup> ÷ 3<sup>4</sup> = 3<sup>−1</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 3, 아래(분모)에 4.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(3 ÷ 3 = 1). 사라지는 쌍의 수: 3. 그래서 지수끼리 빼요.</li>\n            <li>아래에 남은 개수: 1. 즉 <span class=\"m\">1/3<sup>1</sup></span>이에요. 법칙대로 하면 <span class=\"m\">3<sup>−1</sup></span>이니까, 음수 지수는 \"1 나누기\"라는 뜻이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">27 ÷ 81 = 1/3</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 2,
+      "n": 5,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 3,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>4</sup>)<sup>3</sup> = 3<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>4</sup>)<sup>3</sup></span>은 <span class=\"m\">3<sup>4</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 3). 그림의 한 줄이 <span class=\"m\">3<sup>4</sup></span> 하나예요.</li>\n            <li>상자가 3 × 4 직사각형을 이루니까 전체 개수는 12. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>4</sup>)<sup>3</sup> = 81<sup>3</sup> = 5.31e+5 = 3<sup>12</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 2,
+      "n": 5,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 3,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>−1</sup> = 1/3</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷3.</li>\n          <li><span class=\"m\">3<sup>−1</sup> = 1/3</span>: 1보다 작아져도 계속 ÷3 하면 분수가 돼요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 3,
+      "r": 1,
+      "s": 4,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>1</sup> · 3<sup>1</sup> = 3<sup>2</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>1</sup></span>은 같은 수 3 여러 개(개수: 1)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">3</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 1 + 1 = 2</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>1</sup> · 3<sup>1</sup> = 3 × 3 = 9 = 3<sup>2</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 3,
+      "r": 1,
+      "s": 4,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>0</sup> ÷ 3<sup>3</sup> = 3<sup>−3</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 0, 아래(분모)에 3.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(3 ÷ 3 = 1). 사라지는 쌍의 수: 0. 그래서 지수끼리 빼요.</li>\n            <li>아래에 남은 개수: 3. 즉 <span class=\"m\">1/3<sup>3</sup></span>이에요. 법칙대로 하면 <span class=\"m\">3<sup>−3</sup></span>이니까, 음수 지수는 \"1 나누기\"라는 뜻이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 ÷ 27 = 1/27</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 3,
+      "r": 1,
+      "s": 4,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>1</sup>)<sup>4</sup> = 3<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>1</sup>)<sup>4</sup></span>은 <span class=\"m\">3<sup>1</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 4). 그림의 한 줄이 <span class=\"m\">3<sup>1</sup></span> 하나예요.</li>\n            <li>상자가 4 × 1 직사각형을 이루니까 전체 개수는 4. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>1</sup>)<sup>4</sup> = 3<sup>4</sup> = 81 = 3<sup>4</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 1,
+      "p": 0,
+      "q": 3,
+      "r": 1,
+      "s": 4,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷3.</li>\n          <li><span class=\"m\">3<sup>0</sup> = 1</span>: <span class=\"m\">3<sup>1</sup> = 3</span>에서 왼쪽으로 한 칸 가면 <span class=\"m\">3 ÷ 3 = 1</span>이에요. 하나도 안 곱하면 0이 아니라 1이 남아요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 6,
+      "p": 3,
+      "q": 3,
+      "r": 2,
+      "s": 4,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>1</sup> · 2<sup>6</sup> = 2<sup>7</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>1</sup></span>은 같은 수 2 여러 개(개수: 1)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">2</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 1 + 6 = 7</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>1</sup> · 2<sup>6</sup> = 2 × 64 = 128 = 2<sup>7</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 6,
+      "p": 3,
+      "q": 3,
+      "r": 2,
+      "s": 4,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>3</sup> ÷ 2<sup>3</sup> = 2<sup>0</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 3, 아래(분모)에 3.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(2 ÷ 2 = 1). 사라지는 쌍의 수: 3. 그래서 지수끼리 빼요.</li>\n            <li>모두 약분되고 1만 남아요. 법칙대로 하면 <span class=\"m\">2<sup>3</sup> ÷ 2<sup>3</sup> = 2<sup>0</sup></span>이니까, <span class=\"m\">2<sup>0</sup></span>은 1이어야 해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">8 ÷ 8 = 1</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 6,
+      "p": 3,
+      "q": 3,
+      "r": 2,
+      "s": 4,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>2</sup>)<sup>4</sup> = 2<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>2</sup>)<sup>4</sup></span>은 <span class=\"m\">2<sup>2</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 4). 그림의 한 줄이 <span class=\"m\">2<sup>2</sup></span> 하나예요.</li>\n            <li>상자가 4 × 2 직사각형을 이루니까 전체 개수는 8. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>2</sup>)<sup>4</sup> = 4<sup>4</sup> = 256 = 2<sup>8</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 1,
+      "n": 6,
+      "p": 3,
+      "q": 3,
+      "r": 2,
+      "s": 4,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>−1</sup> = 1/2</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷2.</li>\n          <li><span class=\"m\">2<sup>−1</sup> = 1/2</span>: 1보다 작아져도 계속 ÷2 하면 분수가 돼요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 4,
+      "n": 4,
+      "p": 2,
+      "q": 6,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>4</sup> · 4<sup>4</sup> = 4<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">4<sup>4</sup></span>은 같은 수 4 여러 개(개수: 4)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">4</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 4 + 4 = 8</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4<sup>4</sup> · 4<sup>4</sup> = 256 × 256 = 65536 = 4<sup>8</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 4,
+      "n": 4,
+      "p": 2,
+      "q": 6,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>2</sup> ÷ 4<sup>6</sup> = 4<sup>−4</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 2, 아래(분모)에 6.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(4 ÷ 4 = 1). 사라지는 쌍의 수: 2. 그래서 지수끼리 빼요.</li>\n            <li>아래에 남은 개수: 4. 즉 <span class=\"m\">1/4<sup>4</sup></span>이에요. 법칙대로 하면 <span class=\"m\">4<sup>−4</sup></span>이니까, 음수 지수는 \"1 나누기\"라는 뜻이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">16 ÷ 4096 = 1/256</span></div>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 4,
+      "n": 4,
+      "p": 2,
+      "q": 6,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(4<sup>3</sup>)<sup>3</sup> = 4<sup>9</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(4<sup>3</sup>)<sup>3</sup></span>은 <span class=\"m\">4<sup>3</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 3). 그림의 한 줄이 <span class=\"m\">4<sup>3</sup></span> 하나예요.</li>\n            <li>상자가 3 × 3 직사각형을 이루니까 전체 개수는 9. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(4<sup>3</sup>)<sup>3</sup> = 64<sup>3</sup> = 2.62e+5 = 4<sup>9</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 4,
+      "n": 4,
+      "p": 2,
+      "q": 6,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">4<sup>−1</sup> = 1/4</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷4.</li>\n          <li><span class=\"m\">4<sup>−1</sup> = 1/4</span>: 1보다 작아져도 계속 ÷4 하면 분수가 돼요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 4,
+      "p": 6,
+      "q": 3,
+      "r": 2,
+      "s": 2,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>1</sup> · 3<sup>4</sup> = 3<sup>5</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>1</sup></span>은 같은 수 3 여러 개(개수: 1)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">3</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 1 + 4 = 5</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>1</sup> · 3<sup>4</sup> = 3 × 81 = 243 = 3<sup>5</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 4,
+      "p": 6,
+      "q": 3,
+      "r": 2,
+      "s": 2,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>6</sup> ÷ 3<sup>3</sup> = 3<sup>3</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 6, 아래(분모)에 3.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(3 ÷ 3 = 1). 사라지는 쌍의 수: 3. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 3. 그래서 답은 <span class=\"m\">3<sup>3</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">729 ÷ 27 = 27</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 4,
+      "p": 6,
+      "q": 3,
+      "r": 2,
+      "s": 2,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>2</sup>)<sup>2</sup> = 3<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>2</sup>)<sup>2</sup></span>은 <span class=\"m\">3<sup>2</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 2). 그림의 한 줄이 <span class=\"m\">3<sup>2</sup></span> 하나예요.</li>\n            <li>상자가 2 × 2 직사각형을 이루니까 전체 개수는 4. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>2</sup>)<sup>2</sup> = 9<sup>2</sup> = 81 = 3<sup>4</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 4,
+      "p": 6,
+      "q": 3,
+      "r": 2,
+      "s": 2,
+      "k": 2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>2</sup> = 9</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷3.</li>\n          <li><span class=\"m\">3<sup>2</sup> = 9</span>: 곱하는 수 3, 개수 2.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 4,
+      "n": 6,
+      "p": 2,
+      "q": 5,
+      "r": 3,
+      "s": 4,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>4</sup> · 2<sup>6</sup> = 2<sup>10</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>4</sup></span>은 같은 수 2 여러 개(개수: 4)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">2</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 4 + 6 = 10</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>4</sup> · 2<sup>6</sup> = 16 × 64 = 1024 = 2<sup>10</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 4,
+      "n": 6,
+      "p": 2,
+      "q": 5,
+      "r": 3,
+      "s": 4,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>2</sup> ÷ 2<sup>5</sup> = 2<sup>−3</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 2, 아래(분모)에 5.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(2 ÷ 2 = 1). 사라지는 쌍의 수: 2. 그래서 지수끼리 빼요.</li>\n            <li>아래에 남은 개수: 3. 즉 <span class=\"m\">1/2<sup>3</sup></span>이에요. 법칙대로 하면 <span class=\"m\">2<sup>−3</sup></span>이니까, 음수 지수는 \"1 나누기\"라는 뜻이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4 ÷ 32 = 1/8</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 4,
+      "n": 6,
+      "p": 2,
+      "q": 5,
+      "r": 3,
+      "s": 4,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>3</sup>)<sup>4</sup> = 2<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>3</sup>)<sup>4</sup></span>은 <span class=\"m\">2<sup>3</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 4). 그림의 한 줄이 <span class=\"m\">2<sup>3</sup></span> 하나예요.</li>\n            <li>상자가 4 × 3 직사각형을 이루니까 전체 개수는 12. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>3</sup>)<sup>4</sup> = 8<sup>4</sup> = 4096 = 2<sup>12</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 4,
+      "n": 6,
+      "p": 2,
+      "q": 5,
+      "r": 3,
+      "s": 4,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>−1</sup> = 1/2</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷2.</li>\n          <li><span class=\"m\">2<sup>−1</sup> = 1/2</span>: 1보다 작아져도 계속 ÷2 하면 분수가 돼요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 1,
+      "p": 0,
+      "q": 5,
+      "r": 3,
+      "s": 3,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>3</sup> · 4<sup>1</sup> = 4<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">4<sup>3</sup></span>은 같은 수 4 여러 개(개수: 3)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">4</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 3 + 1 = 4</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4<sup>3</sup> · 4<sup>1</sup> = 64 × 4 = 256 = 4<sup>4</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 1,
+      "p": 0,
+      "q": 5,
+      "r": 3,
+      "s": 3,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>0</sup> ÷ 4<sup>5</sup> = 4<sup>−5</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 0, 아래(분모)에 5.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(4 ÷ 4 = 1). 사라지는 쌍의 수: 0. 그래서 지수끼리 빼요.</li>\n            <li>아래에 남은 개수: 5. 즉 <span class=\"m\">1/4<sup>5</sup></span>이에요. 법칙대로 하면 <span class=\"m\">4<sup>−5</sup></span>이니까, 음수 지수는 \"1 나누기\"라는 뜻이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 ÷ 1024 = 1/1024</span></div>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 1,
+      "p": 0,
+      "q": 5,
+      "r": 3,
+      "s": 3,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(4<sup>3</sup>)<sup>3</sup> = 4<sup>9</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(4<sup>3</sup>)<sup>3</sup></span>은 <span class=\"m\">4<sup>3</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 3). 그림의 한 줄이 <span class=\"m\">4<sup>3</sup></span> 하나예요.</li>\n            <li>상자가 3 × 3 직사각형을 이루니까 전체 개수는 9. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(4<sup>3</sup>)<sup>3</sup> = 64<sup>3</sup> = 2.62e+5 = 4<sup>9</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 1,
+      "p": 0,
+      "q": 5,
+      "r": 3,
+      "s": 3,
+      "k": 2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">4<sup>2</sup> = 16</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷4.</li>\n          <li><span class=\"m\">4<sup>2</sup> = 16</span>: 곱하는 수 4, 개수 2.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 2,
+      "p": 4,
+      "q": 4,
+      "r": 1,
+      "s": 3,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>1</sup> · 3<sup>2</sup> = 3<sup>3</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>1</sup></span>은 같은 수 3 여러 개(개수: 1)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">3</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 1 + 2 = 3</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>1</sup> · 3<sup>2</sup> = 3 × 9 = 27 = 3<sup>3</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 2,
+      "p": 4,
+      "q": 4,
+      "r": 1,
+      "s": 3,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>4</sup> ÷ 3<sup>4</sup> = 3<sup>0</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 4, 아래(분모)에 4.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(3 ÷ 3 = 1). 사라지는 쌍의 수: 4. 그래서 지수끼리 빼요.</li>\n            <li>모두 약분되고 1만 남아요. 법칙대로 하면 <span class=\"m\">3<sup>4</sup> ÷ 3<sup>4</sup> = 3<sup>0</sup></span>이니까, <span class=\"m\">3<sup>0</sup></span>은 1이어야 해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">81 ÷ 81 = 1</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 2,
+      "p": 4,
+      "q": 4,
+      "r": 1,
+      "s": 3,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>1</sup>)<sup>3</sup> = 3<sup>3</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>1</sup>)<sup>3</sup></span>은 <span class=\"m\">3<sup>1</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 3). 그림의 한 줄이 <span class=\"m\">3<sup>1</sup></span> 하나예요.</li>\n            <li>상자가 3 × 1 직사각형을 이루니까 전체 개수는 3. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>1</sup>)<sup>3</sup> = 3<sup>3</sup> = 27 = 3<sup>3</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 1,
+      "n": 2,
+      "p": 4,
+      "q": 4,
+      "r": 1,
+      "s": 3,
+      "k": 2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>2</sup> = 9</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷3.</li>\n          <li><span class=\"m\">3<sup>2</sup> = 9</span>: 곱하는 수 3, 개수 2.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 6,
+      "n": 3,
+      "p": 5,
+      "q": 6,
+      "r": 2,
+      "s": 4,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>6</sup> · 2<sup>3</sup> = 2<sup>9</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>6</sup></span>은 같은 수 2 여러 개(개수: 6)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">2</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 6 + 3 = 9</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>6</sup> · 2<sup>3</sup> = 64 × 8 = 512 = 2<sup>9</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 6,
+      "n": 3,
+      "p": 5,
+      "q": 6,
+      "r": 2,
+      "s": 4,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>5</sup> ÷ 2<sup>6</sup> = 2<sup>−1</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 5, 아래(분모)에 6.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(2 ÷ 2 = 1). 사라지는 쌍의 수: 5. 그래서 지수끼리 빼요.</li>\n            <li>아래에 남은 개수: 1. 즉 <span class=\"m\">1/2<sup>1</sup></span>이에요. 법칙대로 하면 <span class=\"m\">2<sup>−1</sup></span>이니까, 음수 지수는 \"1 나누기\"라는 뜻이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">32 ÷ 64 = 1/2</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 6,
+      "n": 3,
+      "p": 5,
+      "q": 6,
+      "r": 2,
+      "s": 4,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>2</sup>)<sup>4</sup> = 2<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>2</sup>)<sup>4</sup></span>은 <span class=\"m\">2<sup>2</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 4). 그림의 한 줄이 <span class=\"m\">2<sup>2</sup></span> 하나예요.</li>\n            <li>상자가 4 × 2 직사각형을 이루니까 전체 개수는 8. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>2</sup>)<sup>4</sup> = 4<sup>4</sup> = 256 = 2<sup>8</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 6,
+      "n": 3,
+      "p": 5,
+      "q": 6,
+      "r": 2,
+      "s": 4,
+      "k": 1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>1</sup> = 2</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷2.</li>\n          <li><span class=\"m\">2<sup>1</sup> = 2</span>: 곱하는 수 2, 개수 1.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 0,
+      "q": 0,
+      "r": 4,
+      "s": 3,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>3</sup> · 5<sup>3</sup> = 5<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>3</sup></span>은 같은 수 5 여러 개(개수: 3)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">5</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 3 + 3 = 6</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>3</sup> · 5<sup>3</sup> = 125 × 125 = 15625 = 5<sup>6</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 0,
+      "q": 0,
+      "r": 4,
+      "s": 3,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>0</sup> ÷ 5<sup>0</sup> = 5<sup>0</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 0, 아래(분모)에 0.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(5 ÷ 5 = 1). 사라지는 쌍의 수: 0. 그래서 지수끼리 빼요.</li>\n            <li>모두 약분되고 1만 남아요. 법칙대로 하면 <span class=\"m\">5<sup>0</sup> ÷ 5<sup>0</sup> = 5<sup>0</sup></span>이니까, <span class=\"m\">5<sup>0</sup></span>은 1이어야 해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 ÷ 1 = 1</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 0,
+      "q": 0,
+      "r": 4,
+      "s": 3,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>4</sup>)<sup>3</sup> = 5<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>4</sup>)<sup>3</sup></span>은 <span class=\"m\">5<sup>4</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 3). 그림의 한 줄이 <span class=\"m\">5<sup>4</sup></span> 하나예요.</li>\n            <li>상자가 3 × 4 직사각형을 이루니까 전체 개수는 12. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>4</sup>)<sup>3</sup> = 625<sup>3</sup> = 2.44e+8 = 5<sup>12</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 0,
+      "q": 0,
+      "r": 4,
+      "s": 3,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷5.</li>\n          <li><span class=\"m\">5<sup>0</sup> = 1</span>: <span class=\"m\">5<sup>1</sup> = 5</span>에서 왼쪽으로 한 칸 가면 <span class=\"m\">5 ÷ 5 = 1</span>이에요. 하나도 안 곱하면 0이 아니라 1이 남아요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 2,
+      "p": 3,
+      "q": 2,
+      "r": 4,
+      "s": 3,
+      "k": -3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>3</sup> · 3<sup>2</sup> = 3<sup>5</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>3</sup></span>은 같은 수 3 여러 개(개수: 3)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">3</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 3 + 2 = 5</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>3</sup> · 3<sup>2</sup> = 27 × 9 = 243 = 3<sup>5</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 2,
+      "p": 3,
+      "q": 2,
+      "r": 4,
+      "s": 3,
+      "k": -3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>3</sup> ÷ 3<sup>2</sup> = 3<sup>1</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 3, 아래(분모)에 2.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(3 ÷ 3 = 1). 사라지는 쌍의 수: 2. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 1. 그래서 답은 <span class=\"m\">3<sup>1</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">27 ÷ 9 = 3</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 2,
+      "p": 3,
+      "q": 2,
+      "r": 4,
+      "s": 3,
+      "k": -3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>4</sup>)<sup>3</sup> = 3<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>4</sup>)<sup>3</sup></span>은 <span class=\"m\">3<sup>4</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 3). 그림의 한 줄이 <span class=\"m\">3<sup>4</sup></span> 하나예요.</li>\n            <li>상자가 3 × 4 직사각형을 이루니까 전체 개수는 12. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>4</sup>)<sup>3</sup> = 81<sup>3</sup> = 5.31e+5 = 3<sup>12</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 2,
+      "p": 3,
+      "q": 2,
+      "r": 4,
+      "s": 3,
+      "k": -3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>−3</sup> = 1/27</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷3.</li>\n          <li><span class=\"m\">3<sup>−3</sup> = 1/27</span>: 1보다 작아져도 계속 ÷3 하면 분수가 돼요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 1,
+      "n": 3,
+      "p": 5,
+      "q": 2,
+      "r": 2,
+      "s": 4,
+      "k": -2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>1</sup> · 4<sup>3</sup> = 4<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">4<sup>1</sup></span>은 같은 수 4 여러 개(개수: 1)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">4</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 1 + 3 = 4</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4<sup>1</sup> · 4<sup>3</sup> = 4 × 64 = 256 = 4<sup>4</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 1,
+      "n": 3,
+      "p": 5,
+      "q": 2,
+      "r": 2,
+      "s": 4,
+      "k": -2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>5</sup> ÷ 4<sup>2</sup> = 4<sup>3</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 5, 아래(분모)에 2.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(4 ÷ 4 = 1). 사라지는 쌍의 수: 2. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 3. 그래서 답은 <span class=\"m\">4<sup>3</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1024 ÷ 16 = 64</span></div>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 1,
+      "n": 3,
+      "p": 5,
+      "q": 2,
+      "r": 2,
+      "s": 4,
+      "k": -2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(4<sup>2</sup>)<sup>4</sup> = 4<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(4<sup>2</sup>)<sup>4</sup></span>은 <span class=\"m\">4<sup>2</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 4). 그림의 한 줄이 <span class=\"m\">4<sup>2</sup></span> 하나예요.</li>\n            <li>상자가 4 × 2 직사각형을 이루니까 전체 개수는 8. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(4<sup>2</sup>)<sup>4</sup> = 16<sup>4</sup> = 65536 = 4<sup>8</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 1,
+      "n": 3,
+      "p": 5,
+      "q": 2,
+      "r": 2,
+      "s": 4,
+      "k": -2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">4<sup>−2</sup> = 1/16</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷4.</li>\n          <li><span class=\"m\">4<sup>−2</sup> = 1/16</span>: 1보다 작아져도 계속 ÷4 하면 분수가 돼요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 2,
+      "q": 4,
+      "r": 4,
+      "s": 2,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>3</sup> · 5<sup>3</sup> = 5<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>3</sup></span>은 같은 수 5 여러 개(개수: 3)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">5</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 3 + 3 = 6</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>3</sup> · 5<sup>3</sup> = 125 × 125 = 15625 = 5<sup>6</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 2,
+      "q": 4,
+      "r": 4,
+      "s": 2,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>2</sup> ÷ 5<sup>4</sup> = 5<sup>−2</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 2, 아래(분모)에 4.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(5 ÷ 5 = 1). 사라지는 쌍의 수: 2. 그래서 지수끼리 빼요.</li>\n            <li>아래에 남은 개수: 2. 즉 <span class=\"m\">1/5<sup>2</sup></span>이에요. 법칙대로 하면 <span class=\"m\">5<sup>−2</sup></span>이니까, 음수 지수는 \"1 나누기\"라는 뜻이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">25 ÷ 625 = 1/25</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 2,
+      "q": 4,
+      "r": 4,
+      "s": 2,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>4</sup>)<sup>2</sup> = 5<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>4</sup>)<sup>2</sup></span>은 <span class=\"m\">5<sup>4</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 2). 그림의 한 줄이 <span class=\"m\">5<sup>4</sup></span> 하나예요.</li>\n            <li>상자가 2 × 4 직사각형을 이루니까 전체 개수는 8. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>4</sup>)<sup>2</sup> = 625<sup>2</sup> = 3.91e+5 = 5<sup>8</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 3,
+      "p": 2,
+      "q": 4,
+      "r": 4,
+      "s": 2,
+      "k": 3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>3</sup> = 125</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷5.</li>\n          <li><span class=\"m\">5<sup>3</sup> = 125</span>: 곱하는 수 5, 개수 3.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 1,
+      "p": 3,
+      "q": 4,
+      "r": 2,
+      "s": 3,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>2</sup> · 2<sup>1</sup> = 2<sup>3</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>2</sup></span>은 같은 수 2 여러 개(개수: 2)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">2</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 2 + 1 = 3</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>2</sup> · 2<sup>1</sup> = 4 × 2 = 8 = 2<sup>3</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 1,
+      "p": 3,
+      "q": 4,
+      "r": 2,
+      "s": 3,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>3</sup> ÷ 2<sup>4</sup> = 2<sup>−1</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 3, 아래(분모)에 4.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(2 ÷ 2 = 1). 사라지는 쌍의 수: 3. 그래서 지수끼리 빼요.</li>\n            <li>아래에 남은 개수: 1. 즉 <span class=\"m\">1/2<sup>1</sup></span>이에요. 법칙대로 하면 <span class=\"m\">2<sup>−1</sup></span>이니까, 음수 지수는 \"1 나누기\"라는 뜻이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">8 ÷ 16 = 1/2</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 1,
+      "p": 3,
+      "q": 4,
+      "r": 2,
+      "s": 3,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>2</sup>)<sup>3</sup> = 2<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>2</sup>)<sup>3</sup></span>은 <span class=\"m\">2<sup>2</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 3). 그림의 한 줄이 <span class=\"m\">2<sup>2</sup></span> 하나예요.</li>\n            <li>상자가 3 × 2 직사각형을 이루니까 전체 개수는 6. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>2</sup>)<sup>3</sup> = 4<sup>3</sup> = 64 = 2<sup>6</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 1,
+      "p": 3,
+      "q": 4,
+      "r": 2,
+      "s": 3,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷2.</li>\n          <li><span class=\"m\">2<sup>0</sup> = 1</span>: <span class=\"m\">2<sup>1</sup> = 2</span>에서 왼쪽으로 한 칸 가면 <span class=\"m\">2 ÷ 2 = 1</span>이에요. 하나도 안 곱하면 0이 아니라 1이 남아요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 3,
+      "p": 6,
+      "q": 3,
+      "r": 3,
+      "s": 4,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>2</sup> · 2<sup>3</sup> = 2<sup>5</sup></span></div>\n          <ul>\n            <li><span class=\"m\">2<sup>2</sup></span>은 같은 수 2 여러 개(개수: 2)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">2</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 2 + 3 = 5</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2<sup>2</sup> · 2<sup>3</sup> = 4 × 8 = 32 = 2<sup>5</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 3,
+      "p": 6,
+      "q": 3,
+      "r": 3,
+      "s": 4,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">2<sup>6</sup> ÷ 2<sup>3</sup> = 2<sup>3</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 6, 아래(분모)에 3.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(2 ÷ 2 = 1). 사라지는 쌍의 수: 3. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 3. 그래서 답은 <span class=\"m\">2<sup>3</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">64 ÷ 8 = 8</span></div>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 3,
+      "p": 6,
+      "q": 3,
+      "r": 3,
+      "s": 4,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(2<sup>3</sup>)<sup>4</sup> = 2<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(2<sup>3</sup>)<sup>4</sup></span>은 <span class=\"m\">2<sup>3</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 4). 그림의 한 줄이 <span class=\"m\">2<sup>3</sup></span> 하나예요.</li>\n            <li>상자가 4 × 3 직사각형을 이루니까 전체 개수는 12. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(2<sup>3</sup>)<sup>4</sup> = 8<sup>4</sup> = 4096 = 2<sup>12</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "m": 2,
+      "n": 3,
+      "p": 6,
+      "q": 3,
+      "r": 3,
+      "s": 4,
+      "k": 3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">2<sup>3</sup> = 8</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷2.</li>\n          <li><span class=\"m\">2<sup>3</sup> = 8</span>: 곱하는 수 2, 개수 3.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 4,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 4,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>3</sup> · 3<sup>4</sup> = 3<sup>7</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>3</sup></span>은 같은 수 3 여러 개(개수: 3)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">3</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 3 + 4 = 7</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>3</sup> · 3<sup>4</sup> = 27 × 81 = 2187 = 3<sup>7</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 4,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 4,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>3</sup> ÷ 3<sup>4</sup> = 3<sup>−1</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 3, 아래(분모)에 4.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(3 ÷ 3 = 1). 사라지는 쌍의 수: 3. 그래서 지수끼리 빼요.</li>\n            <li>아래에 남은 개수: 1. 즉 <span class=\"m\">1/3<sup>1</sup></span>이에요. 법칙대로 하면 <span class=\"m\">3<sup>−1</sup></span>이니까, 음수 지수는 \"1 나누기\"라는 뜻이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">27 ÷ 81 = 1/3</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 4,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 4,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>4</sup>)<sup>4</sup> = 3<sup>16</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>4</sup>)<sup>4</sup></span>은 <span class=\"m\">3<sup>4</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 4). 그림의 한 줄이 <span class=\"m\">3<sup>4</sup></span> 하나예요.</li>\n            <li>상자가 4 × 4 직사각형을 이루니까 전체 개수는 16. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>4</sup>)<sup>4</sup> = 81<sup>4</sup> = 4.30e+7 = 3<sup>16</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 3,
+      "n": 4,
+      "p": 3,
+      "q": 4,
+      "r": 4,
+      "s": 4,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>−1</sup> = 1/3</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷3.</li>\n          <li><span class=\"m\">3<sup>−1</sup> = 1/3</span>: 1보다 작아져도 계속 ÷3 하면 분수가 돼요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 2,
+      "p": 6,
+      "q": 5,
+      "r": 1,
+      "s": 3,
+      "k": -3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>3</sup> · 4<sup>2</sup> = 4<sup>5</sup></span></div>\n          <ul>\n            <li><span class=\"m\">4<sup>3</sup></span>은 같은 수 4 여러 개(개수: 3)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">4</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 3 + 2 = 5</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4<sup>3</sup> · 4<sup>2</sup> = 64 × 16 = 1024 = 4<sup>5</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 2,
+      "p": 6,
+      "q": 5,
+      "r": 1,
+      "s": 3,
+      "k": -3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>6</sup> ÷ 4<sup>5</sup> = 4<sup>1</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 6, 아래(분모)에 5.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(4 ÷ 4 = 1). 사라지는 쌍의 수: 5. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 1. 그래서 답은 <span class=\"m\">4<sup>1</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4096 ÷ 1024 = 4</span></div>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 2,
+      "p": 6,
+      "q": 5,
+      "r": 1,
+      "s": 3,
+      "k": -3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(4<sup>1</sup>)<sup>3</sup> = 4<sup>3</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(4<sup>1</sup>)<sup>3</sup></span>은 <span class=\"m\">4<sup>1</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 3). 그림의 한 줄이 <span class=\"m\">4<sup>1</sup></span> 하나예요.</li>\n            <li>상자가 3 × 1 직사각형을 이루니까 전체 개수는 3. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(4<sup>1</sup>)<sup>3</sup> = 4<sup>3</sup> = 64 = 4<sup>3</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 3,
+      "n": 2,
+      "p": 6,
+      "q": 5,
+      "r": 1,
+      "s": 3,
+      "k": -3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">4<sup>−3</sup> = 1/64</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷4.</li>\n          <li><span class=\"m\">4<sup>−3</sup> = 1/64</span>: 1보다 작아져도 계속 ÷4 하면 분수가 돼요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 4,
+      "n": 3,
+      "p": 3,
+      "q": 6,
+      "r": 4,
+      "s": 2,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>4</sup> · 5<sup>3</sup> = 5<sup>7</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>4</sup></span>은 같은 수 5 여러 개(개수: 4)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">5</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 4 + 3 = 7</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>4</sup> · 5<sup>3</sup> = 625 × 125 = 78125 = 5<sup>7</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 4,
+      "n": 3,
+      "p": 3,
+      "q": 6,
+      "r": 4,
+      "s": 2,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>3</sup> ÷ 5<sup>6</sup> = 5<sup>−3</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 3, 아래(분모)에 6.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(5 ÷ 5 = 1). 사라지는 쌍의 수: 3. 그래서 지수끼리 빼요.</li>\n            <li>아래에 남은 개수: 3. 즉 <span class=\"m\">1/5<sup>3</sup></span>이에요. 법칙대로 하면 <span class=\"m\">5<sup>−3</sup></span>이니까, 음수 지수는 \"1 나누기\"라는 뜻이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">125 ÷ 15625 = 1/125</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 4,
+      "n": 3,
+      "p": 3,
+      "q": 6,
+      "r": 4,
+      "s": 2,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>4</sup>)<sup>2</sup> = 5<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>4</sup>)<sup>2</sup></span>은 <span class=\"m\">5<sup>4</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 2). 그림의 한 줄이 <span class=\"m\">5<sup>4</sup></span> 하나예요.</li>\n            <li>상자가 2 × 4 직사각형을 이루니까 전체 개수는 8. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>4</sup>)<sup>2</sup> = 625<sup>2</sup> = 3.91e+5 = 5<sup>8</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 4,
+      "n": 3,
+      "p": 3,
+      "q": 6,
+      "r": 4,
+      "s": 2,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷5.</li>\n          <li><span class=\"m\">5<sup>0</sup> = 1</span>: <span class=\"m\">5<sup>1</sup> = 5</span>에서 왼쪽으로 한 칸 가면 <span class=\"m\">5 ÷ 5 = 1</span>이에요. 하나도 안 곱하면 0이 아니라 1이 남아요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 6,
+      "n": 6,
+      "p": 4,
+      "q": 4,
+      "r": 3,
+      "s": 4,
+      "k": -2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>6</sup> · 4<sup>6</sup> = 4<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">4<sup>6</sup></span>은 같은 수 4 여러 개(개수: 6)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">4</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 6 + 6 = 12</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">4<sup>6</sup> · 4<sup>6</sup> = 4096 × 4096 = 1.68e+7 = 4<sup>12</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 6,
+      "n": 6,
+      "p": 4,
+      "q": 4,
+      "r": 3,
+      "s": 4,
+      "k": -2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">4<sup>4</sup> ÷ 4<sup>4</sup> = 4<sup>0</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 4, 아래(분모)에 4.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(4 ÷ 4 = 1). 사라지는 쌍의 수: 4. 그래서 지수끼리 빼요.</li>\n            <li>모두 약분되고 1만 남아요. 법칙대로 하면 <span class=\"m\">4<sup>4</sup> ÷ 4<sup>4</sup> = 4<sup>0</sup></span>이니까, <span class=\"m\">4<sup>0</sup></span>은 1이어야 해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">256 ÷ 256 = 1</span></div>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 6,
+      "n": 6,
+      "p": 4,
+      "q": 4,
+      "r": 3,
+      "s": 4,
+      "k": -2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(4<sup>3</sup>)<sup>4</sup> = 4<sup>12</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(4<sup>3</sup>)<sup>4</sup></span>은 <span class=\"m\">4<sup>3</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 4). 그림의 한 줄이 <span class=\"m\">4<sup>3</sup></span> 하나예요.</li>\n            <li>상자가 4 × 3 직사각형을 이루니까 전체 개수는 12. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(4<sup>3</sup>)<sup>4</sup> = 64<sup>4</sup> = 1.68e+7 = 4<sup>12</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "m": 6,
+      "n": 6,
+      "p": 4,
+      "q": 4,
+      "r": 3,
+      "s": 4,
+      "k": -2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">4<sup>−2</sup> = 1/16</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷4.</li>\n          <li><span class=\"m\">4<sup>−2</sup> = 1/16</span>: 1보다 작아져도 계속 ÷4 하면 분수가 돼요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 1,
+      "p": 2,
+      "q": 0,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>3</sup> · 5<sup>1</sup> = 5<sup>4</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>3</sup></span>은 같은 수 5 여러 개(개수: 3)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">5</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 3 + 1 = 4</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>3</sup> · 5<sup>1</sup> = 125 × 5 = 625 = 5<sup>4</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 1,
+      "p": 2,
+      "q": 0,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>2</sup> ÷ 5<sup>0</sup> = 5<sup>2</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 2, 아래(분모)에 0.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(5 ÷ 5 = 1). 사라지는 쌍의 수: 0. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 2. 그래서 답은 <span class=\"m\">5<sup>2</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">25 ÷ 1 = 25</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 1,
+      "p": 2,
+      "q": 0,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>3</sup>)<sup>3</sup> = 5<sup>9</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>3</sup>)<sup>3</sup></span>은 <span class=\"m\">5<sup>3</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 3). 그림의 한 줄이 <span class=\"m\">5<sup>3</sup></span> 하나예요.</li>\n            <li>상자가 3 × 3 직사각형을 이루니까 전체 개수는 9. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>3</sup>)<sup>3</sup> = 125<sup>3</sup> = 1.95e+6 = 5<sup>9</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 3,
+      "n": 1,
+      "p": 2,
+      "q": 0,
+      "r": 3,
+      "s": 3,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>−1</sup> = 1/5</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷5.</li>\n          <li><span class=\"m\">5<sup>−1</sup> = 1/5</span>: 1보다 작아져도 계속 ÷5 하면 분수가 돼요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 1,
+      "p": 3,
+      "q": 0,
+      "r": 2,
+      "s": 3,
+      "k": -1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>1</sup> · 5<sup>1</sup> = 5<sup>2</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>1</sup></span>은 같은 수 5 여러 개(개수: 1)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">5</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 1 + 1 = 2</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>1</sup> · 5<sup>1</sup> = 5 × 5 = 25 = 5<sup>2</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 1,
+      "p": 3,
+      "q": 0,
+      "r": 2,
+      "s": 3,
+      "k": -1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>3</sup> ÷ 5<sup>0</sup> = 5<sup>3</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 3, 아래(분모)에 0.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(5 ÷ 5 = 1). 사라지는 쌍의 수: 0. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 3. 그래서 답은 <span class=\"m\">5<sup>3</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">125 ÷ 1 = 125</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 1,
+      "p": 3,
+      "q": 0,
+      "r": 2,
+      "s": 3,
+      "k": -1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>2</sup>)<sup>3</sup> = 5<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>2</sup>)<sup>3</sup></span>은 <span class=\"m\">5<sup>2</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 3). 그림의 한 줄이 <span class=\"m\">5<sup>2</sup></span> 하나예요.</li>\n            <li>상자가 3 × 2 직사각형을 이루니까 전체 개수는 6. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>2</sup>)<sup>3</sup> = 25<sup>3</sup> = 15625 = 5<sup>6</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 1,
+      "p": 3,
+      "q": 0,
+      "r": 2,
+      "s": 3,
+      "k": -1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>−1</sup> = 1/5</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷5.</li>\n          <li><span class=\"m\">5<sup>−1</sup> = 1/5</span>: 1보다 작아져도 계속 ÷5 하면 분수가 돼요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 4,
+      "p": 6,
+      "q": 5,
+      "r": 4,
+      "s": 4,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>6</sup> · 5<sup>4</sup> = 5<sup>10</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>6</sup></span>은 같은 수 5 여러 개(개수: 6)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">5</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 6 + 4 = 10</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>6</sup> · 5<sup>4</sup> = 15625 × 625 = 9.77e+6 = 5<sup>10</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 4,
+      "p": 6,
+      "q": 5,
+      "r": 4,
+      "s": 4,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>6</sup> ÷ 5<sup>5</sup> = 5<sup>1</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 6, 아래(분모)에 5.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(5 ÷ 5 = 1). 사라지는 쌍의 수: 5. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 1. 그래서 답은 <span class=\"m\">5<sup>1</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">15625 ÷ 3125 = 5</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 4,
+      "p": 6,
+      "q": 5,
+      "r": 4,
+      "s": 4,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>4</sup>)<sup>4</sup> = 5<sup>16</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>4</sup>)<sup>4</sup></span>은 <span class=\"m\">5<sup>4</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 4). 그림의 한 줄이 <span class=\"m\">5<sup>4</sup></span> 하나예요.</li>\n            <li>상자가 4 × 4 직사각형을 이루니까 전체 개수는 16. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>4</sup>)<sup>4</sup> = 625<sup>4</sup> = 1.53e+11 = 5<sup>16</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 6,
+      "n": 4,
+      "p": 6,
+      "q": 5,
+      "r": 4,
+      "s": 4,
+      "k": 1,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>1</sup> = 5</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷5.</li>\n          <li><span class=\"m\">5<sup>1</sup> = 5</span>: 곱하는 수 5, 개수 1.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 5,
+      "n": 3,
+      "p": 4,
+      "q": 6,
+      "r": 3,
+      "s": 1,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>5</sup> · 5<sup>3</sup> = 5<sup>8</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>5</sup></span>은 같은 수 5 여러 개(개수: 5)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">5</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 5 + 3 = 8</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>5</sup> · 5<sup>3</sup> = 3125 × 125 = 3.91e+5 = 5<sup>8</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 5,
+      "n": 3,
+      "p": 4,
+      "q": 6,
+      "r": 3,
+      "s": 1,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>4</sup> ÷ 5<sup>6</sup> = 5<sup>−2</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 4, 아래(분모)에 6.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(5 ÷ 5 = 1). 사라지는 쌍의 수: 4. 그래서 지수끼리 빼요.</li>\n            <li>아래에 남은 개수: 2. 즉 <span class=\"m\">1/5<sup>2</sup></span>이에요. 법칙대로 하면 <span class=\"m\">5<sup>−2</sup></span>이니까, 음수 지수는 \"1 나누기\"라는 뜻이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">625 ÷ 15625 = 1/25</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 5,
+      "n": 3,
+      "p": 4,
+      "q": 6,
+      "r": 3,
+      "s": 1,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>3</sup>)<sup>1</sup> = 5<sup>3</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>3</sup>)<sup>1</sup></span>은 <span class=\"m\">5<sup>3</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 1). 그림의 한 줄이 <span class=\"m\">5<sup>3</sup></span> 하나예요.</li>\n            <li>상자가 1 × 3 직사각형을 이루니까 전체 개수는 3. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>3</sup>)<sup>1</sup> = 125<sup>1</sup> = 125 = 5<sup>3</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 5,
+      "n": 3,
+      "p": 4,
+      "q": 6,
+      "r": 3,
+      "s": 1,
+      "k": 3,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>3</sup> = 125</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷5.</li>\n          <li><span class=\"m\">5<sup>3</sup> = 125</span>: 곱하는 수 5, 개수 3.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 5,
+      "p": 6,
+      "q": 4,
+      "r": 3,
+      "s": 2,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>1</sup> · 5<sup>5</sup> = 5<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">5<sup>1</sup></span>은 같은 수 5 여러 개(개수: 1)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">5</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 1 + 5 = 6</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">5<sup>1</sup> · 5<sup>5</sup> = 5 × 3125 = 15625 = 5<sup>6</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 5,
+      "p": 6,
+      "q": 4,
+      "r": 3,
+      "s": 2,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">5<sup>6</sup> ÷ 5<sup>4</sup> = 5<sup>2</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 6, 아래(분모)에 4.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(5 ÷ 5 = 1). 사라지는 쌍의 수: 4. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 2. 그래서 답은 <span class=\"m\">5<sup>2</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">15625 ÷ 625 = 25</span></div>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 5,
+      "p": 6,
+      "q": 4,
+      "r": 3,
+      "s": 2,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(5<sup>3</sup>)<sup>2</sup> = 5<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(5<sup>3</sup>)<sup>2</sup></span>은 <span class=\"m\">5<sup>3</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 2). 그림의 한 줄이 <span class=\"m\">5<sup>3</sup></span> 하나예요.</li>\n            <li>상자가 2 × 3 직사각형을 이루니까 전체 개수는 6. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(5<sup>3</sup>)<sup>2</sup> = 125<sup>2</sup> = 15625 = 5<sup>6</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "m": 1,
+      "n": 5,
+      "p": 6,
+      "q": 4,
+      "r": 3,
+      "s": 2,
+      "k": 2,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">5<sup>2</sup> = 25</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷5.</li>\n          <li><span class=\"m\">5<sup>2</sup> = 25</span>: 곱하는 수 5, 개수 2.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 4,
+      "n": 2,
+      "p": 1,
+      "q": 0,
+      "r": 4,
+      "s": 4,
+      "k": 0,
+      "law": "mul"
+     },
+     "eq": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>4</sup> · 3<sup>2</sup> = 3<sup>6</sup></span></div>\n          <ul>\n            <li><span class=\"m\">3<sup>4</sup></span>은 같은 수 3 여러 개(개수: 4)를 곱한 것 곱한 것이에요. 그림의 상자 하나가 곱하는 수 <span class=\"m\">3</span> 하나예요.</li>\n            <li>곱하면 두 줄을 옆으로 이어 붙이기만 하니까, 곱한 개수가 더해져요: 4 + 2 = 6</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3<sup>4</sup> · 3<sup>2</sup> = 81 × 9 = 729 = 3<sup>6</sup></span></div>\n          <p class=\"hint\">밑이 같을 때만 지수를 더할 수 있어요. <span class=\"m\">2<sup>3</sup> · 3<sup>2</sup></span>처럼 밑이 다르면 이렇게 합칠 수 없어요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 4,
+      "n": 2,
+      "p": 1,
+      "q": 0,
+      "r": 4,
+      "s": 4,
+      "k": 0,
+      "law": "div"
+     },
+     "eq": "a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">3<sup>1</sup> ÷ 3<sup>0</sup> = 3<sup>1</sup></span></div>\n          <ul>\n            <li>나눗셈을 분수로 써요. 위(분자)에 곱한 개수 1, 아래(분모)에 0.</li>\n            <li>위의 a 하나가 아래의 a 하나와 약분돼요(3 ÷ 3 = 1). 사라지는 쌍의 수: 0. 그래서 지수끼리 빼요.</li>\n            <li>위에 남은 개수: 1. 그래서 답은 <span class=\"m\">3<sup>1</sup></span>이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3 ÷ 1 = 3</span></div>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 4,
+      "n": 2,
+      "p": 1,
+      "q": 0,
+      "r": 4,
+      "s": 4,
+      "k": 0,
+      "law": "pow"
+     },
+     "eq": "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>",
+     "r": "\n          <div class=\"big\"><span class=\"m\">(3<sup>4</sup>)<sup>4</sup> = 3<sup>16</sup></span></div>\n          <ul>\n            <li><span class=\"m\">(3<sup>4</sup>)<sup>4</sup></span>은 <span class=\"m\">3<sup>4</sup></span>을 다시 여러 번 곱한 것이에요(곱한 횟수: 4). 그림의 한 줄이 <span class=\"m\">3<sup>4</sup></span> 하나예요.</li>\n            <li>상자가 4 × 4 직사각형을 이루니까 전체 개수는 16. 그래서 지수끼리 곱해요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">(3<sup>4</sup>)<sup>4</sup> = 81<sup>4</sup> = 4.30e+7 = 3<sup>16</sup></span></div>\n          <p class=\"hint\">비교해 보세요: <span class=\"m\">aᵐ · aⁿ</span>은 줄을 옆으로 이어서 지수를 더하고, <span class=\"m\">(aᵐ)ⁿ</span>은 줄을 n번 쌓아서 지수를 곱해요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "m": 4,
+      "n": 2,
+      "p": 1,
+      "q": 0,
+      "r": 4,
+      "s": 4,
+      "k": 0,
+      "law": "zero"
+     },
+     "eq": "a<sup>0</sup> = 1,&nbsp; a<sup>−n</sup> = 1/a<sup>n</sup>",
+     "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷3.</li>\n          <li><span class=\"m\">3<sup>0</sup> = 1</span>: <span class=\"m\">3<sup>1</sup> = 3</span>에서 왼쪽으로 한 칸 가면 <span class=\"m\">3 ÷ 3 = 1</span>이에요. 하나도 안 곱하면 0이 아니라 1이 남아요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
+    }
+   ]
   }
  },
  "geo": {
