@@ -517,6 +517,132 @@
     },
   });
 
+  // ---------------------------------------------------------------- 탄젠트: 접선 x = 1 위의 높이
+  let tanL = ucLayout(-9.375, 9.375, 6.25, -6.25);
+  let tanAng = rad(40);
+  const tanAt = (a) => add(tanL.O, P(tanL.R * Math.cos(a), tanL.R * Math.sin(a)));
+  const TAN_EX = { 0: '0', 30: '√3/3', 45: '1', 60: '√3' };
+
+  scenes.push({
+    id: 'tangent', group: T('geo.trig', 'Trig functions'), name: T('geo.tan.name', 'Tangent (the tangent line x = 1)'),
+    init: () => { tanAng = rad(40); return { points: { P: tanAt(tanAng) }, drag: ['P'] }; },
+    controls: [
+      { type: 'check', id: 'snap', label: T('geo.uc.snap', 'Snap to special angles (multiples of 30° and 45°)'), value: true },
+      { type: 'check', id: 'sim', label: T('geo.tan.showSim', 'Show the two similar triangles (tan = sin / cos)'), value: true },
+    ],
+    constrain(name, p, pts, o) {
+      let a = Math.atan2(p.y - tanL.O.y, p.x - tanL.O.x);
+      if (a < 0) a += 2 * Math.PI;
+      if (o.snap) {
+        const near = [...Array(25).keys()].map((i) => i * 15).filter((s) => s % 30 === 0 || s % 45 === 0).find((s) => Math.abs(deg(a) - s) < 4);
+        if (near != null) a = rad(near % 360);
+      }
+      tanAng = a;
+      return tanAt(a);
+    },
+    draw(b, pts, o) {
+      const tl = b.world(0, 0), br = b.world(b.w, b.h);
+      tanL = ucLayout(tl.x, br.x, tl.y, br.y);
+      const { R, O, gx0, k } = tanL, th = tanAng, ctx = b.ctx;
+      const Pt = tanAt(th); pts.P = Pt;
+      const s = Math.sin(th), c = Math.cos(th), vert = Math.abs(c) < 1e-9; // 90°, 270°: OP가 접선과 평행
+      const t = vert ? NaN : s / c;
+      const ymax = Math.max(1.2, (tl.y - O.y - 0.6) / R);        // 화면에 들어가는 tan 범위
+      const clip = (v) => Math.max(-ymax, Math.min(ymax, v));
+      const axis = { color: '#4a5060', width: 1.5 };
+      const X1 = O.x + R; // 접선 x = 1
+
+      // 왼쪽: 단위원 + 접선
+      b.segment(P(O.x - R - 0.5, O.y), P(X1 + 0.6, O.y), axis);
+      b.segment(P(O.x, O.y - R - 0.5), P(O.x, O.y + R + 0.5), axis);
+      b.circle(O, R, { color: C.gray, width: 1.5, fill: 'rgba(0,0,0,0.02)' });
+      b.segment(P(X1, O.y - ymax * R - 0.3), P(X1, O.y + ymax * R + 0.3), { color: C.teal, width: 1.5 });
+      b.text(b.px(P(X1 + 0.15, O.y + ymax * R + 0.1)), 'x = 1', { color: C.teal, size: 12, align: 'left', weight: 600 });
+      if (th > 0.05) b.angle(P(O.x + 1, O.y), O, Pt, { color: C.orange, label: 'θ', r: 22, big: th > Math.PI, noRight: true });
+      const Tp = vert ? null : P(X1, O.y + R * t);
+      if (Tp) {
+        const Tv = P(X1, O.y + R * clip(t));
+        // OP를 늘여 접선까지 (2·3사분면은 O 뒤쪽으로 늘임)
+        b.segment(O, Tv, { color: '#1f2430', width: 1.5, dash: c < 0 });
+        if (o.sim) {
+          b.segment(O, P(Pt.x, O.y), { color: C.blue, width: 3 });
+          b.segment(P(Pt.x, O.y), Pt, { color: C.red, width: 3 });
+        }
+        b.segment(P(X1, O.y), Tv, { color: C.green, width: 4 });
+        b.point(Tv, 'T', { color: C.green, dir: P(1, 0), labelColor: C.green });
+        if (Math.abs(t) > ymax) b.text(b.px(P(X1 + 0.2, Tv.y + (t > 0 ? -0.4 : 0.4))), `tan θ ≈ ${t.toFixed(1)} ↕`, { color: C.green, size: 11, align: 'left', bg: true });
+      } else {
+        b.segment(P(O.x, O.y - R - 0.4), P(O.x, O.y + R + 0.4), { color: '#1f2430', width: 1.5, dash: true });
+      }
+      b.segment(O, Pt, { color: '#1f2430', width: 1.5 });
+      b.point(Pt, 'P', { away: O });
+
+      // 오른쪽: tan 그래프 (θ를 가로축에)
+      const gx = (a) => gx0 + a * k, gp = (a, v) => P(gx(a), O.y + R * v);
+      b.segment(P(gx0 - 0.3, O.y), P(gx(2 * Math.PI) + 0.4, O.y), axis);
+      b.segment(P(gx0, O.y - ymax * R - 0.3), P(gx0, O.y + ymax * R + 0.3), axis);
+      [[Math.PI / 2, 'π/2'], [Math.PI, 'π'], [1.5 * Math.PI, '3π/2'], [2 * Math.PI, '2π']].forEach(([a, l]) => {
+        b.segment(P(gx(a), O.y - 0.12), P(gx(a), O.y + 0.12), axis);
+        b.text(b.px(P(gx(a) + (a % Math.PI ? 0.35 : 0), O.y - 0.38)), l, { color: C.gray, size: 11 });
+      });
+      [1, -1].forEach((v) => {
+        b.segment(P(gx0 - 0.12, O.y + R * v), P(gx0 + 0.12, O.y + R * v), axis);
+        b.text(b.px(P(gx0 - 0.35, O.y + R * v)), String(v).replace('-', '−'), { color: C.gray, size: 11 });
+      });
+      [Math.PI / 2, 1.5 * Math.PI].forEach((a) => b.segment(P(gx(a), O.y - ymax * R - 0.3), P(gx(a), O.y + ymax * R + 0.3), { color: C.gray, width: 1.2, dash: true }));
+      // 곡선: 점근선마다 끊어서, 지나온 부분은 진하게
+      const curve = (a0, a1, st) => {
+        if (a1 <= a0) return;
+        b._style(st); ctx.beginPath();
+        let started = false;
+        for (let i = 0; i <= 240; i++) {
+          const a = a0 + ((a1 - a0) * i) / 240, v = Math.tan(a);
+          if (!isFinite(v) || Math.abs(v) > ymax * 1.05) { started = false; continue; }
+          const q = b.px(gp(a, v));
+          if (started) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y);
+          started = true;
+        }
+        ctx.stroke(); b._reset();
+      };
+      const pieces = [[0, Math.PI / 2], [Math.PI / 2, 1.5 * Math.PI], [1.5 * Math.PI, 2 * Math.PI]].map(([a0, a1]) => [a0 + 1e-4, a1 - 1e-4]);
+      for (const [a0, a1] of pieces) {
+        curve(Math.max(a0, th), a1, { color: C.gray, width: 1.5, dash: true, alpha: 0.6 });
+        curve(a0, Math.min(a1, th), { color: C.green, width: 3 });
+      }
+      if (Tp) {
+        const G1 = gp(th, clip(t));
+        if (Math.abs(t) <= ymax) b.segment(P(gx(th), O.y), G1, { color: C.green, width: 3 });
+        b.segment(P(X1, O.y + R * clip(t)), G1, { color: C.green, width: 1.2, dash: true, alpha: 0.7 }); // 같은 높이를 그래프로
+        b.point(G1, '', { color: C.green, label: '' });
+      }
+      b.text(b.px(P(gx(th), O.y + (t >= 0 || vert ? -0.38 : 0.38))), 'θ', { color: C.orange, size: 13, weight: 700 });
+
+      // ---- 설명
+      const d = Math.round(deg(th) * 10) / 10, di = Math.round(d);
+      let ex = null;
+      if (Math.abs(d - di) < 1e-9 && !(di % 30 && di % 45) && !vert) {
+        const ref = di <= 90 ? di : di <= 180 ? 180 - di : di <= 270 ? di - 180 : 360 - di;
+        ex = TAN_EX[ref] === '0' || t > 0 ? TAN_EX[ref] : `−${TAN_EX[ref]}`;
+      }
+      const n3 = (v) => (Math.abs(v) < 5e-4 ? '0.000' : v.toFixed(3).replace('-', '−'));
+      const quad = t > 1e-9 ? T('geo.tan.pos', 'P is in the 1st or 3rd quadrant: sin and cos have the same sign, so tan θ > 0.')
+        : t < -1e-9 ? T('geo.tan.neg', 'P is in the 2nd or 4th quadrant: sin and cos have opposite signs, so tan θ < 0.') : '';
+      return `
+        <div class="big">θ = <b>${dg(d)}</b> = <b>${piFrac(Math.abs(d - di) < 1e-9 ? di : d)}</b> rad</div>
+        ${vert ? `<div class="answer">${T('geo.tan.undef', '<b>tan θ does not exist</b>: OP is vertical, parallel to the tangent line, so they never meet. On the graph this is an asymptote.')}</div>`
+          : `<table><tr><td>${sw(C.green)}<b>tan θ</b></td><td>= <b>${ex || n3(t)}</b></td><td>${ex && ex !== '0' && ex !== '1' && ex !== '−1' ? `≈ ${n3(t)}` : ''}</td></tr></table>`}
+        <ul>
+          <li>${T('geo.tan.idea', 'Draw the tangent line x = 1 to the unit circle and extend OP until it hits it at T. The {0}height of T is tan θ.', sw(C.green))}</li>
+          ${o.sim && !vert ? `<li>${T('geo.tan.sim', 'Why: the small triangle ({0}cos θ, {1}sin θ) and the big one (1, {2}tan θ) are similar, so tan θ / 1 = sin θ / cos θ.', sw(C.blue), sw(C.red), sw(C.green))}</li>` : ''}
+          ${c < -1e-9 && !vert ? `<li>${T('geo.tan.back', 'Past 90° the line OP has to be extended backwards through O (dashed) to reach the tangent line.')}</li>` : ''}
+          ${quad ? `<li>${quad}</li>` : ''}
+          <li>${T('geo.tan.asym', 'Near 90° and 270°, OP turns almost vertical and T shoots off to infinity: those are the asymptotes θ = π/2 and θ = 3π/2.')}</li>
+          <li>${T('geo.tan.period', 'P and the point opposite it (θ + 180°) lie on the same line through O, so they give the same T. That is why tan repeats every π, not every 2π.')}</li>
+        </ul>
+        <p class="hint">${T('geo.uc.drag', 'Drag P around the circle, or press Space and use the arrow keys.')}</p>`;
+    },
+  });
+
   // ---------------------------------------------------------------- 라디안: 반지름 몇 개만큼의 호인가
   function radLayout(tlx, brx, top, bot) {
     const W = brx - tlx, H = top - bot;
@@ -618,6 +744,9 @@
         <p class="hint">${T('geo.uc.drag', 'Drag P around the circle, or press Space and use the arrow keys.')}</p>`;
     },
   });
+
+  // 삼각함수 묶음 순서: 라디안 → 단위원 → 탄젠트
+  scenes.splice(scenes.findIndex((x) => x.id === 'unit-circle'), 0, scenes.splice(scenes.findIndex((x) => x.id === 'radian'), 1)[0]);
 
   window.GEO_SCENES = scenes;
 })();
