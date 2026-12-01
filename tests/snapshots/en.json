@@ -16354,6 +16354,1562 @@
      "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>Read the bars from right to left: lowering the exponent by 1 always divides by 3.</li>\n          <li><span class=\"m\">3<sup>0</sup> = 1</span>: one step left of <span class=\"m\">3<sup>1</sup> = 3</span>, so <span class=\"m\">3 ÷ 3 = 1</span>. No factors at all leaves 1, not 0.</li>\n          <li>Keep the pattern going and the definitions are forced: <span class=\"m\">a<sup>0</sup> = 1</span> and <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>. That is also why <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span> works when n > m.</li>\n        </ul>\n        <p class=\"hint\">Change the exponent slider to highlight a bar.</p>"
     }
    ]
+  },
+  "log-laws": {
+   "meta": {
+    "id": "log-laws",
+    "group": "Exponents & logs",
+    "name": "Log laws (the log ruler)",
+    "select": {
+     "id": "law",
+     "options": [
+      [
+       "def",
+       "Meaning"
+      ],
+      [
+       "mul",
+       "Product"
+      ],
+      [
+       "div",
+       "Quotient"
+      ],
+      [
+       "pow",
+       "Power"
+      ]
+     ],
+     "value": "def"
+    },
+    "params": [
+     {
+      "id": "a",
+      "label": "a",
+      "min": 2,
+      "max": 10,
+      "value": 2
+     },
+     {
+      "id": "y",
+      "label": "y",
+      "min": -3,
+      "max": 6,
+      "value": 3
+     },
+     {
+      "id": "M",
+      "label": "M",
+      "min": 1,
+      "max": 16,
+      "value": 4
+     },
+     {
+      "id": "N",
+      "label": "N",
+      "min": 1,
+      "max": 16,
+      "value": 8
+     },
+     {
+      "id": "k",
+      "label": "k",
+      "min": 1,
+      "max": 4,
+      "value": 3
+     }
+    ]
+   },
+   "runs": [
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 8 = 3</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>3</sup> = 8</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 2 exactly 3 times to reach 8, so <span class=\"m\">log₂ 8 = 3</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 32 = log₂ 4 + log₂ 8</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₂ 4</span> multiplies by 4. Going right again by <span class=\"m\">log₂ 8</span> multiplies by 8. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2 + 3 = 5 = log₂ 32</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₂ (4 + 8)</span> is not <span class=\"m\">log₂ 4 + log₂ 8</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ (1/2) = log₂ 4 − log₂ 8</span></div>\n          <ul>\n            <li>Dividing by 8 is the same step backwards: go left by <span class=\"m\">log₂ 8</span>.</li>\n            <li>The result <span class=\"m\">1/2</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2 − 3 = −1 = log₂ (1/2)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 4<sup>3</sup> = 3 · log₂ 4</span></div>\n        <ul>\n          <li><span class=\"m\">4<sup>3</sup> = 64</span> means 4 multiplied together 3 times, so take the same step <span class=\"m\">log₂ 4</span> 3 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 2 = 6 = log₂ 64</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 1,
+      "N": 1,
+      "k": 1,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1/8 = −3</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>−3</sup> = 1/8</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>To get below 1, divide instead (steps to the left), so the log is negative: <span class=\"m\">log₂ 1/8 = −3</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 1,
+      "N": 1,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1 = log₂ 1 + log₂ 1</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₂ 1</span> multiplies by 1. Going right again by <span class=\"m\">log₂ 1</span> multiplies by 1. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0 + 0 = 0 = log₂ 1</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₂ (1 + 1)</span> is not <span class=\"m\">log₂ 1 + log₂ 1</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 1,
+      "N": 1,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1 = log₂ 1 − log₂ 1</span></div>\n          <ul>\n            <li>Dividing by 1 is the same step backwards: go left by <span class=\"m\">log₂ 1</span>.</li>\n            <li>M = N: you come back to exactly 1, and log 1 = 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0 − 0 = 0 = log₂ 1</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 1,
+      "N": 1,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 1<sup>1</sup> = 1 · log₂ 1</span></div>\n        <ul>\n          <li><span class=\"m\">1<sup>1</sup> = 1</span> means 1 multiplied together 1 times, so take the same step <span class=\"m\">log₂ 1</span> 1 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">1 × 0 = 0 = log₂ 1</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 6,
+      "M": 16,
+      "N": 16,
+      "k": 4,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 1000000 = 6</span> &nbsp;⇔&nbsp; <span class=\"m\">10<sup>6</sup> = 1000000</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 10 exactly 6 times to reach 1000000, so <span class=\"m\">log₁₀ 1000000 = 6</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 10.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 6,
+      "M": 16,
+      "N": 16,
+      "k": 4,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 256 = log₁₀ 16 + log₁₀ 16</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₁₀ 16</span> multiplies by 16. Going right again by <span class=\"m\">log₁₀ 16</span> multiplies by 16. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.20 + 1.20 ≈ 2.41 = log₁₀ 256</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₁₀ (16 + 16)</span> is not <span class=\"m\">log₁₀ 16 + log₁₀ 16</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 6,
+      "M": 16,
+      "N": 16,
+      "k": 4,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 1 = log₁₀ 16 − log₁₀ 16</span></div>\n          <ul>\n            <li>Dividing by 16 is the same step backwards: go left by <span class=\"m\">log₁₀ 16</span>.</li>\n            <li>M = N: you come back to exactly 1, and log 1 = 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.20 − 1.20 = 0 = log₁₀ 1</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 10.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 6,
+      "M": 16,
+      "N": 16,
+      "k": 4,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₁₀ 16<sup>4</sup> = 4 · log₁₀ 16</span></div>\n        <ul>\n          <li><span class=\"m\">16<sup>4</sup> = 65536</span> means 16 multiplied together 4 times, so take the same step <span class=\"m\">log₁₀ 16</span> 4 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">4 × 1.20 ≈ 4.82 = log₁₀ 65536</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 10.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 8 = 3</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>3</sup> = 8</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 2 exactly 3 times to reach 8, so <span class=\"m\">log₂ 8 = 3</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 32 = log₂ 4 + log₂ 8</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₂ 4</span> multiplies by 4. Going right again by <span class=\"m\">log₂ 8</span> multiplies by 8. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2 + 3 = 5 = log₂ 32</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₂ (4 + 8)</span> is not <span class=\"m\">log₂ 4 + log₂ 8</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ (1/2) = log₂ 4 − log₂ 8</span></div>\n          <ul>\n            <li>Dividing by 8 is the same step backwards: go left by <span class=\"m\">log₂ 8</span>.</li>\n            <li>The result <span class=\"m\">1/2</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2 − 3 = −1 = log₂ (1/2)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 4<sup>3</sup> = 3 · log₂ 4</span></div>\n        <ul>\n          <li><span class=\"m\">4<sup>3</sup> = 64</span> means 4 multiplied together 3 times, so take the same step <span class=\"m\">log₂ 4</span> 3 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 2 = 6 = log₂ 64</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 7,
+      "N": 9,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1/8 = −3</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>−3</sup> = 1/8</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>To get below 1, divide instead (steps to the left), so the log is negative: <span class=\"m\">log₂ 1/8 = −3</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 7,
+      "N": 9,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 63 = log₂ 7 + log₂ 9</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₂ 7</span> multiplies by 7. Going right again by <span class=\"m\">log₂ 9</span> multiplies by 9. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2.81 + 3.17 ≈ 5.98 = log₂ 63</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₂ (7 + 9)</span> is not <span class=\"m\">log₂ 7 + log₂ 9</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 7,
+      "N": 9,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ (7/9) = log₂ 7 − log₂ 9</span></div>\n          <ul>\n            <li>Dividing by 9 is the same step backwards: go left by <span class=\"m\">log₂ 9</span>.</li>\n            <li>The result <span class=\"m\">7/9</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2.81 − 3.17 ≈ −0.36 = log₂ (7/9)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 7,
+      "N": 9,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 7<sup>2</sup> = 2 · log₂ 7</span></div>\n        <ul>\n          <li><span class=\"m\">7<sup>2</sup> = 49</span> means 7 multiplied together 2 times, so take the same step <span class=\"m\">log₂ 7</span> 2 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 2.81 ≈ 5.61 = log₂ 49</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 10,
+      "N": 10,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1/8 = −3</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>−3</sup> = 1/8</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>To get below 1, divide instead (steps to the left), so the log is negative: <span class=\"m\">log₂ 1/8 = −3</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 10,
+      "N": 10,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 100 = log₂ 10 + log₂ 10</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₂ 10</span> multiplies by 10. Going right again by <span class=\"m\">log₂ 10</span> multiplies by 10. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3.32 + 3.32 ≈ 6.64 = log₂ 100</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₂ (10 + 10)</span> is not <span class=\"m\">log₂ 10 + log₂ 10</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 10,
+      "N": 10,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1 = log₂ 10 − log₂ 10</span></div>\n          <ul>\n            <li>Dividing by 10 is the same step backwards: go left by <span class=\"m\">log₂ 10</span>.</li>\n            <li>M = N: you come back to exactly 1, and log 1 = 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3.32 − 3.32 = 0 = log₂ 1</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 10,
+      "N": 10,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 10<sup>2</sup> = 2 · log₂ 10</span></div>\n        <ul>\n          <li><span class=\"m\">10<sup>2</sup> = 100</span> means 10 multiplied together 2 times, so take the same step <span class=\"m\">log₂ 10</span> 2 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 3.32 ≈ 6.64 = log₂ 100</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 6,
+      "M": 2,
+      "N": 13,
+      "k": 1,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ 531441 = 6</span> &nbsp;⇔&nbsp; <span class=\"m\">9<sup>6</sup> = 531441</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 9 exactly 6 times to reach 531441, so <span class=\"m\">log₉ 531441 = 6</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 6,
+      "M": 2,
+      "N": 13,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ 26 = log₉ 2 + log₉ 13</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₉ 2</span> multiplies by 2. Going right again by <span class=\"m\">log₉ 13</span> multiplies by 13. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.32 + 1.17 ≈ 1.48 = log₉ 26</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₉ (2 + 13)</span> is not <span class=\"m\">log₉ 2 + log₉ 13</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 6,
+      "M": 2,
+      "N": 13,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ (2/13) = log₉ 2 − log₉ 13</span></div>\n          <ul>\n            <li>Dividing by 13 is the same step backwards: go left by <span class=\"m\">log₉ 13</span>.</li>\n            <li>The result <span class=\"m\">2/13</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.32 − 1.17 ≈ −0.85 = log₉ (2/13)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 6,
+      "M": 2,
+      "N": 13,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₉ 2<sup>1</sup> = 1 · log₉ 2</span></div>\n        <ul>\n          <li><span class=\"m\">2<sup>1</sup> = 2</span> means 2 multiplied together 1 times, so take the same step <span class=\"m\">log₉ 2</span> 1 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">1 × 0.32 ≈ 0.32 = log₉ 2</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 9.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 3,
+      "N": 14,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ 3 = 1</span> &nbsp;⇔&nbsp; <span class=\"m\">3<sup>1</sup> = 3</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 3 exactly 1 times to reach 3, so <span class=\"m\">log₃ 3 = 1</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 3.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 3,
+      "N": 14,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ 42 = log₃ 3 + log₃ 14</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₃ 3</span> multiplies by 3. Going right again by <span class=\"m\">log₃ 14</span> multiplies by 14. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 + 2.40 ≈ 3.40 = log₃ 42</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₃ (3 + 14)</span> is not <span class=\"m\">log₃ 3 + log₃ 14</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 3,
+      "N": 14,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ (3/14) = log₃ 3 − log₃ 14</span></div>\n          <ul>\n            <li>Dividing by 14 is the same step backwards: go left by <span class=\"m\">log₃ 14</span>.</li>\n            <li>The result <span class=\"m\">3/14</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 − 2.40 ≈ −1.40 = log₃ (3/14)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 3.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 3,
+      "N": 14,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₃ 3<sup>3</sup> = 3 · log₃ 3</span></div>\n        <ul>\n          <li><span class=\"m\">3<sup>3</sup> = 27</span> means 3 multiplied together 3 times, so take the same step <span class=\"m\">log₃ 3</span> 3 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 1 = 3 = log₃ 27</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 3.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 4,
+      "M": 9,
+      "N": 7,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₇ 2401 = 4</span> &nbsp;⇔&nbsp; <span class=\"m\">7<sup>4</sup> = 2401</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 7 exactly 4 times to reach 2401, so <span class=\"m\">log₇ 2401 = 4</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 7.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 4,
+      "M": 9,
+      "N": 7,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₇ 63 = log₇ 9 + log₇ 7</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₇ 9</span> multiplies by 9. Going right again by <span class=\"m\">log₇ 7</span> multiplies by 7. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.13 + 1 ≈ 2.13 = log₇ 63</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₇ (9 + 7)</span> is not <span class=\"m\">log₇ 9 + log₇ 7</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 4,
+      "M": 9,
+      "N": 7,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₇ (9/7) = log₇ 9 − log₇ 7</span></div>\n          <ul>\n            <li>Dividing by 7 is the same step backwards: go left by <span class=\"m\">log₇ 7</span>.</li>\n            <li>The result <span class=\"m\">9/7</span> is more than 1, so you stay right of 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.13 − 1 ≈ 0.13 = log₇ (9/7)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 7.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 4,
+      "M": 9,
+      "N": 7,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₇ 9<sup>2</sup> = 2 · log₇ 9</span></div>\n        <ul>\n          <li><span class=\"m\">9<sup>2</sup> = 81</span> means 9 multiplied together 2 times, so take the same step <span class=\"m\">log₇ 9</span> 2 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.13 ≈ 2.26 = log₇ 81</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 7.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": -2,
+      "M": 1,
+      "N": 10,
+      "k": 1,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ 1/9 = −2</span> &nbsp;⇔&nbsp; <span class=\"m\">3<sup>−2</sup> = 1/9</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>To get below 1, divide instead (steps to the left), so the log is negative: <span class=\"m\">log₃ 1/9 = −2</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 3.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": -2,
+      "M": 1,
+      "N": 10,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ 10 = log₃ 1 + log₃ 10</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₃ 1</span> multiplies by 1. Going right again by <span class=\"m\">log₃ 10</span> multiplies by 10. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0 + 2.10 ≈ 2.10 = log₃ 10</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₃ (1 + 10)</span> is not <span class=\"m\">log₃ 1 + log₃ 10</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": -2,
+      "M": 1,
+      "N": 10,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ (1/10) = log₃ 1 − log₃ 10</span></div>\n          <ul>\n            <li>Dividing by 10 is the same step backwards: go left by <span class=\"m\">log₃ 10</span>.</li>\n            <li>The result <span class=\"m\">1/10</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0 − 2.10 ≈ −2.10 = log₃ (1/10)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 3.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": -2,
+      "M": 1,
+      "N": 10,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₃ 1<sup>1</sup> = 1 · log₃ 1</span></div>\n        <ul>\n          <li><span class=\"m\">1<sup>1</sup> = 1</span> means 1 multiplied together 1 times, so take the same step <span class=\"m\">log₃ 1</span> 1 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">1 × 0 = 0 = log₃ 1</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 3.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 2,
+      "M": 1,
+      "N": 2,
+      "k": 4,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 100 = 2</span> &nbsp;⇔&nbsp; <span class=\"m\">10<sup>2</sup> = 100</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 10 exactly 2 times to reach 100, so <span class=\"m\">log₁₀ 100 = 2</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 10.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 2,
+      "M": 1,
+      "N": 2,
+      "k": 4,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 2 = log₁₀ 1 + log₁₀ 2</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₁₀ 1</span> multiplies by 1. Going right again by <span class=\"m\">log₁₀ 2</span> multiplies by 2. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0 + 0.30 ≈ 0.30 = log₁₀ 2</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₁₀ (1 + 2)</span> is not <span class=\"m\">log₁₀ 1 + log₁₀ 2</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 2,
+      "M": 1,
+      "N": 2,
+      "k": 4,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ (1/2) = log₁₀ 1 − log₁₀ 2</span></div>\n          <ul>\n            <li>Dividing by 2 is the same step backwards: go left by <span class=\"m\">log₁₀ 2</span>.</li>\n            <li>The result <span class=\"m\">1/2</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0 − 0.30 ≈ −0.30 = log₁₀ (1/2)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 10.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 2,
+      "M": 1,
+      "N": 2,
+      "k": 4,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₁₀ 1<sup>4</sup> = 4 · log₁₀ 1</span></div>\n        <ul>\n          <li><span class=\"m\">1<sup>4</sup> = 1</span> means 1 multiplied together 4 times, so take the same step <span class=\"m\">log₁₀ 1</span> 4 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">4 × 0 = 0 = log₁₀ 1</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 10.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 2,
+      "M": 7,
+      "N": 13,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 36 = 2</span> &nbsp;⇔&nbsp; <span class=\"m\">6<sup>2</sup> = 36</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 6 exactly 2 times to reach 36, so <span class=\"m\">log₆ 36 = 2</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 2,
+      "M": 7,
+      "N": 13,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 91 = log₆ 7 + log₆ 13</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₆ 7</span> multiplies by 7. Going right again by <span class=\"m\">log₆ 13</span> multiplies by 13. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.09 + 1.43 ≈ 2.52 = log₆ 91</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₆ (7 + 13)</span> is not <span class=\"m\">log₆ 7 + log₆ 13</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 2,
+      "M": 7,
+      "N": 13,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ (7/13) = log₆ 7 − log₆ 13</span></div>\n          <ul>\n            <li>Dividing by 13 is the same step backwards: go left by <span class=\"m\">log₆ 13</span>.</li>\n            <li>The result <span class=\"m\">7/13</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.09 − 1.43 ≈ −0.35 = log₆ (7/13)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 2,
+      "M": 7,
+      "N": 13,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₆ 7<sup>2</sup> = 2 · log₆ 7</span></div>\n        <ul>\n          <li><span class=\"m\">7<sup>2</sup> = 49</span> means 7 multiplied together 2 times, so take the same step <span class=\"m\">log₆ 7</span> 2 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.09 ≈ 2.17 = log₆ 49</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 6.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 10,
+      "N": 6,
+      "k": 4,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ 64 = 2</span> &nbsp;⇔&nbsp; <span class=\"m\">8<sup>2</sup> = 64</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 8 exactly 2 times to reach 64, so <span class=\"m\">log₈ 64 = 2</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 10,
+      "N": 6,
+      "k": 4,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ 60 = log₈ 10 + log₈ 6</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₈ 10</span> multiplies by 10. Going right again by <span class=\"m\">log₈ 6</span> multiplies by 6. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.11 + 0.86 ≈ 1.97 = log₈ 60</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₈ (10 + 6)</span> is not <span class=\"m\">log₈ 10 + log₈ 6</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 10,
+      "N": 6,
+      "k": 4,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ (5/3) = log₈ 10 − log₈ 6</span></div>\n          <ul>\n            <li>Dividing by 6 is the same step backwards: go left by <span class=\"m\">log₈ 6</span>.</li>\n            <li>The result <span class=\"m\">5/3</span> is more than 1, so you stay right of 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.11 − 0.86 ≈ 0.25 = log₈ (5/3)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 10,
+      "N": 6,
+      "k": 4,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₈ 10<sup>4</sup> = 4 · log₈ 10</span></div>\n        <ul>\n          <li><span class=\"m\">10<sup>4</sup> = 10000</span> means 10 multiplied together 4 times, so take the same step <span class=\"m\">log₈ 10</span> 4 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">4 × 1.11 ≈ 4.43 = log₈ 10000</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 6,
+      "N": 5,
+      "k": 1,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ 64 = 2</span> &nbsp;⇔&nbsp; <span class=\"m\">8<sup>2</sup> = 64</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 8 exactly 2 times to reach 64, so <span class=\"m\">log₈ 64 = 2</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 6,
+      "N": 5,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ 30 = log₈ 6 + log₈ 5</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₈ 6</span> multiplies by 6. Going right again by <span class=\"m\">log₈ 5</span> multiplies by 5. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.86 + 0.77 ≈ 1.64 = log₈ 30</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₈ (6 + 5)</span> is not <span class=\"m\">log₈ 6 + log₈ 5</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 6,
+      "N": 5,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ (6/5) = log₈ 6 − log₈ 5</span></div>\n          <ul>\n            <li>Dividing by 5 is the same step backwards: go left by <span class=\"m\">log₈ 5</span>.</li>\n            <li>The result <span class=\"m\">6/5</span> is more than 1, so you stay right of 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.86 − 0.77 ≈ 0.09 = log₈ (6/5)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 6,
+      "N": 5,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₈ 6<sup>1</sup> = 1 · log₈ 6</span></div>\n        <ul>\n          <li><span class=\"m\">6<sup>1</sup> = 6</span> means 6 multiplied together 1 times, so take the same step <span class=\"m\">log₈ 6</span> 1 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">1 × 0.86 ≈ 0.86 = log₈ 6</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 8.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 6,
+      "M": 8,
+      "N": 6,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₇ 117649 = 6</span> &nbsp;⇔&nbsp; <span class=\"m\">7<sup>6</sup> = 117649</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 7 exactly 6 times to reach 117649, so <span class=\"m\">log₇ 117649 = 6</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 7.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 6,
+      "M": 8,
+      "N": 6,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₇ 48 = log₇ 8 + log₇ 6</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₇ 8</span> multiplies by 8. Going right again by <span class=\"m\">log₇ 6</span> multiplies by 6. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.07 + 0.92 ≈ 1.99 = log₇ 48</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₇ (8 + 6)</span> is not <span class=\"m\">log₇ 8 + log₇ 6</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 6,
+      "M": 8,
+      "N": 6,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₇ (4/3) = log₇ 8 − log₇ 6</span></div>\n          <ul>\n            <li>Dividing by 6 is the same step backwards: go left by <span class=\"m\">log₇ 6</span>.</li>\n            <li>The result <span class=\"m\">4/3</span> is more than 1, so you stay right of 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.07 − 0.92 ≈ 0.15 = log₇ (4/3)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 7.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 6,
+      "M": 8,
+      "N": 6,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₇ 8<sup>2</sup> = 2 · log₇ 8</span></div>\n        <ul>\n          <li><span class=\"m\">8<sup>2</sup> = 64</span> means 8 multiplied together 2 times, so take the same step <span class=\"m\">log₇ 8</span> 2 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.07 ≈ 2.14 = log₇ 64</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 7.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": -2,
+      "M": 11,
+      "N": 15,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ 1/81 = −2</span> &nbsp;⇔&nbsp; <span class=\"m\">9<sup>−2</sup> = 1/81</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>To get below 1, divide instead (steps to the left), so the log is negative: <span class=\"m\">log₉ 1/81 = −2</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": -2,
+      "M": 11,
+      "N": 15,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ 165 = log₉ 11 + log₉ 15</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₉ 11</span> multiplies by 11. Going right again by <span class=\"m\">log₉ 15</span> multiplies by 15. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.09 + 1.23 ≈ 2.32 = log₉ 165</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₉ (11 + 15)</span> is not <span class=\"m\">log₉ 11 + log₉ 15</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": -2,
+      "M": 11,
+      "N": 15,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ (11/15) = log₉ 11 − log₉ 15</span></div>\n          <ul>\n            <li>Dividing by 15 is the same step backwards: go left by <span class=\"m\">log₉ 15</span>.</li>\n            <li>The result <span class=\"m\">11/15</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.09 − 1.23 ≈ −0.14 = log₉ (11/15)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": -2,
+      "M": 11,
+      "N": 15,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₉ 11<sup>2</sup> = 2 · log₉ 11</span></div>\n        <ul>\n          <li><span class=\"m\">11<sup>2</sup> = 121</span> means 11 multiplied together 2 times, so take the same step <span class=\"m\">log₉ 11</span> 2 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.09 ≈ 2.18 = log₉ 121</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 3,
+      "M": 14,
+      "N": 6,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ 729 = 3</span> &nbsp;⇔&nbsp; <span class=\"m\">9<sup>3</sup> = 729</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 9 exactly 3 times to reach 729, so <span class=\"m\">log₉ 729 = 3</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 3,
+      "M": 14,
+      "N": 6,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ 84 = log₉ 14 + log₉ 6</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₉ 14</span> multiplies by 14. Going right again by <span class=\"m\">log₉ 6</span> multiplies by 6. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.20 + 0.82 ≈ 2.02 = log₉ 84</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₉ (14 + 6)</span> is not <span class=\"m\">log₉ 14 + log₉ 6</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 3,
+      "M": 14,
+      "N": 6,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ (7/3) = log₉ 14 − log₉ 6</span></div>\n          <ul>\n            <li>Dividing by 6 is the same step backwards: go left by <span class=\"m\">log₉ 6</span>.</li>\n            <li>The result <span class=\"m\">7/3</span> is more than 1, so you stay right of 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.20 − 0.82 ≈ 0.39 = log₉ (7/3)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 3,
+      "M": 14,
+      "N": 6,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₉ 14<sup>3</sup> = 3 · log₉ 14</span></div>\n        <ul>\n          <li><span class=\"m\">14<sup>3</sup> = 2744</span> means 14 multiplied together 3 times, so take the same step <span class=\"m\">log₉ 14</span> 3 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 1.20 ≈ 3.60 = log₉ 2744</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 9.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -2,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 1/25 = −2</span> &nbsp;⇔&nbsp; <span class=\"m\">5<sup>−2</sup> = 1/25</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>To get below 1, divide instead (steps to the left), so the log is negative: <span class=\"m\">log₅ 1/25 = −2</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -2,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 26 = log₅ 2 + log₅ 13</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₅ 2</span> multiplies by 2. Going right again by <span class=\"m\">log₅ 13</span> multiplies by 13. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.43 + 1.59 ≈ 2.02 = log₅ 26</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₅ (2 + 13)</span> is not <span class=\"m\">log₅ 2 + log₅ 13</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -2,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ (2/13) = log₅ 2 − log₅ 13</span></div>\n          <ul>\n            <li>Dividing by 13 is the same step backwards: go left by <span class=\"m\">log₅ 13</span>.</li>\n            <li>The result <span class=\"m\">2/13</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.43 − 1.59 ≈ −1.16 = log₅ (2/13)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -2,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₅ 2<sup>3</sup> = 3 · log₅ 2</span></div>\n        <ul>\n          <li><span class=\"m\">2<sup>3</sup> = 8</span> means 2 multiplied together 3 times, so take the same step <span class=\"m\">log₅ 2</span> 3 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 0.43 ≈ 1.29 = log₅ 8</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 5,
+      "M": 6,
+      "N": 1,
+      "k": 1,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 7776 = 5</span> &nbsp;⇔&nbsp; <span class=\"m\">6<sup>5</sup> = 7776</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 6 exactly 5 times to reach 7776, so <span class=\"m\">log₆ 7776 = 5</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 5,
+      "M": 6,
+      "N": 1,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 6 = log₆ 6 + log₆ 1</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₆ 6</span> multiplies by 6. Going right again by <span class=\"m\">log₆ 1</span> multiplies by 1. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 + 0 = 1 = log₆ 6</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₆ (6 + 1)</span> is not <span class=\"m\">log₆ 6 + log₆ 1</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 5,
+      "M": 6,
+      "N": 1,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 6 = log₆ 6 − log₆ 1</span></div>\n          <ul>\n            <li>Dividing by 1 is the same step backwards: go left by <span class=\"m\">log₆ 1</span>.</li>\n            <li>The result <span class=\"m\">6</span> is more than 1, so you stay right of 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 − 0 = 1 = log₆ 6</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 5,
+      "M": 6,
+      "N": 1,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₆ 6<sup>1</sup> = 1 · log₆ 6</span></div>\n        <ul>\n          <li><span class=\"m\">6<sup>1</sup> = 6</span> means 6 multiplied together 1 times, so take the same step <span class=\"m\">log₆ 6</span> 1 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">1 × 1 = 1 = log₆ 6</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 6.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 3,
+      "M": 3,
+      "N": 9,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ 512 = 3</span> &nbsp;⇔&nbsp; <span class=\"m\">8<sup>3</sup> = 512</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 8 exactly 3 times to reach 512, so <span class=\"m\">log₈ 512 = 3</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 3,
+      "M": 3,
+      "N": 9,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ 27 = log₈ 3 + log₈ 9</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₈ 3</span> multiplies by 3. Going right again by <span class=\"m\">log₈ 9</span> multiplies by 9. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.53 + 1.06 ≈ 1.58 = log₈ 27</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₈ (3 + 9)</span> is not <span class=\"m\">log₈ 3 + log₈ 9</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 3,
+      "M": 3,
+      "N": 9,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ (1/3) = log₈ 3 − log₈ 9</span></div>\n          <ul>\n            <li>Dividing by 9 is the same step backwards: go left by <span class=\"m\">log₈ 9</span>.</li>\n            <li>The result <span class=\"m\">1/3</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.53 − 1.06 ≈ −0.53 = log₈ (1/3)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 3,
+      "M": 3,
+      "N": 9,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₈ 3<sup>3</sup> = 3 · log₈ 3</span></div>\n        <ul>\n          <li><span class=\"m\">3<sup>3</sup> = 27</span> means 3 multiplied together 3 times, so take the same step <span class=\"m\">log₈ 3</span> 3 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 0.53 ≈ 1.58 = log₈ 27</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 8.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 5,
+      "M": 6,
+      "N": 14,
+      "k": 4,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 32 = 5</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>5</sup> = 32</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 2 exactly 5 times to reach 32, so <span class=\"m\">log₂ 32 = 5</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 5,
+      "M": 6,
+      "N": 14,
+      "k": 4,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 84 = log₂ 6 + log₂ 14</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₂ 6</span> multiplies by 6. Going right again by <span class=\"m\">log₂ 14</span> multiplies by 14. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2.58 + 3.81 ≈ 6.39 = log₂ 84</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₂ (6 + 14)</span> is not <span class=\"m\">log₂ 6 + log₂ 14</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 5,
+      "M": 6,
+      "N": 14,
+      "k": 4,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ (3/7) = log₂ 6 − log₂ 14</span></div>\n          <ul>\n            <li>Dividing by 14 is the same step backwards: go left by <span class=\"m\">log₂ 14</span>.</li>\n            <li>The result <span class=\"m\">3/7</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2.58 − 3.81 ≈ −1.22 = log₂ (3/7)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 5,
+      "M": 6,
+      "N": 14,
+      "k": 4,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 6<sup>4</sup> = 4 · log₂ 6</span></div>\n        <ul>\n          <li><span class=\"m\">6<sup>4</sup> = 1296</span> means 6 multiplied together 4 times, so take the same step <span class=\"m\">log₂ 6</span> 4 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">4 × 2.58 ≈ 10.34 = log₂ 1296</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 6,
+      "M": 11,
+      "N": 16,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 46656 = 6</span> &nbsp;⇔&nbsp; <span class=\"m\">6<sup>6</sup> = 46656</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 6 exactly 6 times to reach 46656, so <span class=\"m\">log₆ 46656 = 6</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 6,
+      "M": 11,
+      "N": 16,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 176 = log₆ 11 + log₆ 16</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₆ 11</span> multiplies by 11. Going right again by <span class=\"m\">log₆ 16</span> multiplies by 16. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.34 + 1.55 ≈ 2.89 = log₆ 176</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₆ (11 + 16)</span> is not <span class=\"m\">log₆ 11 + log₆ 16</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 6,
+      "M": 11,
+      "N": 16,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ (11/16) = log₆ 11 − log₆ 16</span></div>\n          <ul>\n            <li>Dividing by 16 is the same step backwards: go left by <span class=\"m\">log₆ 16</span>.</li>\n            <li>The result <span class=\"m\">11/16</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.34 − 1.55 ≈ −0.21 = log₆ (11/16)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 6,
+      "M": 11,
+      "N": 16,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₆ 11<sup>2</sup> = 2 · log₆ 11</span></div>\n        <ul>\n          <li><span class=\"m\">11<sup>2</sup> = 121</span> means 11 multiplied together 2 times, so take the same step <span class=\"m\">log₆ 11</span> 2 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.34 ≈ 2.68 = log₆ 121</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 6.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -3,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 1/125 = −3</span> &nbsp;⇔&nbsp; <span class=\"m\">5<sup>−3</sup> = 1/125</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>To get below 1, divide instead (steps to the left), so the log is negative: <span class=\"m\">log₅ 1/125 = −3</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -3,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 26 = log₅ 2 + log₅ 13</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₅ 2</span> multiplies by 2. Going right again by <span class=\"m\">log₅ 13</span> multiplies by 13. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.43 + 1.59 ≈ 2.02 = log₅ 26</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₅ (2 + 13)</span> is not <span class=\"m\">log₅ 2 + log₅ 13</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -3,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ (2/13) = log₅ 2 − log₅ 13</span></div>\n          <ul>\n            <li>Dividing by 13 is the same step backwards: go left by <span class=\"m\">log₅ 13</span>.</li>\n            <li>The result <span class=\"m\">2/13</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.43 − 1.59 ≈ −1.16 = log₅ (2/13)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -3,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₅ 2<sup>3</sup> = 3 · log₅ 2</span></div>\n        <ul>\n          <li><span class=\"m\">2<sup>3</sup> = 8</span> means 2 multiplied together 3 times, so take the same step <span class=\"m\">log₅ 2</span> 3 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 0.43 ≈ 1.29 = log₅ 8</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 1,
+      "M": 6,
+      "N": 4,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 6 = 1</span> &nbsp;⇔&nbsp; <span class=\"m\">6<sup>1</sup> = 6</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 6 exactly 1 times to reach 6, so <span class=\"m\">log₆ 6 = 1</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 1,
+      "M": 6,
+      "N": 4,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 24 = log₆ 6 + log₆ 4</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₆ 6</span> multiplies by 6. Going right again by <span class=\"m\">log₆ 4</span> multiplies by 4. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 + 0.77 ≈ 1.77 = log₆ 24</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₆ (6 + 4)</span> is not <span class=\"m\">log₆ 6 + log₆ 4</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 1,
+      "M": 6,
+      "N": 4,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ (3/2) = log₆ 6 − log₆ 4</span></div>\n          <ul>\n            <li>Dividing by 4 is the same step backwards: go left by <span class=\"m\">log₆ 4</span>.</li>\n            <li>The result <span class=\"m\">3/2</span> is more than 1, so you stay right of 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 − 0.77 ≈ 0.23 = log₆ (3/2)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 1,
+      "M": 6,
+      "N": 4,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₆ 6<sup>3</sup> = 3 · log₆ 6</span></div>\n        <ul>\n          <li><span class=\"m\">6<sup>3</sup> = 216</span> means 6 multiplied together 3 times, so take the same step <span class=\"m\">log₆ 6</span> 3 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 1 = 3 = log₆ 216</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 6.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 4,
+      "M": 10,
+      "N": 2,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 625 = 4</span> &nbsp;⇔&nbsp; <span class=\"m\">5<sup>4</sup> = 625</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 5 exactly 4 times to reach 625, so <span class=\"m\">log₅ 625 = 4</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 4,
+      "M": 10,
+      "N": 2,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 20 = log₅ 10 + log₅ 2</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₅ 10</span> multiplies by 10. Going right again by <span class=\"m\">log₅ 2</span> multiplies by 2. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.43 + 0.43 ≈ 1.86 = log₅ 20</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₅ (10 + 2)</span> is not <span class=\"m\">log₅ 10 + log₅ 2</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 4,
+      "M": 10,
+      "N": 2,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 5 = log₅ 10 − log₅ 2</span></div>\n          <ul>\n            <li>Dividing by 2 is the same step backwards: go left by <span class=\"m\">log₅ 2</span>.</li>\n            <li>The result <span class=\"m\">5</span> is more than 1, so you stay right of 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.43 − 0.43 = 1 = log₅ 5</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 4,
+      "M": 10,
+      "N": 2,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₅ 10<sup>3</sup> = 3 · log₅ 10</span></div>\n        <ul>\n          <li><span class=\"m\">10<sup>3</sup> = 1000</span> means 10 multiplied together 3 times, so take the same step <span class=\"m\">log₅ 10</span> 3 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 1.43 ≈ 4.29 = log₅ 1000</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 13,
+      "N": 5,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ 3 = 1</span> &nbsp;⇔&nbsp; <span class=\"m\">3<sup>1</sup> = 3</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 3 exactly 1 times to reach 3, so <span class=\"m\">log₃ 3 = 1</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 3.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 13,
+      "N": 5,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ 65 = log₃ 13 + log₃ 5</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₃ 13</span> multiplies by 13. Going right again by <span class=\"m\">log₃ 5</span> multiplies by 5. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2.33 + 1.46 ≈ 3.80 = log₃ 65</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₃ (13 + 5)</span> is not <span class=\"m\">log₃ 13 + log₃ 5</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 13,
+      "N": 5,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ (13/5) = log₃ 13 − log₃ 5</span></div>\n          <ul>\n            <li>Dividing by 5 is the same step backwards: go left by <span class=\"m\">log₃ 5</span>.</li>\n            <li>The result <span class=\"m\">13/5</span> is more than 1, so you stay right of 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2.33 − 1.46 ≈ 0.87 = log₃ (13/5)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 3.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 13,
+      "N": 5,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₃ 13<sup>2</sup> = 2 · log₃ 13</span></div>\n        <ul>\n          <li><span class=\"m\">13<sup>2</sup> = 169</span> means 13 multiplied together 2 times, so take the same step <span class=\"m\">log₃ 13</span> 2 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 2.33 ≈ 4.67 = log₃ 169</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 3.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": -1,
+      "M": 13,
+      "N": 8,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 1/10 = −1</span> &nbsp;⇔&nbsp; <span class=\"m\">10<sup>−1</sup> = 1/10</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>To get below 1, divide instead (steps to the left), so the log is negative: <span class=\"m\">log₁₀ 1/10 = −1</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 10.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": -1,
+      "M": 13,
+      "N": 8,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 104 = log₁₀ 13 + log₁₀ 8</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₁₀ 13</span> multiplies by 13. Going right again by <span class=\"m\">log₁₀ 8</span> multiplies by 8. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.11 + 0.90 ≈ 2.02 = log₁₀ 104</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₁₀ (13 + 8)</span> is not <span class=\"m\">log₁₀ 13 + log₁₀ 8</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": -1,
+      "M": 13,
+      "N": 8,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ (13/8) = log₁₀ 13 − log₁₀ 8</span></div>\n          <ul>\n            <li>Dividing by 8 is the same step backwards: go left by <span class=\"m\">log₁₀ 8</span>.</li>\n            <li>The result <span class=\"m\">13/8</span> is more than 1, so you stay right of 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.11 − 0.90 ≈ 0.21 = log₁₀ (13/8)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 10.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": -1,
+      "M": 13,
+      "N": 8,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₁₀ 13<sup>2</sup> = 2 · log₁₀ 13</span></div>\n        <ul>\n          <li><span class=\"m\">13<sup>2</sup> = 169</span> means 13 multiplied together 2 times, so take the same step <span class=\"m\">log₁₀ 13</span> 2 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.11 ≈ 2.23 = log₁₀ 169</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 10.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 3,
+      "M": 15,
+      "N": 8,
+      "k": 4,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 125 = 3</span> &nbsp;⇔&nbsp; <span class=\"m\">5<sup>3</sup> = 125</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 5 exactly 3 times to reach 125, so <span class=\"m\">log₅ 125 = 3</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 3,
+      "M": 15,
+      "N": 8,
+      "k": 4,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 120 = log₅ 15 + log₅ 8</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₅ 15</span> multiplies by 15. Going right again by <span class=\"m\">log₅ 8</span> multiplies by 8. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.68 + 1.29 ≈ 2.97 = log₅ 120</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₅ (15 + 8)</span> is not <span class=\"m\">log₅ 15 + log₅ 8</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 3,
+      "M": 15,
+      "N": 8,
+      "k": 4,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ (15/8) = log₅ 15 − log₅ 8</span></div>\n          <ul>\n            <li>Dividing by 8 is the same step backwards: go left by <span class=\"m\">log₅ 8</span>.</li>\n            <li>The result <span class=\"m\">15/8</span> is more than 1, so you stay right of 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.68 − 1.29 ≈ 0.39 = log₅ (15/8)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 3,
+      "M": 15,
+      "N": 8,
+      "k": 4,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₅ 15<sup>4</sup> = 4 · log₅ 15</span></div>\n        <ul>\n          <li><span class=\"m\">15<sup>4</sup> = 50625</span> means 15 multiplied together 4 times, so take the same step <span class=\"m\">log₅ 15</span> 4 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">4 × 1.68 ≈ 6.73 = log₅ 50625</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 0,
+      "M": 2,
+      "N": 9,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1 = 0</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>0</sup> = 1</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>No steps at all: you are still at 1. So <span class=\"m\">log₂ 1 = 0</span> for every base.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 0,
+      "M": 2,
+      "N": 9,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 18 = log₂ 2 + log₂ 9</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₂ 2</span> multiplies by 2. Going right again by <span class=\"m\">log₂ 9</span> multiplies by 9. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 + 3.17 ≈ 4.17 = log₂ 18</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₂ (2 + 9)</span> is not <span class=\"m\">log₂ 2 + log₂ 9</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 0,
+      "M": 2,
+      "N": 9,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ (2/9) = log₂ 2 − log₂ 9</span></div>\n          <ul>\n            <li>Dividing by 9 is the same step backwards: go left by <span class=\"m\">log₂ 9</span>.</li>\n            <li>The result <span class=\"m\">2/9</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 − 3.17 ≈ −2.17 = log₂ (2/9)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 0,
+      "M": 2,
+      "N": 9,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 2<sup>3</sup> = 3 · log₂ 2</span></div>\n        <ul>\n          <li><span class=\"m\">2<sup>3</sup> = 8</span> means 2 multiplied together 3 times, so take the same step <span class=\"m\">log₂ 2</span> 3 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 1 = 3 = log₂ 8</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 2.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "y": 2,
+      "M": 9,
+      "N": 3,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₄ 16 = 2</span> &nbsp;⇔&nbsp; <span class=\"m\">4<sup>2</sup> = 16</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 4 exactly 2 times to reach 16, so <span class=\"m\">log₄ 16 = 2</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 4.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "y": 2,
+      "M": 9,
+      "N": 3,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₄ 27 = log₄ 9 + log₄ 3</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₄ 9</span> multiplies by 9. Going right again by <span class=\"m\">log₄ 3</span> multiplies by 3. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.58 + 0.79 ≈ 2.38 = log₄ 27</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₄ (9 + 3)</span> is not <span class=\"m\">log₄ 9 + log₄ 3</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "y": 2,
+      "M": 9,
+      "N": 3,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₄ 3 = log₄ 9 − log₄ 3</span></div>\n          <ul>\n            <li>Dividing by 3 is the same step backwards: go left by <span class=\"m\">log₄ 3</span>.</li>\n            <li>The result <span class=\"m\">3</span> is more than 1, so you stay right of 0.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.58 − 0.79 ≈ 0.79 = log₄ 3</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 4.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "y": 2,
+      "M": 9,
+      "N": 3,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₄ 9<sup>2</sup> = 2 · log₄ 9</span></div>\n        <ul>\n          <li><span class=\"m\">9<sup>2</sup> = 81</span> means 9 multiplied together 2 times, so take the same step <span class=\"m\">log₄ 9</span> 2 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.58 ≈ 3.17 = log₄ 81</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 4.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 6,
+      "M": 8,
+      "N": 11,
+      "k": 4,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 15625 = 6</span> &nbsp;⇔&nbsp; <span class=\"m\">5<sup>6</sup> = 15625</span></div>\n          <ul>\n            <li>A log asks: what power of the base gives this number? It is the exponent, read backwards.</li>\n            <li>From 1, multiply by 5 exactly 6 times to reach 15625, so <span class=\"m\">log₅ 15625 = 6</span>.</li>\n          </ul><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 6,
+      "M": 8,
+      "N": 11,
+      "k": 4,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 88 = log₅ 8 + log₅ 11</span></div>\n          <ul>\n            <li>Going right by <span class=\"m\">log₅ 8</span> multiplies by 8. Going right again by <span class=\"m\">log₅ 11</span> multiplies by 11. The lengths add, the values multiply.</li>\n            <li>This is the exponent law <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span> read backwards: multiplying powers adds exponents.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.29 + 1.49 ≈ 2.78 = log₅ 88</span></div>\n          <p class=\"hint\">A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.</p>\n          <p class=\"hint\">Careful: <span class=\"m\">log₅ (8 + 11)</span> is not <span class=\"m\">log₅ 8 + log₅ 11</span>. Logs turn products into sums, not sums into sums.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 6,
+      "M": 8,
+      "N": 11,
+      "k": 4,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ (8/11) = log₅ 8 − log₅ 11</span></div>\n          <ul>\n            <li>Dividing by 11 is the same step backwards: go left by <span class=\"m\">log₅ 11</span>.</li>\n            <li>The result <span class=\"m\">8/11</span> is less than 1, so you end up left of 0: its log is negative.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.29 − 1.49 ≈ −0.20 = log₅ (8/11)</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 6,
+      "M": 8,
+      "N": 11,
+      "k": 4,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₅ 8<sup>4</sup> = 4 · log₅ 8</span></div>\n        <ul>\n          <li><span class=\"m\">8<sup>4</sup> = 4096</span> means 8 multiplied together 4 times, so take the same step <span class=\"m\">log₅ 8</span> 4 times.</li>\n          <li>This is the exponent law <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span> read backwards.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">4 × 1.29 ≈ 5.17 = log₅ 4096</span></div><p class=\"hint\">On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by 5.</p>"
+    }
+   ]
   }
  },
  "geo": {

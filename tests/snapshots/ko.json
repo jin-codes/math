@@ -16354,6 +16354,1562 @@
      "r": "\n        <div class=\"big\"><span class=\"m\">3<sup>0</sup> = 1</span></div>\n        <ul>\n          <li>막대를 오른쪽에서 왼쪽으로 읽어 보세요. 지수가 1 줄어들 때마다 값은 ÷3.</li>\n          <li><span class=\"m\">3<sup>0</sup> = 1</span>: <span class=\"m\">3<sup>1</sup> = 3</span>에서 왼쪽으로 한 칸 가면 <span class=\"m\">3 ÷ 3 = 1</span>이에요. 하나도 안 곱하면 0이 아니라 1이 남아요.</li>\n          <li>이 규칙을 계속 이어 가면 <span class=\"m\">a<sup>0</sup> = 1</span>, <span class=\"m\">a<sup>−</sup>ⁿ = 1/aⁿ</span>로 정할 수밖에 없어요. n > m일 때 <span class=\"m\">aᵐ ÷ aⁿ = aᵐ<sup>−</sup>ⁿ</span>이 맞는 것도 이 때문이에요.</li>\n        </ul>\n        <p class=\"hint\">지수 슬라이더를 움직이면 해당 막대가 강조돼요.</p>"
     }
    ]
+  },
+  "log-laws": {
+   "meta": {
+    "id": "log-laws",
+    "group": "지수와 로그",
+    "name": "로그 법칙 (로그 자)",
+    "select": {
+     "id": "law",
+     "options": [
+      [
+       "def",
+       "뜻"
+      ],
+      [
+       "mul",
+       "곱 → 합"
+      ],
+      [
+       "div",
+       "나눗셈 → 차"
+      ],
+      [
+       "pow",
+       "거듭제곱 → 곱"
+      ]
+     ],
+     "value": "def"
+    },
+    "params": [
+     {
+      "id": "a",
+      "label": "a",
+      "min": 2,
+      "max": 10,
+      "value": 2
+     },
+     {
+      "id": "y",
+      "label": "y",
+      "min": -3,
+      "max": 6,
+      "value": 3
+     },
+     {
+      "id": "M",
+      "label": "M",
+      "min": 1,
+      "max": 16,
+      "value": 4
+     },
+     {
+      "id": "N",
+      "label": "N",
+      "min": 1,
+      "max": 16,
+      "value": 8
+     },
+     {
+      "id": "k",
+      "label": "k",
+      "min": 1,
+      "max": 4,
+      "value": 3
+     }
+    ]
+   },
+   "runs": [
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 8 = 3</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>3</sup> = 8</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×2, 이걸 3번 하면 8에 도착해요. 그래서 <span class=\"m\">log₂ 8 = 3</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 32 = log₂ 4 + log₂ 8</span></div>\n          <ul>\n            <li><span class=\"m\">log₂ 4</span>만큼 오른쪽으로 가면 값이 ×4. 거기서 <span class=\"m\">log₂ 8</span>만큼 더 가면 다시 ×8. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2 + 3 = 5 = log₂ 32</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₂ (4 + 8)</span>, <span class=\"m\">log₂ 4 + log₂ 8</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ (1/2) = log₂ 4 − log₂ 8</span></div>\n          <ul>\n            <li>÷8, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₂ 8</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">1/2</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2 − 3 = −1 = log₂ (1/2)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 4<sup>3</sup> = 3 · log₂ 4</span></div>\n        <ul>\n          <li><span class=\"m\">4<sup>3</sup> = 64</span>: 같은 수 4, 곱한 횟수 3. 그러니 <span class=\"m\">log₂ 4</span>만큼의 걸음을 3번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 2 = 6 = log₂ 64</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 1,
+      "N": 1,
+      "k": 1,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1/8 = −3</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>−3</sup> = 1/8</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1보다 작은 값으로 가려면 곱하는 대신 나눠요(왼쪽으로 이동). 그래서 로그가 음수예요: <span class=\"m\">log₂ 1/8 = −3</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 1,
+      "N": 1,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1 = log₂ 1 + log₂ 1</span></div>\n          <ul>\n            <li><span class=\"m\">log₂ 1</span>만큼 오른쪽으로 가면 값이 ×1. 거기서 <span class=\"m\">log₂ 1</span>만큼 더 가면 다시 ×1. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0 + 0 = 0 = log₂ 1</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₂ (1 + 1)</span>, <span class=\"m\">log₂ 1 + log₂ 1</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 1,
+      "N": 1,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1 = log₂ 1 − log₂ 1</span></div>\n          <ul>\n            <li>÷1, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₂ 1</span>만큼 왼쪽으로 가요.</li>\n            <li>M = N이면 정확히 1로 돌아와요. log 1 = 0이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0 − 0 = 0 = log₂ 1</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 1,
+      "N": 1,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 1<sup>1</sup> = 1 · log₂ 1</span></div>\n        <ul>\n          <li><span class=\"m\">1<sup>1</sup> = 1</span>: 같은 수 1, 곱한 횟수 1. 그러니 <span class=\"m\">log₂ 1</span>만큼의 걸음을 1번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">1 × 0 = 0 = log₂ 1</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 6,
+      "M": 16,
+      "N": 16,
+      "k": 4,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 1000000 = 6</span> &nbsp;⇔&nbsp; <span class=\"m\">10<sup>6</sup> = 1000000</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×10, 이걸 6번 하면 1000000에 도착해요. 그래서 <span class=\"m\">log₁₀ 1000000 = 6</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×10.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 6,
+      "M": 16,
+      "N": 16,
+      "k": 4,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 256 = log₁₀ 16 + log₁₀ 16</span></div>\n          <ul>\n            <li><span class=\"m\">log₁₀ 16</span>만큼 오른쪽으로 가면 값이 ×16. 거기서 <span class=\"m\">log₁₀ 16</span>만큼 더 가면 다시 ×16. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.20 + 1.20 ≈ 2.41 = log₁₀ 256</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₁₀ (16 + 16)</span>, <span class=\"m\">log₁₀ 16 + log₁₀ 16</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 6,
+      "M": 16,
+      "N": 16,
+      "k": 4,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 1 = log₁₀ 16 − log₁₀ 16</span></div>\n          <ul>\n            <li>÷16, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₁₀ 16</span>만큼 왼쪽으로 가요.</li>\n            <li>M = N이면 정확히 1로 돌아와요. log 1 = 0이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.20 − 1.20 = 0 = log₁₀ 1</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×10.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 6,
+      "M": 16,
+      "N": 16,
+      "k": 4,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₁₀ 16<sup>4</sup> = 4 · log₁₀ 16</span></div>\n        <ul>\n          <li><span class=\"m\">16<sup>4</sup> = 65536</span>: 같은 수 16, 곱한 횟수 4. 그러니 <span class=\"m\">log₁₀ 16</span>만큼의 걸음을 4번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">4 × 1.20 ≈ 4.82 = log₁₀ 65536</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×10.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 8 = 3</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>3</sup> = 8</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×2, 이걸 3번 하면 8에 도착해요. 그래서 <span class=\"m\">log₂ 8 = 3</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 32 = log₂ 4 + log₂ 8</span></div>\n          <ul>\n            <li><span class=\"m\">log₂ 4</span>만큼 오른쪽으로 가면 값이 ×4. 거기서 <span class=\"m\">log₂ 8</span>만큼 더 가면 다시 ×8. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2 + 3 = 5 = log₂ 32</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₂ (4 + 8)</span>, <span class=\"m\">log₂ 4 + log₂ 8</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ (1/2) = log₂ 4 − log₂ 8</span></div>\n          <ul>\n            <li>÷8, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₂ 8</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">1/2</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2 − 3 = −1 = log₂ (1/2)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 3,
+      "M": 4,
+      "N": 8,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 4<sup>3</sup> = 3 · log₂ 4</span></div>\n        <ul>\n          <li><span class=\"m\">4<sup>3</sup> = 64</span>: 같은 수 4, 곱한 횟수 3. 그러니 <span class=\"m\">log₂ 4</span>만큼의 걸음을 3번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 2 = 6 = log₂ 64</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 7,
+      "N": 9,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1/8 = −3</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>−3</sup> = 1/8</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1보다 작은 값으로 가려면 곱하는 대신 나눠요(왼쪽으로 이동). 그래서 로그가 음수예요: <span class=\"m\">log₂ 1/8 = −3</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 7,
+      "N": 9,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 63 = log₂ 7 + log₂ 9</span></div>\n          <ul>\n            <li><span class=\"m\">log₂ 7</span>만큼 오른쪽으로 가면 값이 ×7. 거기서 <span class=\"m\">log₂ 9</span>만큼 더 가면 다시 ×9. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2.81 + 3.17 ≈ 5.98 = log₂ 63</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₂ (7 + 9)</span>, <span class=\"m\">log₂ 7 + log₂ 9</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 7,
+      "N": 9,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ (7/9) = log₂ 7 − log₂ 9</span></div>\n          <ul>\n            <li>÷9, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₂ 9</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">7/9</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2.81 − 3.17 ≈ −0.36 = log₂ (7/9)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 7,
+      "N": 9,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 7<sup>2</sup> = 2 · log₂ 7</span></div>\n        <ul>\n          <li><span class=\"m\">7<sup>2</sup> = 49</span>: 같은 수 7, 곱한 횟수 2. 그러니 <span class=\"m\">log₂ 7</span>만큼의 걸음을 2번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 2.81 ≈ 5.61 = log₂ 49</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 10,
+      "N": 10,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1/8 = −3</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>−3</sup> = 1/8</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1보다 작은 값으로 가려면 곱하는 대신 나눠요(왼쪽으로 이동). 그래서 로그가 음수예요: <span class=\"m\">log₂ 1/8 = −3</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 10,
+      "N": 10,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 100 = log₂ 10 + log₂ 10</span></div>\n          <ul>\n            <li><span class=\"m\">log₂ 10</span>만큼 오른쪽으로 가면 값이 ×10. 거기서 <span class=\"m\">log₂ 10</span>만큼 더 가면 다시 ×10. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3.32 + 3.32 ≈ 6.64 = log₂ 100</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₂ (10 + 10)</span>, <span class=\"m\">log₂ 10 + log₂ 10</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 10,
+      "N": 10,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1 = log₂ 10 − log₂ 10</span></div>\n          <ul>\n            <li>÷10, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₂ 10</span>만큼 왼쪽으로 가요.</li>\n            <li>M = N이면 정확히 1로 돌아와요. log 1 = 0이에요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">3.32 − 3.32 = 0 = log₂ 1</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": -3,
+      "M": 10,
+      "N": 10,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 10<sup>2</sup> = 2 · log₂ 10</span></div>\n        <ul>\n          <li><span class=\"m\">10<sup>2</sup> = 100</span>: 같은 수 10, 곱한 횟수 2. 그러니 <span class=\"m\">log₂ 10</span>만큼의 걸음을 2번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 3.32 ≈ 6.64 = log₂ 100</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 6,
+      "M": 2,
+      "N": 13,
+      "k": 1,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ 531441 = 6</span> &nbsp;⇔&nbsp; <span class=\"m\">9<sup>6</sup> = 531441</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×9, 이걸 6번 하면 531441에 도착해요. 그래서 <span class=\"m\">log₉ 531441 = 6</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 6,
+      "M": 2,
+      "N": 13,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ 26 = log₉ 2 + log₉ 13</span></div>\n          <ul>\n            <li><span class=\"m\">log₉ 2</span>만큼 오른쪽으로 가면 값이 ×2. 거기서 <span class=\"m\">log₉ 13</span>만큼 더 가면 다시 ×13. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.32 + 1.17 ≈ 1.48 = log₉ 26</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₉ (2 + 13)</span>, <span class=\"m\">log₉ 2 + log₉ 13</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 6,
+      "M": 2,
+      "N": 13,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ (2/13) = log₉ 2 − log₉ 13</span></div>\n          <ul>\n            <li>÷13, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₉ 13</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">2/13</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.32 − 1.17 ≈ −0.85 = log₉ (2/13)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 6,
+      "M": 2,
+      "N": 13,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₉ 2<sup>1</sup> = 1 · log₉ 2</span></div>\n        <ul>\n          <li><span class=\"m\">2<sup>1</sup> = 2</span>: 같은 수 2, 곱한 횟수 1. 그러니 <span class=\"m\">log₉ 2</span>만큼의 걸음을 1번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">1 × 0.32 ≈ 0.32 = log₉ 2</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×9.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 3,
+      "N": 14,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ 3 = 1</span> &nbsp;⇔&nbsp; <span class=\"m\">3<sup>1</sup> = 3</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×3, 이걸 1번 하면 3에 도착해요. 그래서 <span class=\"m\">log₃ 3 = 1</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×3.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 3,
+      "N": 14,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ 42 = log₃ 3 + log₃ 14</span></div>\n          <ul>\n            <li><span class=\"m\">log₃ 3</span>만큼 오른쪽으로 가면 값이 ×3. 거기서 <span class=\"m\">log₃ 14</span>만큼 더 가면 다시 ×14. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 + 2.40 ≈ 3.40 = log₃ 42</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₃ (3 + 14)</span>, <span class=\"m\">log₃ 3 + log₃ 14</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 3,
+      "N": 14,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ (3/14) = log₃ 3 − log₃ 14</span></div>\n          <ul>\n            <li>÷14, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₃ 14</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">3/14</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 − 2.40 ≈ −1.40 = log₃ (3/14)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×3.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 3,
+      "N": 14,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₃ 3<sup>3</sup> = 3 · log₃ 3</span></div>\n        <ul>\n          <li><span class=\"m\">3<sup>3</sup> = 27</span>: 같은 수 3, 곱한 횟수 3. 그러니 <span class=\"m\">log₃ 3</span>만큼의 걸음을 3번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 1 = 3 = log₃ 27</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×3.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 4,
+      "M": 9,
+      "N": 7,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₇ 2401 = 4</span> &nbsp;⇔&nbsp; <span class=\"m\">7<sup>4</sup> = 2401</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×7, 이걸 4번 하면 2401에 도착해요. 그래서 <span class=\"m\">log₇ 2401 = 4</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×7.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 4,
+      "M": 9,
+      "N": 7,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₇ 63 = log₇ 9 + log₇ 7</span></div>\n          <ul>\n            <li><span class=\"m\">log₇ 9</span>만큼 오른쪽으로 가면 값이 ×9. 거기서 <span class=\"m\">log₇ 7</span>만큼 더 가면 다시 ×7. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.13 + 1 ≈ 2.13 = log₇ 63</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₇ (9 + 7)</span>, <span class=\"m\">log₇ 9 + log₇ 7</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 4,
+      "M": 9,
+      "N": 7,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₇ (9/7) = log₇ 9 − log₇ 7</span></div>\n          <ul>\n            <li>÷7, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₇ 7</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">9/7</span>, 1보다 크니 0보다 오른쪽에 있어요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.13 − 1 ≈ 0.13 = log₇ (9/7)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×7.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 4,
+      "M": 9,
+      "N": 7,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₇ 9<sup>2</sup> = 2 · log₇ 9</span></div>\n        <ul>\n          <li><span class=\"m\">9<sup>2</sup> = 81</span>: 같은 수 9, 곱한 횟수 2. 그러니 <span class=\"m\">log₇ 9</span>만큼의 걸음을 2번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.13 ≈ 2.26 = log₇ 81</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×7.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": -2,
+      "M": 1,
+      "N": 10,
+      "k": 1,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ 1/9 = −2</span> &nbsp;⇔&nbsp; <span class=\"m\">3<sup>−2</sup> = 1/9</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1보다 작은 값으로 가려면 곱하는 대신 나눠요(왼쪽으로 이동). 그래서 로그가 음수예요: <span class=\"m\">log₃ 1/9 = −2</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×3.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": -2,
+      "M": 1,
+      "N": 10,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ 10 = log₃ 1 + log₃ 10</span></div>\n          <ul>\n            <li><span class=\"m\">log₃ 1</span>만큼 오른쪽으로 가면 값이 ×1. 거기서 <span class=\"m\">log₃ 10</span>만큼 더 가면 다시 ×10. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0 + 2.10 ≈ 2.10 = log₃ 10</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₃ (1 + 10)</span>, <span class=\"m\">log₃ 1 + log₃ 10</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": -2,
+      "M": 1,
+      "N": 10,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ (1/10) = log₃ 1 − log₃ 10</span></div>\n          <ul>\n            <li>÷10, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₃ 10</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">1/10</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0 − 2.10 ≈ −2.10 = log₃ (1/10)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×3.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": -2,
+      "M": 1,
+      "N": 10,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₃ 1<sup>1</sup> = 1 · log₃ 1</span></div>\n        <ul>\n          <li><span class=\"m\">1<sup>1</sup> = 1</span>: 같은 수 1, 곱한 횟수 1. 그러니 <span class=\"m\">log₃ 1</span>만큼의 걸음을 1번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">1 × 0 = 0 = log₃ 1</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×3.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 2,
+      "M": 1,
+      "N": 2,
+      "k": 4,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 100 = 2</span> &nbsp;⇔&nbsp; <span class=\"m\">10<sup>2</sup> = 100</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×10, 이걸 2번 하면 100에 도착해요. 그래서 <span class=\"m\">log₁₀ 100 = 2</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×10.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 2,
+      "M": 1,
+      "N": 2,
+      "k": 4,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 2 = log₁₀ 1 + log₁₀ 2</span></div>\n          <ul>\n            <li><span class=\"m\">log₁₀ 1</span>만큼 오른쪽으로 가면 값이 ×1. 거기서 <span class=\"m\">log₁₀ 2</span>만큼 더 가면 다시 ×2. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0 + 0.30 ≈ 0.30 = log₁₀ 2</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₁₀ (1 + 2)</span>, <span class=\"m\">log₁₀ 1 + log₁₀ 2</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 2,
+      "M": 1,
+      "N": 2,
+      "k": 4,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ (1/2) = log₁₀ 1 − log₁₀ 2</span></div>\n          <ul>\n            <li>÷2, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₁₀ 2</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">1/2</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0 − 0.30 ≈ −0.30 = log₁₀ (1/2)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×10.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": 2,
+      "M": 1,
+      "N": 2,
+      "k": 4,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₁₀ 1<sup>4</sup> = 4 · log₁₀ 1</span></div>\n        <ul>\n          <li><span class=\"m\">1<sup>4</sup> = 1</span>: 같은 수 1, 곱한 횟수 4. 그러니 <span class=\"m\">log₁₀ 1</span>만큼의 걸음을 4번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">4 × 0 = 0 = log₁₀ 1</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×10.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 2,
+      "M": 7,
+      "N": 13,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 36 = 2</span> &nbsp;⇔&nbsp; <span class=\"m\">6<sup>2</sup> = 36</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×6, 이걸 2번 하면 36에 도착해요. 그래서 <span class=\"m\">log₆ 36 = 2</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 2,
+      "M": 7,
+      "N": 13,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 91 = log₆ 7 + log₆ 13</span></div>\n          <ul>\n            <li><span class=\"m\">log₆ 7</span>만큼 오른쪽으로 가면 값이 ×7. 거기서 <span class=\"m\">log₆ 13</span>만큼 더 가면 다시 ×13. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.09 + 1.43 ≈ 2.52 = log₆ 91</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₆ (7 + 13)</span>, <span class=\"m\">log₆ 7 + log₆ 13</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 2,
+      "M": 7,
+      "N": 13,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ (7/13) = log₆ 7 − log₆ 13</span></div>\n          <ul>\n            <li>÷13, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₆ 13</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">7/13</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.09 − 1.43 ≈ −0.35 = log₆ (7/13)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 2,
+      "M": 7,
+      "N": 13,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₆ 7<sup>2</sup> = 2 · log₆ 7</span></div>\n        <ul>\n          <li><span class=\"m\">7<sup>2</sup> = 49</span>: 같은 수 7, 곱한 횟수 2. 그러니 <span class=\"m\">log₆ 7</span>만큼의 걸음을 2번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.09 ≈ 2.17 = log₆ 49</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×6.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 10,
+      "N": 6,
+      "k": 4,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ 64 = 2</span> &nbsp;⇔&nbsp; <span class=\"m\">8<sup>2</sup> = 64</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×8, 이걸 2번 하면 64에 도착해요. 그래서 <span class=\"m\">log₈ 64 = 2</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 10,
+      "N": 6,
+      "k": 4,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ 60 = log₈ 10 + log₈ 6</span></div>\n          <ul>\n            <li><span class=\"m\">log₈ 10</span>만큼 오른쪽으로 가면 값이 ×10. 거기서 <span class=\"m\">log₈ 6</span>만큼 더 가면 다시 ×6. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.11 + 0.86 ≈ 1.97 = log₈ 60</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₈ (10 + 6)</span>, <span class=\"m\">log₈ 10 + log₈ 6</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 10,
+      "N": 6,
+      "k": 4,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ (5/3) = log₈ 10 − log₈ 6</span></div>\n          <ul>\n            <li>÷6, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₈ 6</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">5/3</span>, 1보다 크니 0보다 오른쪽에 있어요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.11 − 0.86 ≈ 0.25 = log₈ (5/3)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 10,
+      "N": 6,
+      "k": 4,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₈ 10<sup>4</sup> = 4 · log₈ 10</span></div>\n        <ul>\n          <li><span class=\"m\">10<sup>4</sup> = 10000</span>: 같은 수 10, 곱한 횟수 4. 그러니 <span class=\"m\">log₈ 10</span>만큼의 걸음을 4번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">4 × 1.11 ≈ 4.43 = log₈ 10000</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 6,
+      "N": 5,
+      "k": 1,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ 64 = 2</span> &nbsp;⇔&nbsp; <span class=\"m\">8<sup>2</sup> = 64</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×8, 이걸 2번 하면 64에 도착해요. 그래서 <span class=\"m\">log₈ 64 = 2</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 6,
+      "N": 5,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ 30 = log₈ 6 + log₈ 5</span></div>\n          <ul>\n            <li><span class=\"m\">log₈ 6</span>만큼 오른쪽으로 가면 값이 ×6. 거기서 <span class=\"m\">log₈ 5</span>만큼 더 가면 다시 ×5. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.86 + 0.77 ≈ 1.64 = log₈ 30</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₈ (6 + 5)</span>, <span class=\"m\">log₈ 6 + log₈ 5</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 6,
+      "N": 5,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ (6/5) = log₈ 6 − log₈ 5</span></div>\n          <ul>\n            <li>÷5, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₈ 5</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">6/5</span>, 1보다 크니 0보다 오른쪽에 있어요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.86 − 0.77 ≈ 0.09 = log₈ (6/5)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 2,
+      "M": 6,
+      "N": 5,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₈ 6<sup>1</sup> = 1 · log₈ 6</span></div>\n        <ul>\n          <li><span class=\"m\">6<sup>1</sup> = 6</span>: 같은 수 6, 곱한 횟수 1. 그러니 <span class=\"m\">log₈ 6</span>만큼의 걸음을 1번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">1 × 0.86 ≈ 0.86 = log₈ 6</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×8.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 6,
+      "M": 8,
+      "N": 6,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₇ 117649 = 6</span> &nbsp;⇔&nbsp; <span class=\"m\">7<sup>6</sup> = 117649</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×7, 이걸 6번 하면 117649에 도착해요. 그래서 <span class=\"m\">log₇ 117649 = 6</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×7.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 6,
+      "M": 8,
+      "N": 6,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₇ 48 = log₇ 8 + log₇ 6</span></div>\n          <ul>\n            <li><span class=\"m\">log₇ 8</span>만큼 오른쪽으로 가면 값이 ×8. 거기서 <span class=\"m\">log₇ 6</span>만큼 더 가면 다시 ×6. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.07 + 0.92 ≈ 1.99 = log₇ 48</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₇ (8 + 6)</span>, <span class=\"m\">log₇ 8 + log₇ 6</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 6,
+      "M": 8,
+      "N": 6,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₇ (4/3) = log₇ 8 − log₇ 6</span></div>\n          <ul>\n            <li>÷6, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₇ 6</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">4/3</span>, 1보다 크니 0보다 오른쪽에 있어요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.07 − 0.92 ≈ 0.15 = log₇ (4/3)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×7.</p>"
+    },
+    {
+     "v": {
+      "a": 7,
+      "y": 6,
+      "M": 8,
+      "N": 6,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₇ 8<sup>2</sup> = 2 · log₇ 8</span></div>\n        <ul>\n          <li><span class=\"m\">8<sup>2</sup> = 64</span>: 같은 수 8, 곱한 횟수 2. 그러니 <span class=\"m\">log₇ 8</span>만큼의 걸음을 2번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.07 ≈ 2.14 = log₇ 64</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×7.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": -2,
+      "M": 11,
+      "N": 15,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ 1/81 = −2</span> &nbsp;⇔&nbsp; <span class=\"m\">9<sup>−2</sup> = 1/81</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1보다 작은 값으로 가려면 곱하는 대신 나눠요(왼쪽으로 이동). 그래서 로그가 음수예요: <span class=\"m\">log₉ 1/81 = −2</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": -2,
+      "M": 11,
+      "N": 15,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ 165 = log₉ 11 + log₉ 15</span></div>\n          <ul>\n            <li><span class=\"m\">log₉ 11</span>만큼 오른쪽으로 가면 값이 ×11. 거기서 <span class=\"m\">log₉ 15</span>만큼 더 가면 다시 ×15. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.09 + 1.23 ≈ 2.32 = log₉ 165</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₉ (11 + 15)</span>, <span class=\"m\">log₉ 11 + log₉ 15</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": -2,
+      "M": 11,
+      "N": 15,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ (11/15) = log₉ 11 − log₉ 15</span></div>\n          <ul>\n            <li>÷15, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₉ 15</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">11/15</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.09 − 1.23 ≈ −0.14 = log₉ (11/15)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": -2,
+      "M": 11,
+      "N": 15,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₉ 11<sup>2</sup> = 2 · log₉ 11</span></div>\n        <ul>\n          <li><span class=\"m\">11<sup>2</sup> = 121</span>: 같은 수 11, 곱한 횟수 2. 그러니 <span class=\"m\">log₉ 11</span>만큼의 걸음을 2번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.09 ≈ 2.18 = log₉ 121</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 3,
+      "M": 14,
+      "N": 6,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ 729 = 3</span> &nbsp;⇔&nbsp; <span class=\"m\">9<sup>3</sup> = 729</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×9, 이걸 3번 하면 729에 도착해요. 그래서 <span class=\"m\">log₉ 729 = 3</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 3,
+      "M": 14,
+      "N": 6,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ 84 = log₉ 14 + log₉ 6</span></div>\n          <ul>\n            <li><span class=\"m\">log₉ 14</span>만큼 오른쪽으로 가면 값이 ×14. 거기서 <span class=\"m\">log₉ 6</span>만큼 더 가면 다시 ×6. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.20 + 0.82 ≈ 2.02 = log₉ 84</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₉ (14 + 6)</span>, <span class=\"m\">log₉ 14 + log₉ 6</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 3,
+      "M": 14,
+      "N": 6,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₉ (7/3) = log₉ 14 − log₉ 6</span></div>\n          <ul>\n            <li>÷6, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₉ 6</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">7/3</span>, 1보다 크니 0보다 오른쪽에 있어요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.20 − 0.82 ≈ 0.39 = log₉ (7/3)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×9.</p>"
+    },
+    {
+     "v": {
+      "a": 9,
+      "y": 3,
+      "M": 14,
+      "N": 6,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₉ 14<sup>3</sup> = 3 · log₉ 14</span></div>\n        <ul>\n          <li><span class=\"m\">14<sup>3</sup> = 2744</span>: 같은 수 14, 곱한 횟수 3. 그러니 <span class=\"m\">log₉ 14</span>만큼의 걸음을 3번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 1.20 ≈ 3.60 = log₉ 2744</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×9.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -2,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 1/25 = −2</span> &nbsp;⇔&nbsp; <span class=\"m\">5<sup>−2</sup> = 1/25</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1보다 작은 값으로 가려면 곱하는 대신 나눠요(왼쪽으로 이동). 그래서 로그가 음수예요: <span class=\"m\">log₅ 1/25 = −2</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -2,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 26 = log₅ 2 + log₅ 13</span></div>\n          <ul>\n            <li><span class=\"m\">log₅ 2</span>만큼 오른쪽으로 가면 값이 ×2. 거기서 <span class=\"m\">log₅ 13</span>만큼 더 가면 다시 ×13. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.43 + 1.59 ≈ 2.02 = log₅ 26</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₅ (2 + 13)</span>, <span class=\"m\">log₅ 2 + log₅ 13</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -2,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ (2/13) = log₅ 2 − log₅ 13</span></div>\n          <ul>\n            <li>÷13, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₅ 13</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">2/13</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.43 − 1.59 ≈ −1.16 = log₅ (2/13)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -2,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₅ 2<sup>3</sup> = 3 · log₅ 2</span></div>\n        <ul>\n          <li><span class=\"m\">2<sup>3</sup> = 8</span>: 같은 수 2, 곱한 횟수 3. 그러니 <span class=\"m\">log₅ 2</span>만큼의 걸음을 3번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 0.43 ≈ 1.29 = log₅ 8</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 5,
+      "M": 6,
+      "N": 1,
+      "k": 1,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 7776 = 5</span> &nbsp;⇔&nbsp; <span class=\"m\">6<sup>5</sup> = 7776</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×6, 이걸 5번 하면 7776에 도착해요. 그래서 <span class=\"m\">log₆ 7776 = 5</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 5,
+      "M": 6,
+      "N": 1,
+      "k": 1,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 6 = log₆ 6 + log₆ 1</span></div>\n          <ul>\n            <li><span class=\"m\">log₆ 6</span>만큼 오른쪽으로 가면 값이 ×6. 거기서 <span class=\"m\">log₆ 1</span>만큼 더 가면 다시 ×1. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 + 0 = 1 = log₆ 6</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₆ (6 + 1)</span>, <span class=\"m\">log₆ 6 + log₆ 1</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 5,
+      "M": 6,
+      "N": 1,
+      "k": 1,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 6 = log₆ 6 − log₆ 1</span></div>\n          <ul>\n            <li>÷1, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₆ 1</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">6</span>, 1보다 크니 0보다 오른쪽에 있어요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 − 0 = 1 = log₆ 6</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 5,
+      "M": 6,
+      "N": 1,
+      "k": 1,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₆ 6<sup>1</sup> = 1 · log₆ 6</span></div>\n        <ul>\n          <li><span class=\"m\">6<sup>1</sup> = 6</span>: 같은 수 6, 곱한 횟수 1. 그러니 <span class=\"m\">log₆ 6</span>만큼의 걸음을 1번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">1 × 1 = 1 = log₆ 6</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×6.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 3,
+      "M": 3,
+      "N": 9,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ 512 = 3</span> &nbsp;⇔&nbsp; <span class=\"m\">8<sup>3</sup> = 512</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×8, 이걸 3번 하면 512에 도착해요. 그래서 <span class=\"m\">log₈ 512 = 3</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 3,
+      "M": 3,
+      "N": 9,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ 27 = log₈ 3 + log₈ 9</span></div>\n          <ul>\n            <li><span class=\"m\">log₈ 3</span>만큼 오른쪽으로 가면 값이 ×3. 거기서 <span class=\"m\">log₈ 9</span>만큼 더 가면 다시 ×9. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.53 + 1.06 ≈ 1.58 = log₈ 27</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₈ (3 + 9)</span>, <span class=\"m\">log₈ 3 + log₈ 9</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 3,
+      "M": 3,
+      "N": 9,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₈ (1/3) = log₈ 3 − log₈ 9</span></div>\n          <ul>\n            <li>÷9, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₈ 9</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">1/3</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.53 − 1.06 ≈ −0.53 = log₈ (1/3)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×8.</p>"
+    },
+    {
+     "v": {
+      "a": 8,
+      "y": 3,
+      "M": 3,
+      "N": 9,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₈ 3<sup>3</sup> = 3 · log₈ 3</span></div>\n        <ul>\n          <li><span class=\"m\">3<sup>3</sup> = 27</span>: 같은 수 3, 곱한 횟수 3. 그러니 <span class=\"m\">log₈ 3</span>만큼의 걸음을 3번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 0.53 ≈ 1.58 = log₈ 27</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×8.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 5,
+      "M": 6,
+      "N": 14,
+      "k": 4,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 32 = 5</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>5</sup> = 32</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×2, 이걸 5번 하면 32에 도착해요. 그래서 <span class=\"m\">log₂ 32 = 5</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 5,
+      "M": 6,
+      "N": 14,
+      "k": 4,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 84 = log₂ 6 + log₂ 14</span></div>\n          <ul>\n            <li><span class=\"m\">log₂ 6</span>만큼 오른쪽으로 가면 값이 ×6. 거기서 <span class=\"m\">log₂ 14</span>만큼 더 가면 다시 ×14. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2.58 + 3.81 ≈ 6.39 = log₂ 84</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₂ (6 + 14)</span>, <span class=\"m\">log₂ 6 + log₂ 14</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 5,
+      "M": 6,
+      "N": 14,
+      "k": 4,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ (3/7) = log₂ 6 − log₂ 14</span></div>\n          <ul>\n            <li>÷14, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₂ 14</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">3/7</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2.58 − 3.81 ≈ −1.22 = log₂ (3/7)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 5,
+      "M": 6,
+      "N": 14,
+      "k": 4,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 6<sup>4</sup> = 4 · log₂ 6</span></div>\n        <ul>\n          <li><span class=\"m\">6<sup>4</sup> = 1296</span>: 같은 수 6, 곱한 횟수 4. 그러니 <span class=\"m\">log₂ 6</span>만큼의 걸음을 4번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">4 × 2.58 ≈ 10.34 = log₂ 1296</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 6,
+      "M": 11,
+      "N": 16,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 46656 = 6</span> &nbsp;⇔&nbsp; <span class=\"m\">6<sup>6</sup> = 46656</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×6, 이걸 6번 하면 46656에 도착해요. 그래서 <span class=\"m\">log₆ 46656 = 6</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 6,
+      "M": 11,
+      "N": 16,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 176 = log₆ 11 + log₆ 16</span></div>\n          <ul>\n            <li><span class=\"m\">log₆ 11</span>만큼 오른쪽으로 가면 값이 ×11. 거기서 <span class=\"m\">log₆ 16</span>만큼 더 가면 다시 ×16. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.34 + 1.55 ≈ 2.89 = log₆ 176</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₆ (11 + 16)</span>, <span class=\"m\">log₆ 11 + log₆ 16</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 6,
+      "M": 11,
+      "N": 16,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ (11/16) = log₆ 11 − log₆ 16</span></div>\n          <ul>\n            <li>÷16, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₆ 16</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">11/16</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.34 − 1.55 ≈ −0.21 = log₆ (11/16)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 6,
+      "M": 11,
+      "N": 16,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₆ 11<sup>2</sup> = 2 · log₆ 11</span></div>\n        <ul>\n          <li><span class=\"m\">11<sup>2</sup> = 121</span>: 같은 수 11, 곱한 횟수 2. 그러니 <span class=\"m\">log₆ 11</span>만큼의 걸음을 2번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.34 ≈ 2.68 = log₆ 121</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×6.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -3,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 1/125 = −3</span> &nbsp;⇔&nbsp; <span class=\"m\">5<sup>−3</sup> = 1/125</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1보다 작은 값으로 가려면 곱하는 대신 나눠요(왼쪽으로 이동). 그래서 로그가 음수예요: <span class=\"m\">log₅ 1/125 = −3</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -3,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 26 = log₅ 2 + log₅ 13</span></div>\n          <ul>\n            <li><span class=\"m\">log₅ 2</span>만큼 오른쪽으로 가면 값이 ×2. 거기서 <span class=\"m\">log₅ 13</span>만큼 더 가면 다시 ×13. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.43 + 1.59 ≈ 2.02 = log₅ 26</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₅ (2 + 13)</span>, <span class=\"m\">log₅ 2 + log₅ 13</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -3,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ (2/13) = log₅ 2 − log₅ 13</span></div>\n          <ul>\n            <li>÷13, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₅ 13</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">2/13</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">0.43 − 1.59 ≈ −1.16 = log₅ (2/13)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": -3,
+      "M": 2,
+      "N": 13,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₅ 2<sup>3</sup> = 3 · log₅ 2</span></div>\n        <ul>\n          <li><span class=\"m\">2<sup>3</sup> = 8</span>: 같은 수 2, 곱한 횟수 3. 그러니 <span class=\"m\">log₅ 2</span>만큼의 걸음을 3번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 0.43 ≈ 1.29 = log₅ 8</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 1,
+      "M": 6,
+      "N": 4,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 6 = 1</span> &nbsp;⇔&nbsp; <span class=\"m\">6<sup>1</sup> = 6</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×6, 이걸 1번 하면 6에 도착해요. 그래서 <span class=\"m\">log₆ 6 = 1</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 1,
+      "M": 6,
+      "N": 4,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ 24 = log₆ 6 + log₆ 4</span></div>\n          <ul>\n            <li><span class=\"m\">log₆ 6</span>만큼 오른쪽으로 가면 값이 ×6. 거기서 <span class=\"m\">log₆ 4</span>만큼 더 가면 다시 ×4. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 + 0.77 ≈ 1.77 = log₆ 24</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₆ (6 + 4)</span>, <span class=\"m\">log₆ 6 + log₆ 4</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 1,
+      "M": 6,
+      "N": 4,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₆ (3/2) = log₆ 6 − log₆ 4</span></div>\n          <ul>\n            <li>÷4, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₆ 4</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">3/2</span>, 1보다 크니 0보다 오른쪽에 있어요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 − 0.77 ≈ 0.23 = log₆ (3/2)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×6.</p>"
+    },
+    {
+     "v": {
+      "a": 6,
+      "y": 1,
+      "M": 6,
+      "N": 4,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₆ 6<sup>3</sup> = 3 · log₆ 6</span></div>\n        <ul>\n          <li><span class=\"m\">6<sup>3</sup> = 216</span>: 같은 수 6, 곱한 횟수 3. 그러니 <span class=\"m\">log₆ 6</span>만큼의 걸음을 3번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 1 = 3 = log₆ 216</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×6.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 4,
+      "M": 10,
+      "N": 2,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 625 = 4</span> &nbsp;⇔&nbsp; <span class=\"m\">5<sup>4</sup> = 625</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×5, 이걸 4번 하면 625에 도착해요. 그래서 <span class=\"m\">log₅ 625 = 4</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 4,
+      "M": 10,
+      "N": 2,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 20 = log₅ 10 + log₅ 2</span></div>\n          <ul>\n            <li><span class=\"m\">log₅ 10</span>만큼 오른쪽으로 가면 값이 ×10. 거기서 <span class=\"m\">log₅ 2</span>만큼 더 가면 다시 ×2. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.43 + 0.43 ≈ 1.86 = log₅ 20</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₅ (10 + 2)</span>, <span class=\"m\">log₅ 10 + log₅ 2</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 4,
+      "M": 10,
+      "N": 2,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 5 = log₅ 10 − log₅ 2</span></div>\n          <ul>\n            <li>÷2, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₅ 2</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">5</span>, 1보다 크니 0보다 오른쪽에 있어요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.43 − 0.43 = 1 = log₅ 5</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 4,
+      "M": 10,
+      "N": 2,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₅ 10<sup>3</sup> = 3 · log₅ 10</span></div>\n        <ul>\n          <li><span class=\"m\">10<sup>3</sup> = 1000</span>: 같은 수 10, 곱한 횟수 3. 그러니 <span class=\"m\">log₅ 10</span>만큼의 걸음을 3번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 1.43 ≈ 4.29 = log₅ 1000</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 13,
+      "N": 5,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ 3 = 1</span> &nbsp;⇔&nbsp; <span class=\"m\">3<sup>1</sup> = 3</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×3, 이걸 1번 하면 3에 도착해요. 그래서 <span class=\"m\">log₃ 3 = 1</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×3.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 13,
+      "N": 5,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ 65 = log₃ 13 + log₃ 5</span></div>\n          <ul>\n            <li><span class=\"m\">log₃ 13</span>만큼 오른쪽으로 가면 값이 ×13. 거기서 <span class=\"m\">log₃ 5</span>만큼 더 가면 다시 ×5. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2.33 + 1.46 ≈ 3.80 = log₃ 65</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₃ (13 + 5)</span>, <span class=\"m\">log₃ 13 + log₃ 5</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 13,
+      "N": 5,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₃ (13/5) = log₃ 13 − log₃ 5</span></div>\n          <ul>\n            <li>÷5, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₃ 5</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">13/5</span>, 1보다 크니 0보다 오른쪽에 있어요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">2.33 − 1.46 ≈ 0.87 = log₃ (13/5)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×3.</p>"
+    },
+    {
+     "v": {
+      "a": 3,
+      "y": 1,
+      "M": 13,
+      "N": 5,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₃ 13<sup>2</sup> = 2 · log₃ 13</span></div>\n        <ul>\n          <li><span class=\"m\">13<sup>2</sup> = 169</span>: 같은 수 13, 곱한 횟수 2. 그러니 <span class=\"m\">log₃ 13</span>만큼의 걸음을 2번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 2.33 ≈ 4.67 = log₃ 169</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×3.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": -1,
+      "M": 13,
+      "N": 8,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 1/10 = −1</span> &nbsp;⇔&nbsp; <span class=\"m\">10<sup>−1</sup> = 1/10</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1보다 작은 값으로 가려면 곱하는 대신 나눠요(왼쪽으로 이동). 그래서 로그가 음수예요: <span class=\"m\">log₁₀ 1/10 = −1</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×10.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": -1,
+      "M": 13,
+      "N": 8,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ 104 = log₁₀ 13 + log₁₀ 8</span></div>\n          <ul>\n            <li><span class=\"m\">log₁₀ 13</span>만큼 오른쪽으로 가면 값이 ×13. 거기서 <span class=\"m\">log₁₀ 8</span>만큼 더 가면 다시 ×8. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.11 + 0.90 ≈ 2.02 = log₁₀ 104</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₁₀ (13 + 8)</span>, <span class=\"m\">log₁₀ 13 + log₁₀ 8</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": -1,
+      "M": 13,
+      "N": 8,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₁₀ (13/8) = log₁₀ 13 − log₁₀ 8</span></div>\n          <ul>\n            <li>÷8, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₁₀ 8</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">13/8</span>, 1보다 크니 0보다 오른쪽에 있어요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.11 − 0.90 ≈ 0.21 = log₁₀ (13/8)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×10.</p>"
+    },
+    {
+     "v": {
+      "a": 10,
+      "y": -1,
+      "M": 13,
+      "N": 8,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₁₀ 13<sup>2</sup> = 2 · log₁₀ 13</span></div>\n        <ul>\n          <li><span class=\"m\">13<sup>2</sup> = 169</span>: 같은 수 13, 곱한 횟수 2. 그러니 <span class=\"m\">log₁₀ 13</span>만큼의 걸음을 2번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.11 ≈ 2.23 = log₁₀ 169</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×10.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 3,
+      "M": 15,
+      "N": 8,
+      "k": 4,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 125 = 3</span> &nbsp;⇔&nbsp; <span class=\"m\">5<sup>3</sup> = 125</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×5, 이걸 3번 하면 125에 도착해요. 그래서 <span class=\"m\">log₅ 125 = 3</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 3,
+      "M": 15,
+      "N": 8,
+      "k": 4,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 120 = log₅ 15 + log₅ 8</span></div>\n          <ul>\n            <li><span class=\"m\">log₅ 15</span>만큼 오른쪽으로 가면 값이 ×15. 거기서 <span class=\"m\">log₅ 8</span>만큼 더 가면 다시 ×8. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.68 + 1.29 ≈ 2.97 = log₅ 120</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₅ (15 + 8)</span>, <span class=\"m\">log₅ 15 + log₅ 8</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 3,
+      "M": 15,
+      "N": 8,
+      "k": 4,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ (15/8) = log₅ 15 − log₅ 8</span></div>\n          <ul>\n            <li>÷8, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₅ 8</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">15/8</span>, 1보다 크니 0보다 오른쪽에 있어요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.68 − 1.29 ≈ 0.39 = log₅ (15/8)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 3,
+      "M": 15,
+      "N": 8,
+      "k": 4,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₅ 15<sup>4</sup> = 4 · log₅ 15</span></div>\n        <ul>\n          <li><span class=\"m\">15<sup>4</sup> = 50625</span>: 같은 수 15, 곱한 횟수 4. 그러니 <span class=\"m\">log₅ 15</span>만큼의 걸음을 4번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">4 × 1.68 ≈ 6.73 = log₅ 50625</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 0,
+      "M": 2,
+      "N": 9,
+      "k": 3,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 1 = 0</span> &nbsp;⇔&nbsp; <span class=\"m\">2<sup>0</sup> = 1</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>한 번도 안 움직이면 그대로 1이에요. 그래서 밑이 무엇이든 <span class=\"m\">log₂ 1 = 0</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 0,
+      "M": 2,
+      "N": 9,
+      "k": 3,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ 18 = log₂ 2 + log₂ 9</span></div>\n          <ul>\n            <li><span class=\"m\">log₂ 2</span>만큼 오른쪽으로 가면 값이 ×2. 거기서 <span class=\"m\">log₂ 9</span>만큼 더 가면 다시 ×9. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 + 3.17 ≈ 4.17 = log₂ 18</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₂ (2 + 9)</span>, <span class=\"m\">log₂ 2 + log₂ 9</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 0,
+      "M": 2,
+      "N": 9,
+      "k": 3,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₂ (2/9) = log₂ 2 − log₂ 9</span></div>\n          <ul>\n            <li>÷9, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₂ 9</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">2/9</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1 − 3.17 ≈ −2.17 = log₂ (2/9)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 2,
+      "y": 0,
+      "M": 2,
+      "N": 9,
+      "k": 3,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₂ 2<sup>3</sup> = 3 · log₂ 2</span></div>\n        <ul>\n          <li><span class=\"m\">2<sup>3</sup> = 8</span>: 같은 수 2, 곱한 횟수 3. 그러니 <span class=\"m\">log₂ 2</span>만큼의 걸음을 3번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">3 × 1 = 3 = log₂ 8</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×2.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "y": 2,
+      "M": 9,
+      "N": 3,
+      "k": 2,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₄ 16 = 2</span> &nbsp;⇔&nbsp; <span class=\"m\">4<sup>2</sup> = 16</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×4, 이걸 2번 하면 16에 도착해요. 그래서 <span class=\"m\">log₄ 16 = 2</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×4.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "y": 2,
+      "M": 9,
+      "N": 3,
+      "k": 2,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₄ 27 = log₄ 9 + log₄ 3</span></div>\n          <ul>\n            <li><span class=\"m\">log₄ 9</span>만큼 오른쪽으로 가면 값이 ×9. 거기서 <span class=\"m\">log₄ 3</span>만큼 더 가면 다시 ×3. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.58 + 0.79 ≈ 2.38 = log₄ 27</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₄ (9 + 3)</span>, <span class=\"m\">log₄ 9 + log₄ 3</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "y": 2,
+      "M": 9,
+      "N": 3,
+      "k": 2,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₄ 3 = log₄ 9 − log₄ 3</span></div>\n          <ul>\n            <li>÷3, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₄ 3</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">3</span>, 1보다 크니 0보다 오른쪽에 있어요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.58 − 0.79 ≈ 0.79 = log₄ 3</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×4.</p>"
+    },
+    {
+     "v": {
+      "a": 4,
+      "y": 2,
+      "M": 9,
+      "N": 3,
+      "k": 2,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₄ 9<sup>2</sup> = 2 · log₄ 9</span></div>\n        <ul>\n          <li><span class=\"m\">9<sup>2</sup> = 81</span>: 같은 수 9, 곱한 횟수 2. 그러니 <span class=\"m\">log₄ 9</span>만큼의 걸음을 2번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">2 × 1.58 ≈ 3.17 = log₄ 81</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×4.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 6,
+      "M": 8,
+      "N": 11,
+      "k": 4,
+      "law": "def"
+     },
+     "eq": "log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 15625 = 6</span> &nbsp;⇔&nbsp; <span class=\"m\">5<sup>6</sup> = 15625</span></div>\n          <ul>\n            <li>로그는 \"밑을 몇 제곱하면 이 수가 되나?\"를 묻는 거예요. 지수를 거꾸로 읽은 것이에요.</li>\n            <li>1에서 출발해서 ×5, 이걸 6번 하면 15625에 도착해요. 그래서 <span class=\"m\">log₅ 15625 = 6</span>.</li>\n          </ul><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 6,
+      "M": 8,
+      "N": 11,
+      "k": 4,
+      "law": "mul"
+     },
+     "eq": "log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ 88 = log₅ 8 + log₅ 11</span></div>\n          <ul>\n            <li><span class=\"m\">log₅ 8</span>만큼 오른쪽으로 가면 값이 ×8. 거기서 <span class=\"m\">log₅ 11</span>만큼 더 가면 다시 ×11. 길이는 더해지고 값은 곱해져요.</li>\n            <li>지수 법칙 <span class=\"m\">aᵐ · aⁿ = aᵐ⁺ⁿ</span>을 거꾸로 읽은 것이에요. 거듭제곱끼리 곱하면 지수가 더해지니까요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.29 + 1.49 ≈ 2.78 = log₅ 88</span></div>\n          <p class=\"hint\">계산자(slide rule)가 바로 이렇게 곱셈을 해요. 로그 자 두 개를 밀어서 길이를 더해요.</p>\n          <p class=\"hint\">주의: <span class=\"m\">log₅ (8 + 11)</span>, <span class=\"m\">log₅ 8 + log₅ 11</span>, 이 둘은 서로 달라요. 로그는 곱을 합으로 바꾸지, 합을 합으로 바꾸지 않아요.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 6,
+      "M": 8,
+      "N": 11,
+      "k": 4,
+      "law": "div"
+     },
+     "eq": "log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N",
+     "r": "\n          <div class=\"big\"><span class=\"m\">log₅ (8/11) = log₅ 8 − log₅ 11</span></div>\n          <ul>\n            <li>÷11, 이건 같은 걸음을 거꾸로 걷는 거예요. <span class=\"m\">log₅ 11</span>만큼 왼쪽으로 가요.</li>\n            <li>결과 <span class=\"m\">8/11</span>, 1보다 작으니 0보다 왼쪽에 도착해요. 그래서 로그가 음수예요.</li>\n          </ul>\n          <div class=\"answer\"><span class=\"m\">1.29 − 1.49 ≈ −0.20 = log₅ (8/11)</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    },
+    {
+     "v": {
+      "a": 5,
+      "y": 6,
+      "M": 8,
+      "N": 11,
+      "k": 4,
+      "law": "pow"
+     },
+     "eq": "log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M",
+     "r": "\n        <div class=\"big\"><span class=\"m\">log₅ 8<sup>4</sup> = 4 · log₅ 8</span></div>\n        <ul>\n          <li><span class=\"m\">8<sup>4</sup> = 4096</span>: 같은 수 8, 곱한 횟수 4. 그러니 <span class=\"m\">log₅ 8</span>만큼의 걸음을 4번 반복해요.</li>\n          <li>지수 법칙 <span class=\"m\">(aᵐ)ⁿ = aᵐⁿ</span>을 거꾸로 읽은 것이에요.</li>\n        </ul>\n        <div class=\"answer\"><span class=\"m\">4 × 1.29 ≈ 5.17 = log₅ 4096</span></div><p class=\"hint\">자의 위쪽 숫자는 지수(같은 간격), 아래쪽 숫자는 실제 값이에요. 오른쪽으로 한 칸 가면 값은 언제나 ×5.</p>"
+    }
+   ]
   }
  },
  "geo": {

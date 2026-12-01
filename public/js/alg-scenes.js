@@ -958,11 +958,173 @@
     },
   });
 
+  // ---------------------------------------------------------------- 로그 법칙: 로그 자 (위 = 지수, 아래 = 값)
+  scenes.push({
+    id: 'log-laws', group: T('alg.g.explog', 'Exponents & logs'), name: T('alg.log.name', 'Log laws (the log ruler)'),
+    select: { id: 'law', options: [
+      ['def', T('alg.log.def', 'Meaning')], ['mul', T('alg.log.mul', 'Product')],
+      ['div', T('alg.log.div', 'Quotient')], ['pow', T('alg.log.pow', 'Power')],
+    ], value: 'def' },
+    params: [
+      { id: 'a', label: 'a', min: 2, max: 10, value: 2 },
+      { id: 'y', label: 'y', min: -3, max: 6, value: 3, show: (v) => v.law === 'def' },
+      { id: 'M', label: 'M', min: 1, max: 16, value: 4, show: (v) => v.law !== 'def' },
+      { id: 'N', label: 'N', min: 1, max: 16, value: 8, show: (v) => v.law === 'mul' || v.law === 'div' },
+      { id: 'k', label: 'k', min: 1, max: 4, value: 3, show: (v) => v.law === 'pow' },
+    ],
+    equation: (v) => ({
+      def: 'log<sub>a</sub> x = y &nbsp;⇔&nbsp; a<sup>y</sup> = x',
+      mul: 'log<sub>a</sub> MN = log<sub>a</sub> M + log<sub>a</sub> N',
+      div: 'log<sub>a</sub> (M/N) = log<sub>a</sub> M − log<sub>a</sub> N',
+      pow: 'log<sub>a</sub> M<sup>k</sup> = k · log<sub>a</sub> M',
+    }[v.law]),
+    draw(ctx, w, h, v) {
+      const a = v.a, L = (x) => Math.log(x) / Math.log(a);
+      const lg = (x) => `log${sub(a)} ${x}`;
+      const fq = (q) => (Number.isInteger(q) ? frac(q) : `(${frac(q)})`); // log₂ (3/8)
+      const isI = (u) => Math.abs(u - Math.round(u)) < 1e-9;
+      const fv = (u) => (isI(u) ? frac(Math.round(u)) : (Math.round(u * 100) / 100).toFixed(2).replace('-', '−')); // 정수 또는 소수 둘째 자리
+      const big = (x) => (isI(x) ? String(Math.round(x)) : num(x)); // 10⁶ 도 1000000 으로
+      const val = (x) => (x >= 1 ? big(x) : isI(1 / x) ? `1/${big(1 / x)}` : frac(x));
+
+      // 장면별: 자 위의 화살표 [시작 지수, 끝 지수, 색, 글자] 와 표시할 값
+      let arrows = [], marks = [], total = null;
+      const { M, N, k } = v;
+      if (v.law === 'def') {
+        const y = v.y, s = Math.sign(y);
+        for (let i = 0; i < Math.abs(y); i++) arrows.push([i * s, (i + 1) * s, y > 0 ? C.x2 : C.x, y > 0 ? `×${a}` : `÷${a}`]);
+        marks = [[Math.pow(a, y), C.ink]];
+      } else if (v.law === 'mul') {
+        arrows = [[0, L(M), C.x2, lg(M)], [L(M), L(M) + L(N), C.x, lg(N)]];
+        marks = [[M, C.x2], [M * N, C.ink]]; total = [0, L(M * N), lg(M * N)];
+      } else if (v.law === 'div') {
+        arrows = [[0, L(M), C.x2, lg(M)], [L(M), L(M) - L(N), C.neg, `− ${lg(N)}`]];
+        marks = [[M, C.x2], [M / N, C.ink]]; total = [0, L(M / N), lg(fq(M / N))];
+      } else {
+        for (let i = 0; i < k; i++) arrows.push([i * L(M), (i + 1) * L(M), i % 2 ? C.x : C.x2, lg(M)]);
+        marks = [[M, C.x2], [Math.pow(M, k), C.ink]]; total = [0, k * L(M), lg(`${M}${sup(k)}`)];
+      }
+      const us = [0, 1, ...arrows.flatMap((r) => [r[0], r[1]])];
+      const lo = Math.floor(Math.min(...us) + 1e-9), hi = Math.max(lo + 1, Math.ceil(Math.max(...us) - 1e-9));
+      const x0 = 50, W = w - 100, axisY = Math.round(h * 0.6);
+      const X = (u) => x0 + ((u - lo) / (hi - lo)) * W;
+
+      // 자: 같은 간격 = ×a.  위: 지수, 아래: 값
+      ctx.strokeStyle = '#4b5263'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(x0 - 10, axisY); ctx.lineTo(x0 + W + 10, axisY); ctx.stroke();
+      ctx.font = '600 12px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center';
+      const step = Math.ceil((hi - lo) / Math.max(1, Math.floor(W / 46))); // 큰 눈금 글자가 겹치지 않게
+      for (let e = lo; e <= hi; e++) {
+        ctx.strokeStyle = '#4b5263'; ctx.beginPath(); ctx.moveTo(X(e), axisY - 9); ctx.lineTo(X(e), axisY + 9); ctx.stroke();
+        if ((e - lo) % step) continue;
+        ctx.fillStyle = '#8a90a0'; ctx.textBaseline = 'bottom'; ctx.fillText(String(e).replace('-', '−'), X(e), axisY - 12);
+        ctx.fillStyle = '#4b5263'; ctx.textBaseline = 'top'; ctx.fillText(val(Math.pow(a, e)), X(e), axisY + 12);
+      }
+      // 작은 눈금: 사이의 정수 (계산자처럼 오른쪽으로 갈수록 촘촘)
+      const vmax = Math.pow(a, hi);
+      if (vmax <= 2000) {
+        ctx.strokeStyle = '#c3c8d2'; ctx.lineWidth = 1;
+        for (let n = 2; n < vmax; n++) {
+          const px = X(L(n)), gap = X(L(n + 1)) - px;
+          if (gap < 3) break;
+          if (isI(L(n))) continue;
+          ctx.beginPath(); ctx.moveTo(px, axisY); ctx.lineTo(px, axisY + 5); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = '#8a90a0'; ctx.font = '600 11px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+      ctx.fillText(T('alg.log.topAxis', 'exponent (log)'), x0 - 10, axisY - 30);
+      ctx.textBaseline = 'top';
+      ctx.fillText(T('alg.log.botAxis', 'value'), x0 - 10, axisY + 30);
+
+      // 화살표: 한 줄씩 위로 (def는 한 줄에 이어서)
+      const arrow = (u1, u2, y, col, label) => {
+        const p1 = X(u1), p2 = X(u2), d = Math.sign(p2 - p1) || 1;
+        ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(p1, y); ctx.lineTo(p2, y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(p2, y); ctx.lineTo(p2 - 8 * d, y - 5); ctx.lineTo(p2 - 8 * d, y + 5); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.arc(p1, y, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '600 12px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        if (Math.abs(p2 - p1) > 24) ctx.fillText(label, (p1 + p2) / 2, y - 5);
+      };
+      const lane = (i) => axisY - 52 - i * 34;
+      arrows.forEach((r, i) => arrow(r[0], r[1], v.law === 'def' ? lane(0) : lane(i), r[2], r[3]));
+      if (total) {
+        const y = lane(arrows.length) - 6, p1 = X(total[0]), p2 = X(total[1]);
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(p1, y); ctx.lineTo(p2, y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.beginPath(); ctx.moveTo(p1, y - 5); ctx.lineTo(p1, y + 5); ctx.moveTo(p2, y - 5); ctx.lineTo(p2, y + 5); ctx.stroke();
+        ctx.fillStyle = C.ink; ctx.font = '600 13px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.fillText(`${total[2]} ${isI(total[1]) ? '=' : '≈'} ${fv(total[1])}`, (p1 + p2) / 2, y - 6);
+      }
+      // 표시할 값: 자 아래에 점선과 함께
+      marks.forEach(([x, col], i) => {
+        const px = X(L(x)), y = axisY + 50 + i * 22;
+        ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
+        ctx.beginPath(); ctx.moveTo(px, axisY + 28); ctx.lineTo(px, y - 2); ctx.stroke(); ctx.setLineDash([]); // 축 글자는 피해서
+        ctx.beginPath(); ctx.fillStyle = col; ctx.arc(px, axisY, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '700 13px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ctx.fillText(val(x), px, y);
+      });
+
+      // ---- 설명
+      const ruler = `<p class="hint">${T('alg.log.ruler', 'On the ruler, the top numbers are exponents (evenly spaced) and the bottom numbers are values. One step to the right always multiplies the value by {0}.', a)}</p>`;
+      if (v.law === 'def') {
+        const y = v.y, x = Math.pow(a, y);
+        const now = y > 0
+          ? T('alg.log.defPos', 'From 1, multiply by {0} exactly {1} times to reach {2}, so {3}.', a, y, val(x), m(`${lg(val(x))} = ${y}`))
+          : y === 0
+            ? T('alg.log.def0', 'No steps at all: you are still at 1. So {0} for every base.', m(`log${sub(a)} 1 = 0`))
+            : T('alg.log.defNeg', 'To get below 1, divide instead (steps to the left), so the log is negative: {0}.', m(`${lg(val(x))} = ${frac(y)}`));
+        return `
+          <div class="big">${m(`${lg(val(x))} = ${frac(y)}`)} &nbsp;⇔&nbsp; ${m(`${pw(a, y)} = ${val(x)}`)}</div>
+          <ul>
+            <li>${T('alg.log.defIdea', 'A log asks: what power of the base gives this number? It is the exponent, read backwards.')}</li>
+            <li>${now}</li>
+          </ul>${ruler}`;
+      }
+      if (v.law === 'mul') {
+        const P = M * N;
+        return `
+          <div class="big">${m(`${lg(P)} = ${lg(M)} + ${lg(N)}`)}</div>
+          <ul>
+            <li>${T('alg.log.mulIdea', 'Going right by {0} multiplies by {1}. Going right again by {2} multiplies by {3}. The lengths add, the values multiply.', m(lg(M)), M, m(lg(N)), N)}</li>
+            <li>${T('alg.log.mulTie', 'This is the exponent law {0} read backwards: multiplying powers adds exponents.', m('aᵐ · aⁿ = aᵐ⁺ⁿ'))}</li>
+          </ul>
+          <div class="answer">${m(`${fv(L(M))} + ${fv(L(N))} ${isI(L(P)) ? '=' : '≈'} ${fv(L(P))} = ${lg(P)}`)}</div>
+          <p class="hint">${T('alg.log.slide', 'A slide rule multiplies exactly this way: it slides one log ruler along another and adds lengths.')}</p>
+          <p class="hint">${T('alg.log.mulWarn', 'Careful: {0} is not {1}. Logs turn products into sums, not sums into sums.', m(`${lg(`(${M} + ${N})`)}`), m(`${lg(M)} + ${lg(N)}`))}</p>`;
+      }
+      if (v.law === 'div') {
+        const Q = M / N, LQ = L(M) - L(N);
+        return `
+          <div class="big">${m(`${lg(fq(Q))} = ${lg(M)} − ${lg(N)}`)}</div>
+          <ul>
+            <li>${T('alg.log.divIdea', 'Dividing by {0} is the same step backwards: go left by {1}.', N, m(lg(N)))}</li>
+            <li>${Q < 1
+              ? T('alg.log.divNeg', 'The result {0} is less than 1, so you end up left of 0: its log is negative.', m(frac(Q)))
+              : Q === 1 ? T('alg.log.divOne', 'M = N: you come back to exactly 1, and log 1 = 0.')
+                : T('alg.log.divPos', 'The result {0} is more than 1, so you stay right of 0.', m(frac(Q)))}</li>
+          </ul>
+          <div class="answer">${m(`${fv(L(M))} − ${fv(L(N))} ${isI(LQ) ? '=' : '≈'} ${fv(LQ)} = ${lg(fq(Q))}`)}</div>${ruler}`;
+      }
+      const Pk = Math.pow(M, k);
+      return `
+        <div class="big">${m(`${lg(`${M}${sup(k)}`)} = ${k} · ${lg(M)}`)}</div>
+        <ul>
+          <li>${T('alg.log.powIdea', '{0} means {1} multiplied together {2} times, so take the same step {3} {2} times.', m(`${M}${sup(k)} = ${num(Pk)}`), M, k, m(lg(M)))}</li>
+          <li>${T('alg.log.powTie', 'This is the exponent law {0} read backwards.', m('(aᵐ)ⁿ = aᵐⁿ'))}</li>
+        </ul>
+        <div class="answer">${m(`${k} × ${fv(L(M))} ${isI(k * L(M)) ? '=' : '≈'} ${fv(k * L(M))} = ${lg(num(Pk))}`)}</div>${ruler}`;
+    },
+  });
+
   // 설명 칸에서는 ⁻³ 같은 위첨자 글자가 띄엄띄엄 보여서 <sup>로 바꿔요 (캔버스는 그대로)
   {
     const SUPR = Object.fromEntries(Object.entries(SUPD).map(([d, s]) => [s, d === '-' ? '−' : d]));
-    const ex = scenes[scenes.length - 1], raw = ex.draw;
-    ex.draw = (...args) => raw.apply(ex, args).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (r) => `<sup>${[...r].map((c) => SUPR[c]).join('')}</sup>`);
+    for (const ex of scenes.filter((s) => s.id === 'exp-laws' || s.id === 'log-laws')) {
+      const raw = ex.draw;
+      ex.draw = (...args) => raw.apply(ex, args).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (r) => `<sup>${[...r].map((c) => SUPR[c]).join('')}</sup>`);
+    }
   }
 
   window.ALG_SCENES = scenes;
