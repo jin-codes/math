@@ -745,6 +745,115 @@
     },
   });
 
+  // ---------------------------------------------------------------- 각의 대칭: 점을 뒤집어 좌표 읽기
+  function symLayout(tlx, brx, top, bot) {
+    const R = Math.max(1.5, Math.min(3.4, (top - bot) / 2 - 1.3, (brx - tlx) / 2 - 1.5));
+    return { R, O: P((tlx + brx) / 2, (top + bot) / 2) };
+  }
+  let symL = symLayout(-9.375, 9.375, 6.25, -6.25);
+  let symAng = rad(35);
+  const symAt = (a) => add(symL.O, P(symL.R * Math.cos(a), symL.R * Math.sin(a)));
+  // 짝 각: 이름, 각 계산, 색, 거울, sin·cos·tan 공식
+  const SYM = [
+    { id: 'neg', name: '−θ', f: (a) => -a, color: C.teal, mirror: 'x',
+      ids: ['sin(−θ) = −sin θ', 'cos(−θ) = cos θ', 'tan(−θ) = −tan θ'] },
+    { id: 'pmt', name: 'π − θ', f: (a) => Math.PI - a, color: C.purple, mirror: 'y',
+      ids: ['sin(π − θ) = sin θ', 'cos(π − θ) = −cos θ', 'tan(π − θ) = −tan θ'] },
+    { id: 'ppt', name: 'π + θ', f: (a) => Math.PI + a, color: C.orange, mirror: 'o',
+      ids: ['sin(π + θ) = −sin θ', 'cos(π + θ) = −cos θ', 'tan(π + θ) = tan θ'] },
+    { id: 'hpt', name: 'π/2 − θ', f: (a) => Math.PI / 2 - a, color: C.green, mirror: 'd',
+      ids: ['sin(π/2 − θ) = cos θ', 'cos(π/2 − θ) = sin θ', 'tan(π/2 − θ) = 1 / tan θ'] },
+  ];
+  const MIRROR = {
+    x: T('geo.sym.mx', 'Reflect P in the <b>x-axis</b>: the height flips sign, the horizontal distance stays.'),
+    y: T('geo.sym.my', 'Reflect P in the <b>y-axis</b>: the horizontal distance flips sign, the height stays.'),
+    o: T('geo.sym.mo', 'Turn P half a turn about <b>O</b> (point symmetry): both coordinates flip sign. The line through O stays the same, so tan does not change.'),
+    d: T('geo.sym.md', 'Reflect P in the line <b>y = x</b>: the two coordinates swap, so sin and cos trade places.'),
+  };
+
+  scenes.push({
+    id: 'trig-sym', group: T('geo.trig', 'Trig functions'), name: T('geo.sym.name', 'Angle symmetries (−θ, π − θ, …)'),
+    init: () => { symAng = rad(35); return { points: { P: symAt(symAng) }, drag: ['P'] }; },
+    controls: [
+      ...SYM.map((s, i) => ({ type: 'check', id: s.id, label: `${s.name}  ${T(`geo.sym.c.${s.id}`, { neg: '(mirror: x-axis)', pmt: '(mirror: y-axis)', ppt: '(half turn about O)', hpt: '(mirror: y = x)' }[s.id])}`, value: i === 1, color: s.color })),
+      { type: 'check', id: 'snap', label: T('geo.uc.snap', 'Snap to special angles (multiples of 30° and 45°)'), value: true },
+    ],
+    constrain(name, p, pts, o) {
+      let a = Math.atan2(p.y - symL.O.y, p.x - symL.O.x);
+      if (a < 0) a += 2 * Math.PI;
+      if (o.snap) {
+        const near = [...Array(25).keys()].map((i) => i * 15).filter((s) => s % 30 === 0 || s % 45 === 0).find((s) => Math.abs(deg(a) - s) < 4);
+        if (near != null) a = rad(near % 360);
+      }
+      symAng = a;
+      return symAt(a);
+    },
+    draw(b, pts, o) {
+      const tl = b.world(0, 0), br = b.world(b.w, b.h);
+      symL = symLayout(tl.x, br.x, tl.y, br.y);
+      const { R, O } = symL, th = symAng;
+      const Pt = symAt(th); pts.P = Pt;
+      const axis = { color: '#4a5060', width: 1.5 };
+      const on = SYM.filter((s) => o[s.id]);
+
+      // 축, 원, 거울선
+      b.segment(P(O.x - R - 0.8, O.y), P(O.x + R + 0.8, O.y), axis);
+      b.segment(P(O.x, O.y - R - 0.8), P(O.x, O.y + R + 0.8), axis);
+      b.circle(O, R, { color: C.gray, width: 1.5, fill: 'rgba(0,0,0,0.02)' });
+      b.text(b.px(P(O.x + R + 0.2, O.y - 0.3)), '1', { color: C.gray, size: 11 });
+      b.text(b.px(P(O.x - 0.25, O.y + R + 0.25)), '1', { color: C.gray, size: 11 });
+      for (const s of on) {
+        const st = { color: s.color, width: 3, alpha: 0.35 };
+        if (s.mirror === 'x') b.segment(P(O.x - R - 0.8, O.y), P(O.x + R + 0.8, O.y), st);
+        if (s.mirror === 'y') b.segment(P(O.x, O.y - R - 0.8), P(O.x, O.y + R + 0.8), st);
+        if (s.mirror === 'd') b.segment(add(O, P(-R - 0.6, -R - 0.6)), add(O, P(R + 0.6, R + 0.6)), { ...st, dash: true, alpha: 0.6 });
+      }
+      // 점 하나의 좌표를 다리 두 개로: 가로(cos, 파랑) · 세로(sin, 빨강)
+      const legs = (Q, dash) => {
+        const F = P(Q.x, O.y);
+        b.segment(O, F, { color: C.blue, width: dash ? 2 : 3, dash });
+        b.segment(F, Q, { color: C.red, width: dash ? 2 : 3, dash });
+        b.segment(O, Q, { color: '#1f2430', width: 1.2, alpha: dash ? 0.5 : 1 });
+      };
+      for (const s of on) {
+        const Q = symAt(s.f(th));
+        legs(Q, true);
+        b.segment(Pt, Q, { color: s.color, width: 1.2, dash: true, alpha: 0.6 });
+        b.point(Q, '', { color: s.color, label: '' });
+        const off = norm(sub(Q, O));
+        b.text(b.px(add(Q, mul(off, 0.55))), s.name, { color: s.color, size: 13, weight: 700, bg: true });
+      }
+      legs(Pt, false);
+      if (th > 0.05) b.angle(P(O.x + 1, O.y), O, Pt, { color: '#1f2430', fill: 'rgba(0,0,0,0.05)', label: 'θ', r: 22, big: th > Math.PI, noRight: true });
+      b.point(Pt, 'P', { away: O });
+
+      // ---- 설명
+      const d = Math.round(deg(th) * 10) / 10;
+      const n3 = (v) => (Math.abs(v) < 5e-4 ? '0.000' : v.toFixed(3).replace('-', '−'));
+      const s0 = Math.sin(th), c0 = Math.cos(th);
+      const tn = (v) => (Math.abs(v) > 1e6 || !isFinite(v) ? '—' : n3(v)); // tan: 90°·270°에서는 값 없음
+      const t0 = s0 / c0;
+      const RHS = { neg: [-s0, c0, -t0], pmt: [s0, -c0, -t0], ppt: [-s0, -c0, t0], hpt: [c0, s0, 1 / t0] };
+      const blocks = on.map((s) => {
+        const a = s.f(th), lhs = [Math.sin(a), Math.cos(a), Math.sin(a) / Math.cos(a)], rhs = RHS[s.id];
+        const rows = s.ids.map((id, i) => {
+          const L = i === 2 ? tn(lhs[i]) : n3(lhs[i]), Rv = i === 2 ? tn(rhs[i]) : n3(rhs[i]);
+          return `<tr><td>${id}</td><td>${L === '—' || Rv === '—' ? '' : `${L} = ${Rv}`}</td></tr>`;
+        }).join('');
+        return `<p style="margin:10px 0 4px">${sw(s.color)}<b>${s.name}</b> — ${MIRROR[s.mirror]}</p><table>${rows}</table>`;
+      }).join('');
+      return `
+        <div class="big">θ = <b>${dg(d)}</b> &nbsp; P = (cos θ, sin θ) = (${n3(c0)}, ${n3(s0)})</div>
+        <ul>
+          <li>${T('geo.sym.idea', 'Every one of these formulas is just the coordinates of a mirrored point. Find the mirror, flip the point, and read off {0}cos (across) and {1}sin (up).', sw(C.blue), sw(C.red))}</li>
+          ${on.length ? '' : `<li>${T('geo.sym.pick', 'Tick one of the angles above to see its mirror image.')}</li>`}
+        </ul>
+        ${blocks}
+        <p class="hint">${T('geo.sym.tip', 'Tip: sin is the height, so it only changes sign when the point crosses the x-axis; cos is the horizontal distance, so it changes sign across the y-axis.')}</p>
+        <p class="hint">${T('geo.uc.drag', 'Drag P around the circle, or press Space and use the arrow keys.')}</p>`;
+    },
+  });
+
   // 삼각함수 묶음 순서: 라디안 → 단위원 → 탄젠트
   scenes.splice(scenes.findIndex((x) => x.id === 'unit-circle'), 0, scenes.splice(scenes.findIndex((x) => x.id === 'radian'), 1)[0]);
 
